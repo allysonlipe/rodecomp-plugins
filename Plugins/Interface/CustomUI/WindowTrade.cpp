@@ -43,13 +43,27 @@ namespace {
     }
     void Build(Controls& c, UIWindow& window) override {
       for (const auto& line : static_cast<UIExchangeAcceptWnd&>(window).viewer->lines) c.Rich(RichText(line.c_str()));
-      c.BeginRow(); c.Button("Accept", Command(ID_OK)); c.Button("Decline", Command(ID_CANCEL)); c.EndRow();
+      c.BeginActions();
+      c.Button("Decline", Command(ID_CANCEL));
+      c.Primary("Accept", Command(ID_OK));
+      c.EndActions();
     }
   };
 
+  // One item of an offer as a row: icon, name, amount. Dragging the row back is not possible in the game (an offered
+  // item stays until the trade is cancelled), so the row only describes the item.
+  void OfferRow(Controls& c, const ITEM_INFO& item) {
+    c.Raw("<div class='trade-row'>");
+    c.Item(item);
+    c.Raw("<div class='trade-name'>" + Rml::StringUtilities::EncodeRml(ItemTitle(item)) + "</div>");
+    if (item.quantity > 1) c.Raw("<div class='trade-qty'>\xC3\x97" + to_string(item.quantity) + "</div>");
+    c.Raw("</div>");
+  }
+
   class Trade final : public ControlsWindow {
   public:
-    Trade() : ControlsWindow(WID_EXCHANGEUI, "trade", "Trade", 400) {}
+    // The original's two columns side by side (yours left, the partner's right), so both offers compare at a glance.
+    Trade() : ControlsWindow(WID_EXCHANGEUI, "trade", "Trade", 560) {}
     std::uint64_t Stamp(UIWindow& window) const override {
       auto& w = static_cast<CUIExchangeUI&>(window);
       Hash h;
@@ -68,46 +82,69 @@ namespace {
     void Build(Controls& c, UIWindow& window) override {
       auto& w = static_cast<CUIExchangeUI&>(window);
       const bool mineLocked = w.firstList->layoutFlag, theirsLocked = w.secondList->layoutFlag;
-      // One block per side (common region), its state in plain words, then what to do next (goal gradient).
-      const auto offer = [&](std::string title, const auto& items, int zeny, bool locked) {
-        c.Label(title + "  \xC2\xB7  " + (locked ? "Locked" : "Still choosing") + "  \xC2\xB7  " + Grouped(zeny) + " z");
+      const bool editing = !mineLocked && !w.lockButton->disabled;
+      const std::string partner = ToUtf8(w.partnerText->text.c_str());
+      // A column per side, the same shape for both (common region, similarity): heading with the side's state as a
+      // badge, its items as named rows, its zeny at the bottom.
+      const auto column = [&](const std::string& who, const auto& items, int zeny, bool locked, bool mine) {
+        c.Raw(std::string("<div class='trade-col") + (locked ? " locked" : "") + "'>");
+        c.Raw("<div class='trade-head'><div class='trade-who'>" + Rml::StringUtilities::EncodeRml(who) + "</div>");
+        c.Raw(std::string("<div class='trade-badge") + (locked ? " locked'>Locked" : "'>Choosing") + "</div></div>");
+        c.Raw("<div class='trade-items'>");
         bool any = false;
-        c.BeginRow();
-        for (const auto& item : items) if (item.quantity > 0) { c.Item(item); any = true; }
-        c.EndRow();
-        if (!any) c.Label("No items");
+        for (const auto& item : items) if (item.quantity > 0) { OfferRow(c, item); any = true; }
+        if (!any) c.Raw(std::string("<div class='trade-empty'>") +
+                        (mine && editing ? "Drag items here from your inventory" : "No items") + "</div>");
+        c.Raw("</div><div class='trade-zeny'><span class='trade-z'>Zeny</span>");
+        if (mine && editing) {
+          c.Raw("<div class='trade-zeny-field'>");
+          c.Field("money", "", "0", 10, FieldType::Number);
+          c.Raw("</div>");
+        } else {
+          c.Raw("<span class='trade-zeny-value'>" + Grouped(zeny) + "</span>");
+        }
+        c.Raw("</div>");
+        if (mine && editing) c.Raw("<div class='trade-have'>You have " + Grouped(g_session.m_zeny) + " z</div>");
+        c.Raw("</div>");
       };
-      c.Label(!mineLocked ? "Step 1 of 2: add items and zeny, then lock your offer."
-              : !theirsLocked ? "Step 1 of 2 done. Waiting for " + ToUtf8(w.partnerText->text.c_str()) + " to lock."
-              : "Step 2 of 2: both offers are locked. Check them, then press Trade.");
-      offer("Your offer", g_session.m_exchangeItems, g_session.exchangeMoney, mineLocked);
-      if (!w.lockButton->disabled && !mineLocked) {
-        c.Label("Drag items here from your inventory.");
-        c.Field("money", "Zeny to give (you have " + Grouped(g_session.m_zeny) + ")", "0", 10, FieldType::Number);
-        c.Button("Lock offer", [this](UIWindow& window) {
+      c.Raw("<div class='trade-cols'>");
+      column("You", g_session.m_exchangeItems, g_session.exchangeMoney, mineLocked, true);
+      column(partner.empty() ? "Partner" : partner, g_session.m_itemSlots, g_session.otherExchangeMoney, theirsLocked, false);
+      c.Raw("</div>");
+
+      // What happens next, in one line, and one primary action for the current step (goal gradient, Hick's law).
+      const bool canTrade = mineLocked && theirsLocked && !w.tradeButton->disabled;
+      c.Raw("<div class='trade-hint'>" + std::string(
+              editing ? "Add items and zeny, then lock your offer."
+              : !theirsLocked ? "Your offer is locked. Waiting for " + Rml::StringUtilities::EncodeRml(partner) + " to lock theirs."
+              : canTrade ? "Both offers are locked. Check them, then trade."
+              : "Waiting for " + Rml::StringUtilities::EncodeRml(partner) + " to confirm.") + "</div>");
+      c.BeginActions();
+      c.Check("Screenshot on trade", w.logCheckBox->checked, [](UIWindow& window) {
+        auto* box = static_cast<CUIExchangeUI&>(window).logCheckBox;
+        box->checked = !box->checked;
+        box->onCheck(box->checked);
+      });
+      c.Gap();
+      c.Button("Cancel", [](UIWindow& window) {
+        auto* button = static_cast<CUIExchangeUI&>(window).cancelButton;
+        if (!button->disabled) button->onClick();
+      }, !w.cancelButton->disabled);
+      if (editing) {
+        c.Primary("Lock offer", [this](UIWindow& window) {
           auto& trade = static_cast<CUIExchangeUI&>(window);
           if (trade.lockButton->disabled || trade.firstList->layoutFlag) return;
           const auto amount = Value("money");
           trade.zenyEdit->SetText(amount.empty() ? "0" : amount);
           trade.lockButton->onClick();
         });
+      } else {
+        c.Primary("Trade", [](UIWindow& window) {
+          auto& trade = static_cast<CUIExchangeUI&>(window);
+          if (trade.firstList->layoutFlag && trade.secondList->layoutFlag && !trade.tradeButton->disabled) trade.tradeButton->onClick();
+        }, canTrade);
       }
-      offer(ToUtf8(w.partnerText->text.c_str()) + "'s offer", g_session.m_itemSlots, g_session.otherExchangeMoney, theirsLocked);
-      c.Check("Save a screenshot on trade", w.logCheckBox->checked, [](UIWindow& window) {
-        auto* box = static_cast<CUIExchangeUI&>(window).logCheckBox;
-        box->checked = !box->checked;
-        box->onCheck(box->checked);
-      });
-      c.BeginRow();
-      c.Button("Trade", [](UIWindow& window) {
-        auto& trade = static_cast<CUIExchangeUI&>(window);
-        if (trade.firstList->layoutFlag && trade.secondList->layoutFlag && !trade.tradeButton->disabled) trade.tradeButton->onClick();
-      }, w.firstList->layoutFlag && w.secondList->layoutFlag && !w.tradeButton->disabled);
-      c.Button("Cancel", [](UIWindow& window) {
-        auto* button = static_cast<CUIExchangeUI&>(window).cancelButton;
-        if (!button->disabled) button->onClick();
-      }, !w.cancelButton->disabled);
-      c.EndRow();
+      c.EndActions();
     }
   };
 
@@ -183,6 +220,34 @@ namespace {
 }
 
 namespace cui {
+  std::string TradeSheet() {
+    return R"RCSS(
+.cui-trade .trade-cols { display: flex; flex-direction: row; }
+.cui-trade .trade-col { display: flex; flex-direction: column; flex: 1 1 0dp; min-width: 0dp; margin: 0 4dp;
+  padding: 8dp; border-radius: 6dp; background-color: #TRACK; border: 1dp #BORDER; }
+.cui-trade .trade-col.locked { border-color: #ACCENT; }
+.cui-trade .trade-head { display: flex; flex-direction: row; align-items: center; margin-bottom: 6dp; }
+.cui-trade .trade-who { flex: 1 1 0dp; min-width: 0dp; font-weight: bold; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; }
+.cui-trade .trade-badge { flex: 0 0 auto; padding: 1dp 8dp; border-radius: 9dp; font-size: 12dp; color: #MUTED;
+  background-color: #PANEL; }
+.cui-trade .trade-badge.locked { color: #TEXT; background-color: #ACCENT; }
+.cui-trade .trade-items { display: block; height: 176dp; overflow-y: auto; }
+.cui-trade .trade-row { display: flex; flex-direction: row; align-items: center; height: 36dp; }
+.cui-trade .trade-row .cui-slot { flex: 0 0 auto; margin: 0 8dp 0 0; }
+.cui-trade .trade-name { flex: 1 1 0dp; min-width: 0dp; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cui-trade .trade-qty { flex: 0 0 auto; margin-left: 6dp; color: #MUTED; }
+.cui-trade .trade-empty { display: block; padding: 56dp 8dp 0 8dp; text-align: center; color: #MUTED; }
+.cui-trade .trade-zeny { display: flex; flex-direction: row; align-items: center; height: 28dp; margin-top: 6dp;
+  padding-top: 6dp; border-top: 1dp #BORDER; }
+.cui-trade .trade-z { flex: 0 0 auto; margin-right: 8dp; color: #MUTED; }
+.cui-trade .trade-zeny-value { flex: 1 1 0dp; text-align: right; font-weight: bold; color: #f2c94c; }
+.cui-trade .trade-zeny-field { flex: 1 1 0dp; min-width: 0dp; }
+.cui-trade .trade-zeny-field input { width: 100%; text-align: right; }
+.cui-trade .trade-have { display: block; margin-top: 3dp; text-align: right; font-size: 12dp; color: #MUTED; }
+.cui-trade .trade-hint { display: block; margin: 10dp 4dp 6dp 4dp; color: #MUTED; }
+)RCSS";
+  }
   std::unique_ptr<Window> MakeTrade() { return std::make_unique<Trade>(); }
   std::unique_ptr<Window> MakeTradeRequest() { return std::make_unique<TradeRequest>(); }
   std::unique_ptr<Window> MakeCart() { return std::make_unique<Store>(WID_MERCHANTITEMWND, "cart", "Pushcart"); }

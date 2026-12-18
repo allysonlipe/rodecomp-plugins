@@ -30,6 +30,13 @@ namespace cui {
     void Item(const ITEM_INFO& item, Action activate = {}, int dragSource = 0, int slot = -1, Action describe = {}, Action drag = {});
     void Progress(const std::string& label, int current, int maximum);
     void Confirm(const std::string& rml, Action accept, Action cancel, const std::string& yes = "OK", const std::string& no = "Cancel");
+    // A window's footer: options (checkboxes) on the left, Gap(), then the buttons with the one expected action last
+    // and emphasised (Hick's law: one obvious next step). Without Gap() everything sits on the right.
+    void BeginActions();
+    void Gap();
+    void Primary(const std::string& text, Action action, bool enabled = true, const std::string& icon = {});
+    void Danger(const std::string& text, Action action, bool enabled = true, const std::string& icon = {});
+    void EndActions();
     // The game window's own drawing, inside the document, with the mouse routed to its controls (scroll bars, lists,
     // sprites, edit boxes) as the game's ProcessMouse does. `top` crops the game's title bar (the document has one).
     void Native(UIWindow& window, int top = 17);

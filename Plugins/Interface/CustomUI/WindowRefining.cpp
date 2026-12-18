@@ -37,10 +37,16 @@ namespace {
   std::string Need(int id, int amount) {
     return Name(id) + " x" + to_string(amount) + " (owned: " + to_string(g_session.GetInventoryItemCount(id)) + ")";
   }
+  // The equipment being worked on: icon and name in one row, or where to put it while the slot is empty.
   void Target(Controls& c, const ITEM_INFO& item) {
-    if (item.itemIndex) c.Item(item);
-    else c.Label("Drag equipment here or double-click it in Inventory.");
-    c.Label("Carried: " + to_string(g_session.m_zeny) + " z");
+    c.Raw("<div class='craft-target'>");
+    if (item.itemIndex) {
+      c.Item(item);
+      c.Raw("<div class='craft-target-name'>" + Rml::StringUtilities::EncodeRml(ItemTitle(item)) + "</div>");
+    } else {
+      c.Raw("<div class='craft-target-empty'>Drag equipment here, or double-click it in your inventory</div>");
+    }
+    c.Raw("</div><div class='craft-zeny'>You have <b>" + Grouped(g_session.m_zeny) + " z</b></div>");
   }
 
   class Refining final : public ControlsWindow {
@@ -74,14 +80,23 @@ namespace {
       }
       if (!w.catalystEnabled && static_cast<size_t>(w.selectedMaterial) < w.materials.size() &&
           w.materials[w.selectedMaterial].successRate < 100)
-        c.Label("Unprotected: failure may destroy or downgrade equipment.");
+        c.Raw("<div class='craft-warn'>Unprotected: a failure may destroy or downgrade this equipment.</div>");
       if (!w.notice->text.empty()) c.Rich(RichText(w.notice->text.c_str()));
-      if (result) {
-        c.Button("Refine again", Command(REFINING_BUTTON_AGAIN), !w.requestPending && !w.againButton->Disabled());
-        c.Button("Back", Command(REFINING_BUTTON_RETURN), !w.requestPending && !w.returnButton->Disabled());
-      } else c.Button("Refine", Command(ID_OK), ready && !w.refiningButton->Disabled());
-      c.Button("Probability guide", Command(REFINING_BUTTON_PROBABILITY));
+      const bool risky = !w.catalystEnabled && static_cast<size_t>(w.selectedMaterial) < w.materials.size() &&
+                         w.materials[w.selectedMaterial].successRate < 100;
+      c.BeginActions();
+      c.Button("Odds", Command(REFINING_BUTTON_PROBABILITY));
+      c.Gap();
       c.Button("Close", Command(ID_CANCEL), !w.requestPending && w.state != REFINING_STATE_PROCESS);
+      if (result) {
+        c.Button("Back", Command(REFINING_BUTTON_RETURN), !w.requestPending && !w.returnButton->Disabled());
+        c.Primary("Refine again", Command(REFINING_BUTTON_AGAIN), !w.requestPending && !w.againButton->Disabled());
+      } else if (risky) {
+        c.Danger("Refine", Command(ID_OK), ready && !w.refiningButton->Disabled());
+      } else {
+        c.Primary("Refine", Command(ID_OK), ready && !w.refiningButton->Disabled());
+      }
+      c.EndActions();
     }
   };
 
@@ -128,9 +143,12 @@ namespace {
         c.Label("Success: " + to_string(w.SuccessRate()) + "% (base " + to_string(w.baseSuccessRate) + "%)");
       }
       for (auto id : w.messageIds) c.Rich(RichText(LookupMessage(id)));
-      c.Button("Improve grade", Command(ID_OK), ready && w.info.blessingStepAmount > 0 && !w.startButton->Disabled());
-      c.Button("Probability guide", Command(GRADEENCHANT_BUTTON_PROBABILITY));
+      c.BeginActions();
+      c.Button("Odds", Command(GRADEENCHANT_BUTTON_PROBABILITY));
+      c.Gap();
       c.Button("Close", Command(ID_CANCEL), !w.requestPending);
+      c.Primary("Improve grade", Command(ID_OK), ready && w.info.blessingStepAmount > 0 && !w.startButton->Disabled());
+      c.EndActions();
     }
   };
 
@@ -163,8 +181,10 @@ namespace {
           }
         }, !box->m_disabled);
       }
-      c.Button("Merge " + to_string(count) + " stacks", Command(ID_OK), static_cast<long long>(count) >= static_cast<long long>(w.m_minSelection));
+      c.BeginActions();
       c.Button("Cancel", Command(ID_CANCEL));
+      c.Primary("Merge " + to_string(count) + " stacks", Command(ID_OK), static_cast<long long>(count) >= static_cast<long long>(w.m_minSelection));
+      c.EndActions();
     }
   };
 
@@ -206,8 +226,10 @@ namespace {
         for (const auto& p : recipe.results) c.Label(Name(p.itemId) + " x" + to_string(p.count) + " - " + to_string(p.rate / 10) + "." + to_string(p.rate % 10) + "%");
         c.Rich(RichText(w.m_resultText.c_str()));
       }
-      c.Button("Change materials", Command(ID_OK), selected && !w.m_button->Disabled());
+      c.BeginActions();
       c.Button("Close", Command(ID_CLOSE));
+      c.Primary("Change materials", Command(ID_OK), selected && !w.m_button->Disabled());
+      c.EndActions();
     }
   };
 
