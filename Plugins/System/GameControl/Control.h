@@ -56,6 +56,9 @@ namespace gamecontrol {
   void AbandonClick();
   bool StartServer(int port, const RoHostApi* host);
   int ServerPort();
+  // Actions.cpp (game thread), for game_wait.
+  bool WindowShown(const Json& window);
+  unsigned CountActors(CGameMode& game, const std::string& name, const std::string& kind);
   bool InstallPanel(const RoHostApi* host);
   void UpdatePanel(CGameMode* game, ULONGLONG now);
   void LogAction(const char* tool, bool failed, ULONGLONG elapsed);

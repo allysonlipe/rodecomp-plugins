@@ -93,6 +93,8 @@
 #include "Contents/Camera/Camera.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
+#include "Contents/Map/MapInfoMgr.h"
+#include "Client/Mode/ModeFade.h"
 #include "Contents/World/World.h"
 #include "Network/TextEncoding.h"
 #include "Render/Renderer.h"
@@ -425,8 +427,8 @@ namespace {
       std::string want = args.at("map").as_string();
       if (want.size() < 4 || want.compare(want.size() - 4, 4, ".rsw") != 0) want += ".rsw";
       met = !map.empty() && _stricmp(map.c_str(), want.c_str()) == 0 &&
-            (!args.contains("x") || args.at("x").as<int>() == x) && (!args.contains("y") || args.at("y").as<int>() == y);
-    } else if (until == "still") {
+            (!args.contains("cell") || (args.at("cell")[0].as<int>() == x && args.at("cell")[1].as<int>() == y));
+    } else if (until == "still" || until == "settled") {
       if (!GameReady(game)) {
         request.stillSince = frame;
       } else {
@@ -436,12 +438,37 @@ namespace {
         if (std::memcmp(now, request.camera, sizeof(now)) != 0) request.stillSince = frame;
         std::memcpy(request.camera, now, sizeof(now));
       }
+      // settled: also the map's fade-in over (CMode::DrawFadeIn draws for 255 ms from g_modeFadeTick, armed by
+      // fadeInRequested) and its name banner gone (CMapInfoMgr::DrawMapName deletes m_display when it ends).
+      if (until == "settled" && GameReady(game)) {
+        const bool fading = game->fadeInRequested != 0 || timeGetTime() - g_modeFadeTick < 255;
+        const bool banner = g_mapInfoMgr && g_mapInfoMgr->m_display;
+        if (fading || banner) request.stillSince = frame;
+        request.seen += fading ? ", fading in" : banner ? ", map name shown" : "";
+      }
       const unsigned needed = args.contains("frames") ? args.at("frames").as<unsigned>() : 10;
       met = GameReady(game) && frame - request.stillSince >= std::max(needed, 1u);
     } else if (until == "frames") {
       met = frame - request.initialFrame >= args.at("frames").as<unsigned>();
+    } else if (until == "window") {
+      const Json& window = args.at("window");
+      const bool want = !window.is_object() || !window.contains("open") || window.at("open").as<bool>();
+      const bool shown = (GameReady(game) || login) && WindowShown(window.is_object() ? window.at("id") : window);
+      request.seen += shown ? ", window open" : ", window closed";
+      // Opened, also wait two drawn frames: CustomUI builds a window's document the first time it opens and its
+      // layout can settle a frame later.
+      if (shown != want) request.stillSince = frame;
+      met = shown == want && (!want || frame - request.stillSince >= 2);
+    } else if (until == "actors") {
+      const Json& actors = args.at("actors");
+      const unsigned want = actors.contains("count") ? actors.at("count").as<unsigned>() : 1;
+      const unsigned have = GameReady(game) ? CountActors(*game, actors.contains("name") ? actors.at("name").as_string() : std::string(),
+                                                          actors.contains("kind") ? actors.at("kind").as_string() : std::string()) : 0;
+      request.seen += ", " + std::to_string(have) + " matching actors";
+      state.insert_or_assign("actors", have);
+      met = have >= want;
     } else {
-      throw std::invalid_argument("until must be ready, login, char_select, game, map, still or frames.");
+      throw std::invalid_argument("until must be ready, login, char_select, game, map, still, settled, frames, window or actors.");
     }
     if (!met) return std::nullopt;
     state.insert_or_assign("waited_ms", RealTickCount64() - request.startedAt);
@@ -1160,8 +1187,24 @@ Json Call(Tool tool, const Json& arguments) {
       throw std::invalid_argument("until map needs map.");
     if (arguments.at("until").as_string() == "frames" && !arguments.contains("frames"))
       throw std::invalid_argument("until frames needs frames.");
-    for (const char* name : {"x", "y", "frames"})
-      if (arguments.contains(name) && !arguments.at(name).is_uint64()) throw std::invalid_argument(std::string(name) + " must be a non-negative integer.");
+    if (arguments.at("until").as_string() == "window") {
+      if (!arguments.contains("window")) throw std::invalid_argument("until window needs window.");
+      const Json& w = arguments.at("window");
+      const Json& id = w.is_object() && w.contains("id") ? w.at("id") : w;
+      if (!(id.is_string() || id.is_uint64()) || (w.is_object() && w.contains("open") && !w.at("open").is_bool()))
+        throw std::invalid_argument("window must be an id or a game_open_window name, or {\"id\": either, \"open\": boolean}.");
+    }
+    if (arguments.at("until").as_string() == "actors") {
+      const Json* a = arguments.contains("actors") ? &arguments.at("actors") : nullptr;
+      if (!a || (a->contains("name") && !a->at("name").is_string()) || (a->contains("kind") && !a->at("kind").is_string()) ||
+          (a->contains("count") && !a->at("count").is_uint64()) || (!a->contains("name") && !a->contains("kind")))
+        throw std::invalid_argument("until actors needs actors: {\"name\": string and/or \"kind\": string, \"count\": integer}.");
+    }
+    if (arguments.contains("cell")) {
+      const Json& c = arguments.at("cell");
+      if (c.size() != 2 || !c[0].is_uint64() || !c[1].is_uint64()) throw std::invalid_argument("cell must be [x, y].");
+    }
+    if (arguments.contains("frames") && !arguments.at("frames").is_uint64()) throw std::invalid_argument("frames must be a non-negative integer.");
     request->number = arguments.contains("timeout") ? NumberArgument(arguments, "timeout", 60) : 30;
     if (!request->number) throw std::invalid_argument("timeout must be 1 to 60 seconds.");
     request->arguments = arguments;

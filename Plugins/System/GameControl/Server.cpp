@@ -69,12 +69,19 @@ namespace {
      {{"count", "integer", "Number of frames, or 0 to return immediately at the next update."}}},
     {Tool::Wait, "game_wait", "Block until the client reaches a state, checked on the game thread every frame, then report it; use instead of sleeping. "
      "ready: GameControl runs a frame (any mode). login, char_select, game: that mode (game = a world loaded with the player in it). "
-     "map: the world is loaded on `map` (and on cell x,y when given). still: in the world, the player's cell and the camera have not changed "
-     "for `frames` frames (default 10), e.g. after a walk, warp, zoom or rotation. frames: `frames` frames drawn. On timeout the error says what was seen last.",
-     {{"until", "string", "ready, login, char_select, game, map, still or frames."},
+     "map: the world is loaded on `map` (and the player stands on `cell` [x, y] when given). still: in the world, the player's cell and the camera "
+     "have not changed for `frames` frames (default 10), e.g. after a walk, warp, zoom or rotation. settled: still, and the map's fade-in and "
+     "its name banner are over (use before a screenshot after a warp). frames: `frames` frames drawn. "
+     "window: `window` (an id from game_windows or a game_open_window name) is open; {\"id\": that, \"open\": false} waits until it is closed. Opened, "
+     "it has also been drawn twice (with CustomUI, its replacement is shown). actors: `actors` {name, kind, count}: at least count (default 1) living actors in sight with "
+     "that exact name and/or kind (player, monster, npc, pet, homunculus, mercenary, elemental), as game_actors lists them. "
+     "On timeout the error says what was seen last.",
+     {{"until", "string", "ready, login, char_select, game, map, still, settled, frames, window or actors."},
       {"map", "string", "With map: map name, with or without .rsw.", true},
-      {"x", "integer", "With map: the cell column the player must stand on.", true}, {"y", "integer", "With map: the cell row.", true},
-      {"frames", "integer", "With still: unchanged frames needed (default 10). With frames: frames to draw.", true},
+      {"cell", "array", "With map: [x, y], the cell the player must stand on.", true},
+      {"frames", "integer", "With still or settled: unchanged frames needed (default 10). With frames: frames to draw.", true},
+      {"window", nullptr, "With window: a window id or game_open_window name (inventory, skills...), or {\"id\": either, \"open\": false} to wait until closed.", true},
+      {"actors", "object", "With actors: {\"name\": exact name, \"kind\": actor kind, \"count\": at least, default 1}.", true},
       {"timeout", "integer", "Seconds to wait, 1-60; default 30.", true}}},
     {Tool::FreezeClock, "game_freeze_clock", "Freeze or resume the clock the game and graphics plugins animate with, so the world draws the same frame again and again. Resuming continues from the frozen moment without a jump. Input, network and this server keep running.",
      {{"frozen", "boolean", "true to freeze from the next frame on, false to resume."}}},
