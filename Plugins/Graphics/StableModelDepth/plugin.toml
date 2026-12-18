@@ -1,6 +1,6 @@
 name = "StableModelDepth"
 category = "Graphics"
-version = "1.1.0"
+version = "1.1.1"
 description = "Stops walls and buildings from flickering where two map models overlap, such as wall corners and trims, when the camera moves."
 
 [settings.SeparateModels]
@@ -13,7 +13,7 @@ default = false
 type = "float"
 label = "Depth spacing"
 description = "How far apart the models are pushed in depth. Lower it if a model shows through one just in front of it; raise it if some overlaps still flicker."
-default = 0.02
-min = 0.005
+default = 0.0002
+min = 0.00001
 max = 0.2
-step = 0.005
+step = 0.00001
