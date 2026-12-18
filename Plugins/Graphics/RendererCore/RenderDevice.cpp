@@ -1,6 +1,9 @@
 #include "RenderDevice.h"
 #include "FrameStats.h"
 
+void NativeGameDraw(RenderExtensions* world);
+void DeleteNativeWorld(RenderExtensions* world);
+
 #include <algorithm>
 #include <cstring>
 
@@ -211,7 +214,8 @@ void RendererCore_SetAlphaSprites(AlphaSprites draw) {
 }
 
 bool RenderDevice::DrawAlphaSprites(const SpriteSource* sprites, UINT count) {
-  if (!extensions || !alphaSprites || m_lost || Target() || state.textureStage[1][D3DTSS_COLOROP] != D3DTOP_DISABLE)
+  // RendererDX12's (it casts `fast` to its device): native renderers have extensions too, for world callbacks.
+  if (!extensions || native || !alphaSprites || m_lost || Target() || state.textureStage[1][D3DTSS_COLOROP] != D3DTOP_DISABLE)
     return false;
   const auto& derived = Pipeline(false);
   if (!alphaSprites(fast, sprites, count, derived.key, derived.constants)) return false;
@@ -224,6 +228,7 @@ bool RenderDevice::DrawSprites(const SpriteQuad* quads, UINT count) {
   if (m_lost || Target() || state.textureStage[1][D3DTSS_COLOROP] != D3DTOP_DISABLE) return false;
   const auto& derived = Pipeline(false);
   if (!fast->Sprites(quads, count, derived.key, derived.constants)) return false;
+  if (native) NativeGameDraw(extensions);
   CountDraw(count * 4, count * 2);
   return true;
 }
@@ -286,10 +291,18 @@ void RenderDevice::DeriveState(DerivedState& derived, const GpuResource& target,
   constants.textureFactor = rs[D3DRS_TEXTUREFACTOR];
 }
 
+// NativeWorld.cpp: the queues' world callbacks for a driver that offers them, else null.
+RenderExtensions* MakeNativeWorldExtensions(RenderDevice& owner, NativeDevice* driver);
+void ForgetNativeWorld(RenderDevice& owner);
+
 namespace {
   class NativeRenderer final : public RenderDevice {
   public:
     explicit NativeRenderer(NativeDevice* driver) : m_driver(driver) { native = driver; }
+    ~NativeRenderer() override {
+      ForgetNativeWorld(*this);
+      m_driver.reset();
+    }
     HRESULT Initialize(HWND handle, UINT w, UINT h, const char* display, bool uncapped) override {
       window = handle;
       width = w;
@@ -297,7 +310,11 @@ namespace {
       m_uncapped = uncapped;
       native->fastEnabled = fastEnabled;
       const HRESULT result = native->Initialize(handle, w, h, display, uncapped);
-      if (SUCCEEDED(result)) fast = native->fast;
+      if (SUCCEEDED(result)) {
+        fast = native->fast;
+        m_world.reset(MakeNativeWorldExtensions(*this, native));
+        extensions = m_world.get();
+      }
       return result;
     }
     HRESULT Resize(UINT w, UINT h) override {
@@ -325,6 +342,7 @@ namespace {
     }
     void SubmitDraw(D3D_PRIMITIVE_TOPOLOGY topology, UINT count, const void* vertices, UINT vertexCount, UINT stride,
                     const std::uint16_t* indices, std::uint32_t key, const DrawConstants& constants) override {
+      NativeGameDraw(extensions);
       native->Draw(m_target, topology, count, vertices, vertexCount, stride, indices, key, constants, state.textures[0], state.textures[1]);
     }
     void Blit(GpuResource& source, const RECT& from, const RECT& to) override {
@@ -364,6 +382,7 @@ namespace {
       native->WriteScene(pixels);
     }
   private:
+    std::unique_ptr<RenderExtensions, decltype(&DeleteNativeWorld)> m_world{nullptr, DeleteNativeWorld};
     std::unique_ptr<NativeDevice> m_driver;
     GpuResource* m_target = nullptr;
     bool m_uncapped = false;
