@@ -26,6 +26,7 @@
 #include <algorithm>
 #include <cmath>
 #include <deque>
+#include <iterator>
 #include <unordered_map>
 #include <vector>
 
@@ -37,66 +38,64 @@ namespace grass {
       float x, z, born;
     };
 
+    // A foot: the actor it belongs to (its walker's key - an actor's address while it lives) and where it stands.
+    struct Foot {
+      const void* who;
+      vector3d at;
+    };
+
     class Tracker {
     public:
       static constexpr size_t kMax = 64;       // the newest kept
       static constexpr float kStride = 4.5f;   // world units between steps
 
-      void Update(const std::vector<vector3d>& feet, float time, float life) {
-        taken_.assign(walkers_.size(), false);
-        for (const vector3d& f : feet) {
-          // The walker it is: the nearest seen last within 8 units.
-          int best = -1;
-          float bestD2 = 8.0f * 8.0f;
-          for (size_t i = 0; i < walkers_.size(); ++i) {
-            if (taken_[i]) continue;
-            const float wx = walkers_[i].x - f.x, wz = walkers_[i].z - f.z, d2 = wx * wx + wz * wz;
-            if (d2 < bestD2) {
-              bestD2 = d2;
-              best = static_cast<int>(i);
-            }
-          }
-          if (best < 0) {
-            walkers_.push_back({f.x, f.z, f.x, f.z, time, false});
-            taken_.push_back(true);
-            continue;
-          }
-          taken_[best] = true;
-          Walker& w = walkers_[best];
-          w.x = f.x;
-          w.z = f.z;
+      void Update(const std::vector<Foot>& feet, float time, float life) {
+        for (const Foot& foot : feet) {
+          const vector3d& f = foot.at;
+          // Its walker by the actor it is, no search (100 monsters in one spot cost 100 lookups, not 100 x 100).
+          // An address taken again by a new actor finds the old one's walker far off: a warp, no trail.
+          auto [it, fresh] = walkers_.try_emplace(foot.who, Walker{f.x, f.z, time, false});
+          Walker& w = it->second;
           w.seen = time;
-          const float dx = f.x - w.lastX, dz = f.z - w.lastZ, d = std::hypot(dx, dz);
-          if (d > kStride * 6.0f) {  // a warp, a jump of the camera: no trail across
+          if (fresh) continue;
+          const float dx = f.x - w.lastX, dz = f.z - w.lastZ, d2 = dx * dx + dz * dz;
+          if (d2 < kStride * kStride) continue;  // most frames: not a stride yet, no square root
+          if (d2 > kStride * kStride * 36.0f) {  // a warp, a jump of the camera: no trail across
             w.lastX = f.x;
             w.lastZ = f.z;
             continue;
           }
-          if (d < kStride) continue;
-          const float side = (w.left ? -0.9f : 0.9f) / d;
+          const float side = (w.left ? -0.9f : 0.9f) / std::sqrt(d2);
           steps_.push_back({f.x - dz * side, f.z + dx * side, time});
+          ++revision_;
           w.left = !w.left;
           w.lastX = f.x;
           w.lastZ = f.z;
         }
-        for (size_t i = walkers_.size(); i-- > 0;)
-          if (time - walkers_[i].seen > 1.0f) walkers_.erase(walkers_.begin() + static_cast<long>(i));
-        while (!steps_.empty() && (time - steps_.front().born > life || steps_.size() > kMax)) steps_.pop_front();
+        for (auto it = walkers_.begin(); it != walkers_.end();)
+          it = time - it->second.seen > 1.0f ? walkers_.erase(it) : std::next(it);
+        while (!steps_.empty() && (time - steps_.front().born > life || steps_.size() > kMax)) {
+          steps_.pop_front();
+          ++revision_;
+        }
       }
       const std::deque<Step>& Steps() const { return steps_; }
+      // Changes whenever a step is added or dropped.
+      unsigned Revision() const { return revision_; }
       void Clear() {
         walkers_.clear();
+        if (!steps_.empty()) ++revision_;
         steps_.clear();
       }
 
     private:
       struct Walker {
-        float x, z, lastX, lastZ, seen;
+        float lastX, lastZ, seen;  // its last step; when it was last seen
         bool left;
       };
-      std::vector<Walker> walkers_;
-      std::vector<bool> taken_;
+      std::unordered_map<const void*, Walker> walkers_;
       std::deque<Step> steps_;
+      unsigned revision_ = 0;
     };
 
     float AgeOf(const Step& s, float now, float life) {
@@ -113,7 +112,7 @@ namespace grass {
     void BuildTrample(const std::deque<Step>& steps, float now, float life, TrampleGrid& out, std::vector<float>& sums) {
       constexpr float kReach = 3.4641016f;
       constexpr int n = TrampleGrid::kSide;
-      out.texels.clear();
+      out.texels.reset();
       float x0 = 0, z0 = 0, x1 = 0, z1 = 0;
       bool any = false;
       for (const Step& s : steps) {
@@ -152,13 +151,14 @@ namespace grass {
             t[2] *= 1.0f + (std::clamp(dd / 9.0f, 0.0f, 1.0f) - 1.0f) * (1.0f - age);
           }
       }
-      out.texels.resize(static_cast<size_t>(n) * n * 4);
+      auto texels = std::make_shared<std::vector<std::uint8_t>>(static_cast<size_t>(n) * n * 4);
       for (size_t i = 0, j = 0; i < sums.size(); i += 3, j += 4) {
-        out.texels[j] = Byte(0.5f * sums[i]);
-        out.texels[j + 1] = Byte(0.5f * sums[i + 1]);
-        out.texels[j + 2] = Byte(sums[i + 2]);
-        out.texels[j + 3] = 128;
+        (*texels)[j] = Byte(0.5f * sums[i]);
+        (*texels)[j + 1] = Byte(0.5f * sums[i + 1]);
+        (*texels)[j + 2] = Byte(sums[i + 2]);
+        (*texels)[j + 3] = 128;
       }
+      out.texels = std::move(texels);
     }
 
     // Dew on the grass, 0-1: at dawn and in the morning, gone by noon.
@@ -175,7 +175,7 @@ namespace grass {
 
     struct Building {
       Tracker tracker;
-      std::vector<vector3d> feet;
+      std::vector<Foot> feet;
       std::vector<float> sums;
       const GroundGeometry* ground = nullptr;
       int cellsColumn = 0, cellsRow = 0;  // the grid's first cell
@@ -183,7 +183,11 @@ namespace grass {
       unsigned revision = 0;
       const GroundGeometry* waterGround = nullptr;
       float waterTop = 1e9f;
+      TrampleGrid lastTrample;   // the steps' grid last built, and its revision
+      unsigned trampleSteps = 0;  // the tracker's revision it was built from
+      float trampleBuilt = 0.0f;  // and when
     } g_building;
+    constexpr float kFadeSteps = 64.0f;
 
     // The highest the map's water comes (its level less its waves; up is -y), when some ground lies under it (the
     // game draws a water cell only there); none: far below.
@@ -463,10 +467,23 @@ namespace grass {
       feet.clear();
       if (life > 0.0f) {
         for (CGameActor* actor : world->actors)
-          if (actor && actor->render.visible && actor->render.shadowVisible && feet.size() < 256) feet.push_back(actor->placement.position);
+          if (actor && actor->render.visible && actor->render.shadowVisible && feet.size() < 256) feet.push_back({actor, actor->placement.position});
         g_building.tracker.Update(feet, now, life);
       }
-      BuildTrample(g_building.tracker.Steps(), now, life, out.trample, g_building.sums);
+      // The steps' grid rebuilt only when a step came or went, and while steps fade, kFadeSteps times over their life
+      // (a byte's fade is 1/127 of it: steps of under 2 %, unseen) - not every frame. The render side uploads it on a
+      // new revision alone.
+      TrampleGrid& grid = g_building.lastTrample;
+      const std::deque<Step>& steps = g_building.tracker.Steps();
+      const unsigned stepsSeen = g_building.tracker.Revision();
+      const bool fading = grid.texels && now - g_building.trampleBuilt >= life / kFadeSteps;
+      if (stepsSeen != g_building.trampleSteps || fading) {
+        g_building.trampleSteps = stepsSeen;
+        g_building.trampleBuilt = now;
+        BuildTrample(steps, now, life, grid, g_building.sums);
+        ++grid.revision;
+      }
+      out.trample = grid;  // the texels shared, not copied
 
       const vector3d& target = view->camera.target;
       if (out.world) {

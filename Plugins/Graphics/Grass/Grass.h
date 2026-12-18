@@ -50,7 +50,8 @@ namespace grass {
     static constexpr int kSide = 128;
     float originX = 0.0f, originZ = 0.0f;  // the world at texel (0, 0)'s outer corner
     float cell = 0.5f;                     // world units a texel's side
-    std::vector<std::uint8_t> texels;      // empty: no step holds anything
+    std::shared_ptr<const std::vector<std::uint8_t>> texels;  // null: no step holds anything
+    unsigned revision = 0;                 // changes only when texels or the grid's place change
   };
 
   // Each ground cell's lowest and highest y (two floats a cell, row by row; lowest > highest: no ground), at most

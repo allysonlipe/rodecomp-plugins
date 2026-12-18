@@ -299,6 +299,7 @@ technique Grass {
       int textures[kTextures] = {};
       std::vector<unsigned char> uniforms;
       Texture color, steps, cells;
+      unsigned stepsRevision = 0;  // the steps' grid in `steps` (0: none uploaded)
       format colorFormat = format::unknown;
       unsigned width = 0, height = 0, maskHeight = 0;
       RenderLayerTarget* mask = nullptr;   // width x (mask rows + tiles high)
@@ -409,8 +410,11 @@ technique Grass {
       Fail(frame.device, "the picture could not be copied");
       return;
     }
-    const bool held = !in.trample.texels.empty();
-    if (held) RenderLayer_UpdateTexture(frame, g_state.steps.res, in.trample.texels.data(), TrampleGrid::kSide * 4, TrampleGrid::kSide * TrampleGrid::kSide * 4);
+    const bool held = in.trample.texels != nullptr;
+    if (held && in.trample.revision != g_state.stepsRevision) {
+      RenderLayer_UpdateTexture(frame, g_state.steps.res, in.trample.texels->data(), TrampleGrid::kSide * 4, TrampleGrid::kSide * TrampleGrid::kSide * 4);
+      g_state.stepsRevision = in.trample.revision;
+    }
     const CellGrid* cells = in.cells.get();
     const bool haveCells = cells && cells->side > 0.0f && cells->width > 0;
     if (haveCells && (cells != g_state.uploadedCells || cells->revision != g_state.uploadedRevision)) {

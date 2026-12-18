@@ -90,6 +90,7 @@ struct BladeOut {
   float2 uv : TEXCOORD1;
   float4 head : TEXCOORD2;  // a flower's colour; a: 1 on a tuft's flowered card
   float fade : TEXCOORD3;
+  float far : TEXCOORD4;  // 1: past the cores' reach (the edges' pass blends the whole card)
 };
 
 // A tuft: three crossed cards 60 degrees apart, each a picture of many thin blades (CardTexture: G the blades' shade,
@@ -102,6 +103,7 @@ BladeOut VSBlade(float3 root : TEXCOORD0, float4 look : TEXCOORD1) {
   o.uv = float2(0.0, 0.0);
   o.head = float4(0.0, 0.0, 0.0, 0.0);
   o.fade = 0.0;
+  o.far = 0.0;
   int corner = int(look.a * 255.0 + 0.5);
   int card = corner / 6, k = corner - card * 6;
   float sideOf = (k == 0 || k == 3 || k == 5) ? -1.0 : 1.0;
@@ -110,7 +112,14 @@ BladeOut VSBlade(float3 root : TEXCOORD0, float4 look : TEXCOORD1) {
   float3 v = toView(root);
   if (v.z < Decode.x + 1.0) return o;
   float dist = length(root.xz - Field.xy);
-  if (dist > Field.z) return o;
+  if (dist > Field.z || dist > Misc.w) return o;  // Misc.w: the cores' pass draws the near tufts alone
+  // thinned with the distance by its own key (look.b), faded over a band: never cut whole as the camera moves.
+  // Decided before the ground is read: a thinned tuft costs no texture reads
+  float keep = dist <= Field.w ? 1.0 : (Field.w / dist) * (Field.w / dist);
+  float thinned = saturate((keep * Blade.y * 1.25 - look.b) / (0.25 * Blade.y * keep + 1e-4));
+  float coming = thinned * (1.0 - smoothstep(Field.z * 0.5, Field.z * 0.97, dist));
+  if (card == 2) coming *= 1.0 - smoothstep(Field.w * 1.25, Field.w * 1.8, dist);  // the third card near only
+  if (coming <= 0.01) return o;
   // the ground round the root, as the picture shows it: five taps over a patch of the world 2.4 units across, so the
   // tuft's colour and green test stay put as the camera moves (one pixel under the root changed every frame on the
   // ground's noisy texture: the tufts swapped colour and came and went)
@@ -137,13 +146,7 @@ BladeOut VSBlade(float3 root : TEXCOORD0, float4 look : TEXCOORD1) {
     hold = t.xy * 2.0;
     h *= 0.4 + 0.6 * saturate(t.z);  // trodden down
   }
-  // the third card gone before the near field's edge; the far edge fading into the ground's own picture
-  float coming = 1.0 - smoothstep(Field.z * 0.5, Field.z * 0.97, dist);
-  if (card == 2) coming *= 1.0 - smoothstep(Field.w * 1.25, Field.w * 1.8, dist);
-  // thinned with the distance by its own key (look.b), faded over a band: never cut whole as the camera moves
-  float keep = dist <= Field.w ? 1.0 : (Field.w / dist) * (Field.w / dist);
-  coming *= saturate((keep * Blade.y * 1.25 - look.b) / (0.25 * Blade.y * keep + 1e-4));
-  if (h < 0.05 || coming <= 0.01) return o;
+  if (h < 0.05) return o;
   float turnBy = hash12(id + 7.3) * 3.14159 + card * 1.0471976;
   float2 along = float2(cos(turnBy), sin(turnBy));
   float wide = (1.3 + 0.6 * hash12(id + 3.3)) * (1.0 + 0.6 * need);
@@ -174,6 +177,7 @@ BladeOut VSBlade(float3 root : TEXCOORD0, float4 look : TEXCOORD1) {
   if (look.r > 0.5 && card == 0)
     o.head = float4(flowerColour(hash12(id + 17.9), int(Misc.z + 0.5)) * (0.75 + 0.4 * rc.g), 1.0);
   o.fade = coming * saturate((v.z - Decode.x - 1.0) / 2.5);
+  o.far = dist > Field.w * 2.0 ? 1.0 : 0.0;
   o.position = clipOf(p);
   return o;
 }
@@ -205,7 +209,8 @@ float4 PSCore(BladeOut i) : SV_Target {
 float4 PSEdge(BladeOut i) : SV_Target {
   float a;
   float4 c = bladeColour(i, a);
-  float edge = saturate((c.a - 0.5) / max(fwidth(c.a), 1e-3) + 0.5);
+  // past the cores' reach the minified cards are blended alone, by their blurred coverage
+  float edge = i.far > 0.5 ? c.a : saturate((c.a - 0.5) / max(fwidth(c.a), 1e-3) + 0.5);
   if (edge < 0.01) discard;
   return float4(c.rgb, edge);
 }
@@ -226,6 +231,7 @@ technique GrassWorld {
     enum Tex { kColor, kStepsTex, kCardTex, kTextures };
     const char* const kTextureNames[kTextures] = {"ColorTexture", "StepsTexture", "CardTexture"};
     constexpr unsigned kUploadsPerFrame = 6;
+    constexpr float kCoreReach = 2.0f * kTuftFull;
 
     // The cards' picture: two variants side by side, each ~38 thin blades drawn at twice the size and averaged down
     // (the one level RenderLayer textures have): G the blade's shade, dark at its root and light to its tip; R a
@@ -369,6 +375,7 @@ technique GrassWorld {
       int textures[kTextures] = {};
       std::vector<unsigned char> uniforms;
       Texture color, steps, card;
+      unsigned stepsRevision = 0;  // the steps' grid in `steps` (0: none uploaded)
       format colorFormat = format::unknown;
       unsigned width = 0, height = 0;
       std::unordered_map<std::uint64_t, RenderLayerBuffer*> buffers;  // by chunk serial
@@ -495,8 +502,11 @@ technique GrassWorld {
       Fail(frame.device, "the picture could not be copied");
       return;
     }
-    const bool held = !in.trample.texels.empty();
-    if (held) RenderLayer_UpdateTexture(frame, g_state.steps.res, in.trample.texels.data(), TrampleGrid::kSide * 4, TrampleGrid::kSide * TrampleGrid::kSide * 4);
+    const bool held = in.trample.texels != nullptr;
+    if (held && in.trample.revision != g_state.stepsRevision) {
+      RenderLayer_UpdateTexture(frame, g_state.steps.res, in.trample.texels->data(), TrampleGrid::kSide * 4, TrampleGrid::kSide * TrampleGrid::kSide * 4);
+      g_state.stepsRevision = in.trample.revision;
+    }
 
     const float* v = in.fromWorld;
     const float* m = in.toWorld;
@@ -520,6 +530,9 @@ technique GrassWorld {
     if (g_state.textures[kCardTex] >= 0) textures[g_state.textures[kCardTex]] = g_state.card.view;
     std::uint64_t vertices = 0;
     for (unsigned pass = 0; pass < 2; ++pass) {
+      // The cores' pass near the target alone: further off the cards are minified and the edges' pass blends them
+      // whole by their blurred coverage - drawn the farthest chunks first, the order of the field's own depth.
+      Set(kMisc, in.time, held ? 1.0f : 0.0f, static_cast<float>(in.palette), pass == 0 ? kCoreReach : 1e9f);
       const bool bound = pass == 0 ? RenderLayer_BindPassDepthWrite(g_state.program, frame, 0, g_state.uniforms.data(), textures)
                                    : RenderLayer_BindPassDepth(g_state.program, frame, 1, g_state.uniforms.data(), textures);
       if (!bound) {
@@ -528,6 +541,11 @@ technique GrassWorld {
       }
       for (const ChunkDraw& d : in.draws) {
         const GrassChunk& chunk = *resident[d.chunk];
+        if (pass == 0) {  // no vertex work for the chunks past the cores' reach
+          const float dx = std::max({chunk.box[0] - in.target[0], 0.0f, in.target[0] - chunk.box[3]});
+          const float dz = std::max({chunk.box[2] - in.target[1], 0.0f, in.target[1] - chunk.box[5]});
+          if (dx * dx + dz * dz > kCoreReach * kCoreReach) continue;
+        }
         const auto found = g_state.buffers.find(chunk.serial);
         if (found == g_state.buffers.end()) continue;
         RenderLayer_DrawBuffer(frame, found->second, sizeof(BladeVertex), 0, d.vertices);
