@@ -296,7 +296,7 @@
 ?UseSpAmount@CSkillInfo@@QBEHH@Z 34d9a55daf781e1f
 ?UsesLevel@CSkillInfo@@SA_NH@Z 4ba851961efee0e8
 ?WindowProc@@YGJPAUHWND__@@IIJ@Z 58724d8b6d179b24
-# source 9db0b93f631df5ca
+# source 8dec41addf867531
 @ ?<lambda_invoker_cdecl>@_Closure_wrapper_06a537d2_1@@CAXPAXH@Z 4a559725c2cc5283
 @ ?<lambda_invoker_cdecl>@_Closure_wrapper_2ddc3b9e_10@@CAXAAVCUIGameSettingsUI@@H@Z 33a6ee14a8cf58e4
 @ ?<lambda_invoker_cdecl>@_Closure_wrapper_2ddc3b9e_11@@CAXAAVCUIGameSettingsUI@@H@Z fbd2a63e3d7de907
@@ -332,6 +332,8 @@
 @ ??$?0$$QAU?$pair@HH@std@@$$Z$$V@?$pair@$$CBU?$pair@HH@std@@H@std@@QAE@Upiecewise_construct_t@1@V?$tuple@$$QAU?$pair@HH@std@@@1@V?$tuple@$$V@1@@Z a9b5d929ed8138eb
 @ ??$?0$$QAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@$$Z$$V@?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@MM@2@@std@@QAE@Upiecewise_construct_t@1@V?$tuple@$$QAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@V?$tuple@$$V@1@@Z 5c144e07687456ec
 @ ??$?0$$QAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@$$Z$$V@?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@QAE@Upiecewise_construct_t@1@V?$tuple@$$QAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@V?$tuple@$$V@1@@Z eb0fbca3e53da888
+@ ??$?0$$V@?$_Compressed_pair@U?$default_delete@$$BY0A@G@std@@PAG$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z 6c36e2d8d3aa11d5
+@ ??$?0$$V@?$_Compressed_pair@U?$default_delete@$$BY0A@URenderVertex@@@std@@PAURenderVertex@@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z 6c36e2d8d3aa11d5
 @ ??$?0$$V@?$_Compressed_pair@U?$default_delete@VDataTypeRegister@Rml@@@std@@PAVDataTypeRegister@Rml@@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z 6c36e2d8d3aa11d5
 @ ??$?0$$V@?$_Compressed_pair@U?$default_delete@VVariableDefinition@Rml@@@std@@PAVVariableDefinition@Rml@@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z 6c36e2d8d3aa11d5
 @ ??$?0$$V@?$_Compressed_pair@U?$default_delete@VWindow@cui@@@std@@PAVWindow@cui@@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z 6c36e2d8d3aa11d5
@@ -430,6 +432,8 @@
 @ ??$?0PAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@MM@2@@std@@PAX@std@@_N$0A@@?$pair@PAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@MM@2@@std@@PAX@std@@_N@std@@QAE@$$QAPAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@MM@2@@std@@PAX@1@$$QA_N@Z 2421e4d885bb61de
 @ ??$?0PAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PAX@std@@_N$0A@@?$pair@PAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PAX@std@@_N@std@@QAE@$$QAPAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PAX@1@$$QA_N@Z 2421e4d885bb61de
 @ ??$?0PAURenderVertex@@U?$default_delete@$$BY0A@URenderVertex@@@std@@$0A@X@?$unique_ptr@$$BY0A@URenderVertex@@U?$default_delete@$$BY0A@URenderVertex@@@std@@@std@@QAE@PAURenderVertex@@@Z e8f6a3b3591e8dbb
+@ ??$?0U?$default_delete@$$BY0A@G@std@@$0A@@?$unique_ptr@$$BY0A@GU?$default_delete@$$BY0A@G@std@@@std@@QAE@XZ ef505ec2e91129c0
+@ ??$?0U?$default_delete@$$BY0A@URenderVertex@@@std@@$0A@@?$unique_ptr@$$BY0A@URenderVertex@@U?$default_delete@$$BY0A@URenderVertex@@@std@@@std@@QAE@XZ ef505ec2e91129c0
 @ ??$?0U?$default_delete@V?$ArrayDefinition@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Rml@@@std@@$0A@@?$unique_ptr@V?$ArrayDefinition@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Rml@@U?$default_delete@V?$ArrayDefinition@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Rml@@@std@@@std@@QAE@PAV?$ArrayDefinition@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Rml@@@Z e8f6a3b3591e8dbb
 @ ??$?0U?$default_delete@V?$ArrayDefinition@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Rml@@@std@@PAV?$ArrayDefinition@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Rml@@@?$_Compressed_pair@U?$default_delete@VVariableDefinition@Rml@@@std@@PAVVariableDefinition@Rml@@$00@std@@QAE@U_One_then_variadic_args_t@1@$$QAU?$default_delete@V?$ArrayDefinition@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Rml@@@1@$$QAPAV?$ArrayDefinition@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Rml@@@Z 8177741b2daa40ec
 @ ??$?0U?$default_delete@V?$ScalarDefinition@H@Rml@@@std@@$0A@@?$unique_ptr@V?$ScalarDefinition@H@Rml@@U?$default_delete@V?$ScalarDefinition@H@Rml@@@std@@@std@@QAE@PAV?$ScalarDefinition@H@Rml@@@Z e8f6a3b3591e8dbb
@@ -1784,6 +1788,7 @@
 @ ??$equal@PBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBV12@U?$equal_to@X@2@@std@@YA_NQBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@00U?$equal_to@X@0@@Z 03bb48372b474ef0
 @ ??$exchange@HW4MouseButtonState@@@std@@YAHAAH$$QAW4MouseButtonState@@@Z 6ae6450241c3fb3e
 @ ??$exchange@II@std@@YAIAAI$$QAI@Z 6ae6450241c3fb3e
+@ ??$exchange@PAGAAPAG@std@@YAPAGAAPAG0@Z 6ae6450241c3fb3e
 @ ??$exchange@PAH$$T@std@@YAPAHAAPAH$$QA$$T@Z 6ae6450241c3fb3e
 @ ??$exchange@PAU?$_Tree_node@U?$pair@$$CBHJ@std@@PAX@std@@AAPAU12@@std@@YAPAU?$_Tree_node@U?$pair@$$CBHJ@std@@PAX@0@AAPAU10@0@Z 6ae6450241c3fb3e
 @ ??$exchange@PAU?$_Tree_node@U?$pair@$$CBHUGuildMemberManageEntry@@@std@@PAX@std@@$$T@std@@YAPAU?$_Tree_node@U?$pair@$$CBHUGuildMemberManageEntry@@@std@@PAX@0@AAPAU10@$$QA$$T@Z 6ae6450241c3fb3e
@@ -1797,6 +1802,7 @@
 @ ??$exchange@PAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@MM@2@@std@@PAX@std@@AAPAU12@@std@@YAPAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@MM@2@@std@@PAX@0@AAPAU10@0@Z 6ae6450241c3fb3e
 @ ??$exchange@PAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PAX@std@@$$T@std@@YAPAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PAX@0@AAPAU10@$$QA$$T@Z 6ae6450241c3fb3e
 @ ??$exchange@PAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PAX@std@@AAPAU12@@std@@YAPAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PAX@0@AAPAU10@0@Z 6ae6450241c3fb3e
+@ ??$exchange@PAURenderVertex@@AAPAU1@@std@@YAPAURenderVertex@@AAPAU1@0@Z 6ae6450241c3fb3e
 @ ??$exchange@PAUVertex@Rml@@$$T@std@@YAPAUVertex@Rml@@AAPAU12@$$QA$$T@Z 6ae6450241c3fb3e
 @ ??$exchange@PAV?$ArrayDefinition@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Rml@@$$T@std@@YAPAV?$ArrayDefinition@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Rml@@AAPAV12@$$QA$$T@Z 6ae6450241c3fb3e
 @ ??$exchange@PAV?$ScalarDefinition@H@Rml@@$$T@std@@YAPAV?$ScalarDefinition@H@Rml@@AAPAV12@$$QA$$T@Z 6ae6450241c3fb3e
@@ -2189,6 +2195,8 @@
 @ ??$next@V?$_List_iterator@V?$_List_val@U?$_List_simple_types@VCTabInfoData@SelectPackageItemBox@@@std@@@std@@@std@@@std@@YA?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@VCTabInfoData@SelectPackageItemBox@@@std@@@std@@@0@V10@H@Z e49e604b39183b1f
 @ ??$reinterpret_cast_no_cast_align_warning@PAV?$DataNode@V?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@$00@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@@detail@robin_hood@@YAPAV?$DataNode@V?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@$00@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@01@PAX@Z 93e56a5b52f24625
 @ ??$replace@V?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@std@@D@std@@YAXV?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@0@0ABD1@Z 43f8bf0761a13c17
+@ ??$reset@PAGX@?$unique_ptr@$$BY0A@GU?$default_delete@$$BY0A@G@std@@@std@@QAEXPAG@Z cc3a133dd21e3955
+@ ??$reset@PAURenderVertex@@X@?$unique_ptr@$$BY0A@URenderVertex@@U?$default_delete@$$BY0A@URenderVertex@@@std@@@std@@QAEXPAURenderVertex@@@Z cc3a133dd21e3955
 @ ??$rmlui_dynamic_cast@PAVElementFormControl@Rml@@PAVElement@2@@@YAPAVElementFormControl@Rml@@PAVElement@1@@Z e687190c52b8ae04
 @ ??$rmlui_dynamic_cast@PAVElementFormControlInput@Rml@@PAVElement@2@@@YAPAVElementFormControlInput@Rml@@PAVElement@1@@Z 4152a8ce589fc9a5
 @ ??$rmlui_dynamic_cast@PAVElementFormControlSelect@Rml@@PAVElement@2@@@YAPAVElementFormControlSelect@Rml@@PAVElement@1@@Z 90edd647beeae420
@@ -2882,6 +2890,7 @@
 @ ??4Controls@cui@@QAEAAV01@$$QAV01@@Z 7a208af5c79c17ff
 @ ??4Geometry@Rml@@QAEAAV01@$$QAV01@@Z f7ffc76dc758cfe3
 @ ??4_Iterator_base12@std@@QAEAAU01@ABU01@@Z 885aaa5cd55a6a4a
+@ ??8?$Vector2@M@Rml@@QBE_NV01@@Z 59fade25ded01e13
 @ ??8?$_Deque_const_iterator@V?$_Deque_val@U?$_Deque_simple_types@URenderCommand@@@std@@@std@@@std@@QBE_NABV01@@Z 98d05fdd3a7dee75
 @ ??8?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@H@std@@@std@@@std@@QBE_NABV01@@Z 0a7cdf859787700b
 @ ??8?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@K@std@@@std@@@std@@QBE_NABV01@@Z 0a7cdf859787700b
@@ -3012,6 +3021,7 @@
 @ ??A?$vector@UMaterialListEntry@@V?$allocator@UMaterialListEntry@@@std@@@std@@QAEAAUMaterialListEntry@@I@Z 78a0d315ee4a34b7
 @ ??A?$vector@URefiningMaterial@@V?$allocator@URefiningMaterial@@@std@@@std@@QAEAAURefiningMaterial@@I@Z d91e681a7795f26f
 @ ??A?$vector@USearchStoreResult@@V?$allocator@USearchStoreResult@@@std@@@std@@QAEAAUSearchStoreResult@@I@Z 40402406497eb527
+@ ??A?$vector@UVertex@Rml@@V?$allocator@UVertex@Rml@@@std@@@std@@QAEAAUVertex@Rml@@I@Z df314581eda71ed2
 @ ??A?$vector@UVertex@Rml@@V?$allocator@UVertex@Rml@@@std@@@std@@QBEABUVertex@Rml@@I@Z df314581eda71ed2
 @ ??A?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@I@Z c05eaba3c761772f
 @ ??A?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@I@Z c05eaba3c761772f
@@ -3512,7 +3522,7 @@
 @ ?Argument@UIAccBitmapButton@@QBEHXZ 2e241d49e40a1631
 @ ?BasePackId@CCashEmotionMgr@@QBEHXZ 96acfa69671b1374
 @ ?BeginList@Controls@cui@@QAEXXZ 94dafa58ac167778
-@ ?BeginRender@cui@@YAXXZ 48c22ca57b1fe290
+@ ?BeginRender@cui@@YAXXZ 382a21dbea61fe41
 @ ?BeginRow@Controls@cui@@QAEXXZ 912d137f3744bd54
 @ ?Bind@ControlsWindow@cui@@UAEXAAVDataModelConstructor@Rml@@@Z 7ea9c4b049a59106
 @ ?Bind@MapView@cui@@QAEXAAVDataModelConstructor@Rml@@@Z c3fb3068e015cedf
@@ -4848,6 +4858,7 @@
 @ ?_Unchecked_begin@?$vector@USearchStoreResult@@V?$allocator@USearchStoreResult@@@std@@@std@@QAEPAUSearchStoreResult@@XZ afd9af5832996bc9
 @ ?_Unchecked_begin@?$vector@USkillInfoEntry@@V?$allocator@USkillInfoEntry@@@std@@@std@@QBEPBUSkillInfoEntry@@XZ afd9af5832996bc9
 @ ?_Unchecked_begin@?$vector@UTransMenuItem@@V?$allocator@UTransMenuItem@@@std@@@std@@QAEPAUTransMenuItem@@XZ afd9af5832996bc9
+@ ?_Unchecked_begin@?$vector@UVertex@Rml@@V?$allocator@UVertex@Rml@@@std@@@std@@QAEPAUVertex@Rml@@XZ afd9af5832996bc9
 @ ?_Unchecked_begin@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ afd9af5832996bc9
 @ ?_Unchecked_begin@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QBEPBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ afd9af5832996bc9
 @ ?_Unchecked_begin@?$vector@V?$function@$$A6AXXZ@std@@V?$allocator@V?$function@$$A6AXXZ@std@@@2@@std@@QAEPAV?$function@$$A6AXXZ@2@XZ afd9af5832996bc9
@@ -4965,6 +4976,7 @@
 @ ?_Unchecked_end@?$vector@USearchStoreResult@@V?$allocator@USearchStoreResult@@@std@@@std@@QAEPAUSearchStoreResult@@XZ 78e4fbf1d9d96d3d
 @ ?_Unchecked_end@?$vector@USkillInfoEntry@@V?$allocator@USkillInfoEntry@@@std@@@std@@QBEPBUSkillInfoEntry@@XZ 78e4fbf1d9d96d3d
 @ ?_Unchecked_end@?$vector@UTransMenuItem@@V?$allocator@UTransMenuItem@@@std@@@std@@QAEPAUTransMenuItem@@XZ 78e4fbf1d9d96d3d
+@ ?_Unchecked_end@?$vector@UVertex@Rml@@V?$allocator@UVertex@Rml@@@std@@@std@@QAEPAUVertex@Rml@@XZ 78e4fbf1d9d96d3d
 @ ?_Unchecked_end@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ 78e4fbf1d9d96d3d
 @ ?_Unchecked_end@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QBEPBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ 78e4fbf1d9d96d3d
 @ ?_Unchecked_end@?$vector@V?$function@$$A6AXXZ@std@@V?$allocator@V?$function@$$A6AXXZ@std@@@2@@std@@QAEPAV?$function@$$A6AXXZ@2@XZ 78e4fbf1d9d96d3d
@@ -5647,6 +5659,7 @@
 @ _vsnprintf 20570089cdf569ff
 @ _wmemcpy 5bcc5c06d718b520
 @ _wmemset 1d9180b527567bab
+@ static:??$?0$$V@?$_Compressed_pair@U?$default_delete@UConverted@?A@@@std@@PAUConverted@?A@@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z 6c36e2d8d3aa11d5
 @ static:??$?0$$V@?$_Compressed_pair@V?$allocator@U?$_Tree_node@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@PAX@std@@@std@@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z bc64e68c235b440f
 @ static:??$?0$$V@?$_Compressed_pair@V?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@std@@@std@@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z bc64e68c235b440f
 @ static:??$?0$$V@?$_Compressed_pair@V?$allocator@UAbility@?A@@@std@@V?$_Vector_val@U?$_Simple_types@UAbility@?A@@@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z f6455ede031ef759
@@ -5673,10 +5686,12 @@
 @ static:??$?0$$V@?$_Compressed_pair@V?$allocator@UTab@?A@@@std@@V?$_Vector_val@U?$_Simple_types@UTab@?A@@@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z f6455ede031ef759
 @ static:??$?0$$V@?$_Compressed_pair@V?$allocator@UTile@?A@@@std@@V?$_Vector_val@U?$_Simple_types@UTile@?A@@@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z f6455ede031ef759
 @ static:??$?0$$V@?$_Compressed_pair@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@V?$_Vector_val@U?$_Simple_types@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z f6455ede031ef759
+@ static:??$?0$$V@?$_Compressed_pair@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@V?$_Vector_val@U?$_Simple_types@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z f6455ede031ef759
 @ static:??$?0$$V@?$_Compressed_pair@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@V?$_Vector_val@U?$_Simple_types@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z f6455ede031ef759
 @ static:??$?0$$V@?$_Ref_count_obj2@UHeadImage@?A@@@std@@QAE@XZ 052c25f23e491767
 @ static:??$?0AAPAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@std@@_N$0A@@?$pair@PAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@std@@_N@std@@QAE@AAPAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@1@$$QA_N@Z 2421e4d885bb61de
 @ static:??$?0AAPAUBlock@Arena@?A@@@?$_Compressed_pair@U?$default_delete@UBlock@Arena@?A@@@std@@PAUBlock@Arena@?A@@$00@std@@QAE@U_Zero_then_variadic_args_t@1@AAPAUBlock@Arena@?A@@@Z affa44c6a98090e0
+@ static:??$?0AAPAUConverted@?A@@@?$_Compressed_pair@U?$default_delete@UConverted@?A@@@std@@PAUConverted@?A@@$00@std@@QAE@U_Zero_then_variadic_args_t@1@AAPAUConverted@?A@@@Z affa44c6a98090e0
 @ static:??$?0AAPAUEffects@?A@@@?$_Compressed_pair@U?$default_delete@UEffects@?A@@@std@@PAUEffects@?A@@$00@std@@QAE@U_Zero_then_variadic_args_t@1@AAPAUEffects@?A@@@Z affa44c6a98090e0
 @ static:??$?0AAPAUFace@?A@@@?$_Compressed_pair@U?$default_delete@UFace@?A@@@std@@PAUFace@?A@@$00@std@@QAE@U_Zero_then_variadic_args_t@1@AAPAUFace@?A@@@Z affa44c6a98090e0
 @ static:??$?0AAPAUPerson@?A@@AAPAU01@$0A@@?$pair@PAUPerson@?A@@PAU12@@std@@QAE@AAPAUPerson@?A@@0@Z be5f43db2daf3062
@@ -6370,6 +6385,10 @@
 @ static:??$?0U?$default_delete@UBlock@Arena@?A@@@std@@$0A@@?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@QAE@$$QAV01@@Z 655af0673208e32d
 @ static:??$?0U?$default_delete@UBlock@Arena@?A@@@std@@$0A@@?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@QAE@PAUBlock@Arena@?A@@@Z e8f6a3b3591e8dbb
 @ static:??$?0U?$default_delete@UBlock@Arena@?A@@@std@@PAUBlock@Arena@?A@@@?$_Compressed_pair@U?$default_delete@UBlock@Arena@?A@@@std@@PAUBlock@Arena@?A@@$00@std@@QAE@U_One_then_variadic_args_t@1@$$QAU?$default_delete@UBlock@Arena@?A@@@1@$$QAPAUBlock@Arena@?A@@@Z 8177741b2daa40ec
+@ static:??$?0U?$default_delete@UConverted@?A@@@std@@$0A@@?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QAE@$$QAV01@@Z 655af0673208e32d
+@ static:??$?0U?$default_delete@UConverted@?A@@@std@@$0A@@?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QAE@PAUConverted@?A@@@Z e8f6a3b3591e8dbb
+@ static:??$?0U?$default_delete@UConverted@?A@@@std@@$0A@@?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QAE@XZ ef505ec2e91129c0
+@ static:??$?0U?$default_delete@UConverted@?A@@@std@@PAUConverted@?A@@@?$_Compressed_pair@U?$default_delete@UConverted@?A@@@std@@PAUConverted@?A@@$00@std@@QAE@U_One_then_variadic_args_t@1@$$QAU?$default_delete@UConverted@?A@@@1@$$QAPAUConverted@?A@@@Z 8177741b2daa40ec
 @ static:??$?0U?$default_delete@UEffects@?A@@@std@@$0A@@?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@QAE@$$QAV01@@Z 655af0673208e32d
 @ static:??$?0U?$default_delete@UEffects@?A@@@std@@$0A@@?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@QAE@PAUEffects@?A@@@Z e8f6a3b3591e8dbb
 @ static:??$?0U?$default_delete@UEffects@?A@@@std@@PAUEffects@?A@@@?$_Compressed_pair@U?$default_delete@UEffects@?A@@@std@@PAUEffects@?A@@$00@std@@QAE@U_One_then_variadic_args_t@1@$$QAU?$default_delete@UEffects@?A@@@1@$$QAPAUEffects@?A@@@Z 8177741b2daa40ec
@@ -8186,6 +8205,7 @@
 @ static:??$?0VWhisperOptions@?A@@U?$default_delete@VWhisperOptions@?A@@@std@@$0A@@?$unique_ptr@VWindow@cui@@U?$default_delete@VWindow@cui@@@std@@@std@@QAE@$$QAV?$unique_ptr@VWhisperOptions@?A@@U?$default_delete@VWhisperOptions@?A@@@std@@@1@@Z 655af0673208e32d
 @ static:??$?0VWorldMap@?A@@$0A@@?$default_delete@VWindow@cui@@@std@@QAE@ABU?$default_delete@VWorldMap@?A@@@1@@Z 6af8cd187de10a5b
 @ static:??$?0VWorldMap@?A@@U?$default_delete@VWorldMap@?A@@@std@@$0A@@?$unique_ptr@VWindow@cui@@U?$default_delete@VWindow@cui@@@std@@@std@@QAE@$$QAV?$unique_ptr@VWorldMap@?A@@U?$default_delete@VWorldMap@?A@@@std@@@1@@Z 655af0673208e32d
+@ static:??$?4U?$default_delete@UConverted@?A@@@std@@$0A@@?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QAEAAV01@$$QAV01@@Z 8ec1b836eeaaae9c
 @ static:??$?4UHeadImage@?A@@@?$shared_ptr@$$CBUHeadImage@?A@@@std@@QAEAAV01@$$QAV?$shared_ptr@UHeadImage@?A@@@1@@Z b3f8057e129cb2c2
 @ static:??$?4V<lambda_2>@?3??Item@Controls@cui@@QAEXABUITEM_INFO@@V?$function@$$A6AXAAVUIWindow@@@Z@std@@HH11@Z@$0A@@?$function@$$A6AXAAVUIWindow@@@Z@std@@QAEAAV01@$$QAV<lambda_2>@?3??Item@Controls@cui@@QAEXABUITEM_INFO@@V01@HH11@Z@@Z ac707314b38bf83e
 @ static:??$?4V<lambda_3>@?5??Item@Controls@cui@@QAEXABUITEM_INFO@@V?$function@$$A6AXAAVUIWindow@@@Z@std@@HH11@Z@$0A@@?$function@$$A6AXAAVUIWindow@@@Z@std@@QAEAAV01@$$QAV<lambda_3>@?5??Item@Controls@cui@@QAEXABUITEM_INFO@@V01@HH11@Z@@Z 7ac7fe92eb9c7891
@@ -9094,6 +9114,7 @@
 @ static:??$_Destroy_range@V?$allocator@UTab@?A@@@std@@@std@@YAXPAUTab@?A@@QAU12@AAV?$allocator@UTab@?A@@@0@@Z 6f74c4b9eb29548c
 @ static:??$_Destroy_range@V?$allocator@UTile@?A@@@std@@@std@@YAXPAUTile@?A@@QAU12@AAV?$allocator@UTile@?A@@@0@@Z 1c666957a553f8ea
 @ static:??$_Destroy_range@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@@std@@YAXPAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@QAV10@AAV?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@0@@Z a4cb1f49a4d90c35
+@ static:??$_Destroy_range@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@@std@@YAXPAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@QAV10@AAV?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@0@@Z a4cb1f49a4d90c35
 @ static:??$_Destroy_range@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@@std@@YAXPAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@0@QAV10@AAV?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@0@@Z 7abcd1a4ac213c09
 @ static:??$_Emplace@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@@2@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@std@@_N@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@$$QAV?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@1@@Z 1d510b24cc254c80
 @ static:??$_Emplace_back@$$V@?$_Uninitialized_backout_al@V?$allocator@UMember@?A@@@std@@@std@@QAEXXZ da249e0767988768
@@ -9128,6 +9149,7 @@
 @ static:??$_Emplace_back@UTab@?A@@@?$_Uninitialized_backout_al@V?$allocator@UTab@?A@@@std@@@std@@QAEX$$QAUTab@?A@@@Z cea555163974d871
 @ static:??$_Emplace_back@UTile@?A@@@?$_Uninitialized_backout_al@V?$allocator@UTile@?A@@@std@@@std@@QAEX$$QAUTile@?A@@@Z a69db94adeff753b
 @ static:??$_Emplace_back@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@?$_Uninitialized_backout_al@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@@std@@QAEX$$QAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@1@@Z 4567248bafbf576a
+@ static:??$_Emplace_back@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@?$_Uninitialized_backout_al@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@@std@@QAEX$$QAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@1@@Z 4567248bafbf576a
 @ static:??$_Emplace_back@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@?$_Uninitialized_backout_al@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@@std@@QAEX$$QAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@1@@Z 4567248bafbf576a
 @ static:??$_Emplace_back_with_unused_capacity@$$V@?$vector@UMember@?A@@V?$allocator@UMember@?A@@@std@@@std@@AAE?A_TXZ 7c9f26ba3f2b7cb4
 @ static:??$_Emplace_back_with_unused_capacity@UAbility@?A@@@?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@AAE?A_T$$QAUAbility@?A@@@Z 35743a607e297a80
@@ -9154,6 +9176,7 @@
 @ static:??$_Emplace_back_with_unused_capacity@UTile@?A@@@?$vector@UTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@AAE?A_T$$QAUTile@?A@@@Z d31f8ae81453baae
 @ static:??$_Emplace_back_with_unused_capacity@V<lambda_1>@?1??Item@Controls@cui@@QAEXABUITEM_INFO@@V?$function@$$A6AXAAVUIWindow@@@Z@std@@HH11@Z@@?$vector@V?$function@$$A6AXXZ@std@@V?$allocator@V?$function@$$A6AXXZ@std@@@2@@std@@AAE?A_T$$QAV<lambda_1>@?1??Item@Controls@cui@@QAEXABUITEM_INFO@@V?$function@$$A6AXAAVUIWindow@@@Z@1@HH11@Z@@Z 2078f51d8bce761e
 @ static:??$_Emplace_back_with_unused_capacity@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@AAE?A_T$$QAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@1@@Z f907434aabf13e64
+@ static:??$_Emplace_back_with_unused_capacity@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@AAE?A_T$$QAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@1@@Z f907434aabf13e64
 @ static:??$_Emplace_back_with_unused_capacity@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@AAE?A_T$$QAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@1@@Z f907434aabf13e64
 @ static:??$_Emplace_reallocate@$$V@?$vector@UMember@?A@@V?$allocator@UMember@?A@@@std@@@std@@QAEPAUMember@?A@@QAU23@@Z e7dbd4cb5d823399
 @ static:??$_Emplace_reallocate@UAbility@?A@@@?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@QAEPAUAbility@?A@@QAU23@$$QAU23@@Z f6d3fa6d072b1050
@@ -9180,6 +9203,7 @@
 @ static:??$_Emplace_reallocate@UTile@?A@@@?$vector@UTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@QAEPAUTile@?A@@QAU23@$$QAU23@@Z ccfdf61b5de24382
 @ static:??$_Emplace_reallocate@V<lambda_1>@?1??Item@Controls@cui@@QAEXABUITEM_INFO@@V?$function@$$A6AXAAVUIWindow@@@Z@std@@HH11@Z@@?$vector@V?$function@$$A6AXXZ@std@@V?$allocator@V?$function@$$A6AXXZ@std@@@2@@std@@QAEPAV?$function@$$A6AXXZ@1@QAV21@$$QAV<lambda_1>@?1??Item@Controls@cui@@QAEXABUITEM_INFO@@V?$function@$$A6AXAAVUIWindow@@@Z@1@HH22@Z@@Z f7cc997af3b2a8ed
 @ static:??$_Emplace_reallocate@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@QAEPAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@1@QAV21@$$QAV21@@Z 549d16f91f4c3504
+@ static:??$_Emplace_reallocate@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@QAEPAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@1@QAV21@$$QAV21@@Z 549d16f91f4c3504
 @ static:??$_Emplace_reallocate@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@QAEPAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@1@QAV21@$$QAV21@@Z 76be3b702c6de7d1
 @ static:??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@PAX@std@@@1@@Z 120e89abe815e480
 @ static:??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@std@@@1@@Z 3277682227340e01
@@ -9228,6 +9252,7 @@
 @ static:??$_Get_unwrapped@ABQAUTile@?A@@@std@@YA?A_TABQAUTile@?A@@@Z 0333a9b25eda7a65
 @ static:??$_Get_unwrapped@ABQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@std@@@std@@YA?A_TABQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@0@@Z 0333a9b25eda7a65
 @ static:??$_Get_unwrapped@ABQAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@YA?A_TABQAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@@Z 0333a9b25eda7a65
+@ static:??$_Get_unwrapped@ABQAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@YA?A_TABQAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@@Z 0333a9b25eda7a65
 @ static:??$_Get_unwrapped@ABQAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@YA?A_TABQAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@0@@Z 0333a9b25eda7a65
 @ static:??$_Get_unwrapped@ABQBURowView@?A@@@std@@YA?A_TABQBURowView@?A@@@Z 0333a9b25eda7a65
 @ static:??$_Get_unwrapped@ABQBUSlotView@?A@@@std@@YA?A_TABQBUSlotView@?A@@@Z 0333a9b25eda7a65
@@ -10257,6 +10282,7 @@
 @ static:??$_Unfancy@UTab@?A@@@std@@YAPAUTab@?A@@PAU12@@Z 93e56a5b52f24625
 @ static:??$_Unfancy@UTile@?A@@@std@@YAPAUTile@?A@@PAU12@@Z 93e56a5b52f24625
 @ static:??$_Unfancy@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@YAPAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@PAV10@@Z 93e56a5b52f24625
+@ static:??$_Unfancy@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@YAPAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@PAV10@@Z 93e56a5b52f24625
 @ static:??$_Unfancy@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@YAPAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@0@PAV10@@Z 93e56a5b52f24625
 @ static:??$_Uninitialized_copy@PAURowView@?A@@V?$allocator@URowView@?A@@@std@@@std@@YAPAURowView@?A@@QAU12@0PAU12@AAV?$allocator@URowView@?A@@@0@@Z 43ae2d7bcd2909ad
 @ static:??$_Uninitialized_copy@PAUSlotView@?A@@V?$allocator@USlotView@?A@@@std@@@std@@YAPAUSlotView@?A@@QAU12@0PAU12@AAV?$allocator@USlotView@?A@@@0@@Z 49f1620015132ea6
@@ -10286,6 +10312,7 @@
 @ static:??$_Uninitialized_move@PAUTab@?A@@V?$allocator@UTab@?A@@@std@@@std@@YAPAUTab@?A@@QAU12@0PAU12@AAV?$allocator@UTab@?A@@@0@@Z 261596801189f7ae
 @ static:??$_Uninitialized_move@PAUTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@YAPAUTile@?A@@QAU12@0PAU12@AAV?$allocator@UTile@?A@@@0@@Z b9fcf72ded05daee
 @ static:??$_Uninitialized_move@PAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@YAPAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@QAV10@0PAV10@AAV?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@0@@Z 5576e84cb3d19fc9
+@ static:??$_Uninitialized_move@PAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@YAPAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@QAV10@0PAV10@AAV?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@0@@Z 5576e84cb3d19fc9
 @ static:??$_Uninitialized_move@PAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@YAPAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@0@QAV10@0PAV10@AAV?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@0@@Z 87826376d5160a9f
 @ static:??$_Uninitialized_value_construct_n@V?$allocator@UMember@?A@@@std@@@std@@YAPAUMember@?A@@PAU12@IAAV?$allocator@UMember@?A@@@0@@Z a4a5017560fddb33
 @ static:??$_Uninitialized_value_construct_n@V?$allocator@USlotView@?A@@@std@@@std@@YAPAUSlotView@?A@@PAU12@IAAV?$allocator@USlotView@?A@@@0@@Z 35a7347b0d46cc5d
@@ -10324,6 +10351,7 @@
 @ static:??$_Voidify_iter@PAUTile@?A@@@std@@YAPAXPAUTile@?A@@@Z 93e56a5b52f24625
 @ static:??$_Voidify_iter@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@std@@@std@@YAPAXPAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@0@@Z 93e56a5b52f24625
 @ static:??$_Voidify_iter@PAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@YAPAXPAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@@Z 93e56a5b52f24625
+@ static:??$_Voidify_iter@PAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@YAPAXPAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@@Z 93e56a5b52f24625
 @ static:??$_Voidify_iter@PAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@YAPAXPAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@0@@Z 93e56a5b52f24625
 @ static:??$addressof@$$CBV<lambda_10>@?1??Bind@Skills@?A@@UAEXAAVDataModelConstructor@Rml@@@Z@@std@@YAPBV<lambda_10>@?1??Bind@Skills@?A@@UAEXAAVDataModelConstructor@Rml@@@Z@ABV1?1??234@UAEX0@Z@@Z 93e56a5b52f24625
 @ static:??$addressof@$$CBV<lambda_10>@?1??Build@SeekPartyList@?A@@UAEXAAVControls@cui@@AAVUIWindow@@@Z@@std@@YAPBV<lambda_10>@?1??Build@SeekPartyList@?A@@UAEXAAVControls@cui@@AAVUIWindow@@@Z@ABV1?1??234@UAEX01@Z@@Z 93e56a5b52f24625
@@ -10801,6 +10829,7 @@
 @ static:??$addressof@V?$_Vector_val@U?$_Simple_types@UStat@?A@@@std@@@std@@@std@@YAPAV?$_Vector_val@U?$_Simple_types@UStat@?A@@@std@@@0@AAV10@@Z 93e56a5b52f24625
 @ static:??$addressof@V?$_Vector_val@U?$_Simple_types@UTab@?A@@@std@@@std@@@std@@YAPAV?$_Vector_val@U?$_Simple_types@UTab@?A@@@std@@@0@AAV10@@Z 93e56a5b52f24625
 @ static:??$addressof@V?$_Vector_val@U?$_Simple_types@UTile@?A@@@std@@@std@@@std@@YAPAV?$_Vector_val@U?$_Simple_types@UTile@?A@@@std@@@0@AAV10@@Z 93e56a5b52f24625
+@ static:??$addressof@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@YAPAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@AAV10@@Z 93e56a5b52f24625
 @ static:??$advance@PAURowView@?A@@H@std@@YAXAAPAURowView@?A@@H@Z 973993ba09449194
 @ static:??$advance@PAUSlotView@?A@@H@std@@YAXAAPAUSlotView@?A@@H@Z 9e22d50583f29c98
 @ static:??$advance@PAUTab@?A@@H@std@@YAXAAPAUTab@?A@@H@Z bd855a1375a485a5
@@ -10864,6 +10893,7 @@
 @ static:??$construct@UTile@?A@@U12@@?$_Default_allocator_traits@V?$allocator@UTile@?A@@@std@@@std@@SAXAAV?$allocator@UTile@?A@@@1@QAUTile@?A@@$$QAU34@@Z c8b984806bb696e0
 @ static:??$construct@V?$function@$$A6AXXZ@std@@V<lambda_1>@?1??Item@Controls@cui@@QAEXABUITEM_INFO@@V?$function@$$A6AXAAVUIWindow@@@Z@2@HH11@Z@@?$_Default_allocator_traits@V?$allocator@V?$function@$$A6AXXZ@std@@@std@@@std@@SAXAAV?$allocator@V?$function@$$A6AXXZ@std@@@1@QAV?$function@$$A6AXXZ@1@$$QAV<lambda_1>@?1??Item@Controls@cui@@QAEXABUITEM_INFO@@V?$function@$$A6AXAAVUIWindow@@@Z@1@HH33@Z@@Z e42acadcbf8c6ede
 @ static:??$construct@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V12@@?$_Default_allocator_traits@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@@std@@SAXAAV?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@1@QAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@1@$$QAV31@@Z 98428b1f51963c4f
+@ static:??$construct@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V12@@?$_Default_allocator_traits@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@@std@@SAXAAV?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@1@QAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@1@$$QAV31@@Z 98428b1f51963c4f
 @ static:??$construct@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V12@@?$_Default_allocator_traits@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@@std@@SAXAAV?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@1@QAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@1@$$QAV31@@Z 98428b1f51963c4f
 @ static:??$construct_at@PAU?$_List_node@U?$pair@$$CB_UUGlyph@?A@@@std@@PAX@std@@AAPAU12@X@std@@YAPAPAU?$_List_node@U?$pair@$$CB_UUGlyph@?A@@@std@@PAX@0@QAPAU10@AAPAU10@@Z 074ae1766f7197f8
 @ static:??$construct_at@PAU?$_List_node@U?$pair@$$CB_UUGlyph@?A@@@std@@PAX@std@@ABQAU12@X@std@@YAPAPAU?$_List_node@U?$pair@$$CB_UUGlyph@?A@@@std@@PAX@0@QAPAU10@ABQAU10@@Z 074ae1766f7197f8
@@ -10908,6 +10938,7 @@
 @ static:??$construct_at@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@std@@ABV12@X@std@@YAPAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@0@QAV10@ABV10@@Z 074ae1766f7197f8
 @ static:??$construct_at@V?$function@$$A6AXXZ@std@@V<lambda_1>@?1??Item@Controls@cui@@QAEXABUITEM_INFO@@V?$function@$$A6AXAAVUIWindow@@@Z@2@HH11@Z@X@std@@YAPAV?$function@$$A6AXXZ@0@QAV10@$$QAV<lambda_1>@?1??Item@Controls@cui@@QAEXABUITEM_INFO@@V?$function@$$A6AXAAVUIWindow@@@Z@0@HH22@Z@@Z a3a5162c6cd60d92
 @ static:??$construct_at@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V12@X@std@@YAPAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@QAV10@$$QAV10@@Z abbc67bbab35e6e9
+@ static:??$construct_at@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V12@X@std@@YAPAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@QAV10@$$QAV10@@Z abbc67bbab35e6e9
 @ static:??$construct_at@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V12@X@std@@YAPAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@0@QAV10@$$QAV10@@Z abbc67bbab35e6e9
 @ static:??$destroy@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@@?$_Default_allocator_traits@V?$allocator@U?$_Tree_node@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@PAX@std@@@std@@@std@@SAXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@PAX@std@@@1@QAU?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@1@@Z 11bdb4d2c8d9f0d3
 @ static:??$destroy@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@@?$_Default_allocator_traits@V?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@std@@@std@@@std@@SAXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@std@@@1@QAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@1@@Z 13af5d2ac0e5b427
@@ -10937,6 +10968,7 @@
 @ static:??$destroy@UTab@?A@@@?$_Default_allocator_traits@V?$allocator@UTab@?A@@@std@@@std@@SAXAAV?$allocator@UTab@?A@@@1@QAUTab@?A@@@Z 65d219853b56dcf8
 @ static:??$destroy@UTile@?A@@@?$_Default_allocator_traits@V?$allocator@UTile@?A@@@std@@@std@@SAXAAV?$allocator@UTile@?A@@@1@QAUTile@?A@@@Z c98a090b4aef7e60
 @ static:??$destroy@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@?$_Default_allocator_traits@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@@std@@SAXAAV?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@1@QAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@1@@Z 79239b066cffafc5
+@ static:??$destroy@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@?$_Default_allocator_traits@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@@std@@SAXAAV?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@1@QAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@1@@Z 79239b066cffafc5
 @ static:??$destroy@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@?$_Default_allocator_traits@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@@std@@SAXAAV?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@1@QAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@1@@Z fc696fb3aeb1e599
 @ static:??$destroy_at@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@@std@@YAXQAU?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@0@@Z ea32ed5a18c8a190
 @ static:??$destroy_at@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@@std@@YAXQAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@0@@Z 772185bf646584e9
@@ -10966,6 +10998,7 @@
 @ static:??$destroy_at@UTab@?A@@@std@@YAXQAUTab@?A@@@Z b0e8ac98c4a644f8
 @ static:??$destroy_at@UTile@?A@@@std@@YAXQAUTile@?A@@@Z 95edf32708d4ee43
 @ static:??$destroy_at@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@YAXQAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@@Z d64d9ae17ed8d204
+@ static:??$destroy_at@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@YAXQAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@@Z d64d9ae17ed8d204
 @ static:??$destroy_at@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@YAXQAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@0@@Z 73e5cbf2686bc241
 @ static:??$distance@PAURowView@?A@@@std@@YAHPAURowView@?A@@0@Z 960106777b78a4e6
 @ static:??$distance@PAUSlotView@?A@@@std@@YAHPAUSlotView@?A@@0@Z feab491228015fc8
@@ -10997,6 +11030,7 @@
 @ static:??$emplace_back@UTile@?A@@@?$vector@UTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@QAE?A_T$$QAUTile@?A@@@Z b86e177eb5521ffe
 @ static:??$emplace_back@V<lambda_1>@?1??Item@Controls@cui@@QAEXABUITEM_INFO@@V?$function@$$A6AXAAVUIWindow@@@Z@std@@HH11@Z@@?$vector@V?$function@$$A6AXXZ@std@@V?$allocator@V?$function@$$A6AXXZ@std@@@2@@std@@QAE?A_T$$QAV<lambda_1>@?1??Item@Controls@cui@@QAEXABUITEM_INFO@@V?$function@$$A6AXAAVUIWindow@@@Z@1@HH11@Z@@Z 474dc24982aa85fe
 @ static:??$emplace_back@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@QAE?A_T$$QAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@1@@Z 8f7c4fc62217d23f
+@ static:??$emplace_back@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@QAE?A_T$$QAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@1@@Z 8f7c4fc62217d23f
 @ static:??$emplace_back@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@QAE?A_T$$QAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@1@@Z 44a5292522736859
 @ static:??$equal@PBURowView@?A@@PBU12@@std@@YA_NQBURowView@?A@@00@Z 413c24eb30216deb
 @ static:??$equal@PBURowView@?A@@PBU12@U?$equal_to@X@std@@@std@@YA_NQBURowView@?A@@00U?$equal_to@X@0@@Z 413c24eb30216deb
@@ -11010,6 +11044,8 @@
 @ static:??$exchange@PAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@std@@$$T@std@@YAPAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@0@AAPAU10@$$QA$$T@Z 6ae6450241c3fb3e
 @ static:??$exchange@PAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@std@@AAPAU12@@std@@YAPAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@0@AAPAU10@0@Z 6ae6450241c3fb3e
 @ static:??$exchange@PAUBlock@Arena@?A@@$$T@std@@YAPAUBlock@Arena@?A@@AAPAU123@$$QA$$T@Z 6ae6450241c3fb3e
+@ static:??$exchange@PAUConverted@?A@@$$T@std@@YAPAUConverted@?A@@AAPAU12@$$QA$$T@Z 6ae6450241c3fb3e
+@ static:??$exchange@PAUConverted@?A@@AAPAU12@@std@@YAPAUConverted@?A@@AAPAU12@0@Z 6ae6450241c3fb3e
 @ static:??$exchange@PAUEffects@?A@@$$T@std@@YAPAUEffects@?A@@AAPAU12@$$QA$$T@Z 6ae6450241c3fb3e
 @ static:??$exchange@PAUFace@?A@@$$T@std@@YAPAUFace@?A@@AAPAU12@$$QA$$T@Z 6ae6450241c3fb3e
 @ static:??$exchange@PAUSlotView@?A@@$$T@std@@YAPAUSlotView@?A@@AAPAU12@$$QA$$T@Z 6ae6450241c3fb3e
@@ -11254,6 +11290,7 @@
 @ static:??$forward@AAPAU?$_Tree_node@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@PAX@std@@@std@@YAAAPAU?$_Tree_node@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@PAX@0@AAPAU10@@Z 93e56a5b52f24625
 @ static:??$forward@AAPAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@std@@@std@@YAAAPAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@0@AAPAU10@@Z 93e56a5b52f24625
 @ static:??$forward@AAPAUBlock@Arena@?A@@@std@@YAAAPAUBlock@Arena@?A@@AAPAU123@@Z 93e56a5b52f24625
+@ static:??$forward@AAPAUConverted@?A@@@std@@YAAAPAUConverted@?A@@AAPAU12@@Z 93e56a5b52f24625
 @ static:??$forward@AAPAUEffects@?A@@@std@@YAAAPAUEffects@?A@@AAPAU12@@Z 93e56a5b52f24625
 @ static:??$forward@AAPAUFace@?A@@@std@@YAAAPAUFace@?A@@AAPAU12@@Z 93e56a5b52f24625
 @ static:??$forward@AAPAUPerson@?A@@@std@@YAAAPAUPerson@?A@@AAPAU12@@Z 93e56a5b52f24625
@@ -12006,6 +12043,7 @@
 @ static:??$forward@PAU?$_Tree_node@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@PAX@std@@@std@@YA$$QAPAU?$_Tree_node@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@PAX@0@AAPAU10@@Z 93e56a5b52f24625
 @ static:??$forward@PAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@std@@@std@@YA$$QAPAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@0@AAPAU10@@Z 93e56a5b52f24625
 @ static:??$forward@PAUBlock@Arena@?A@@@std@@YA$$QAPAUBlock@Arena@?A@@AAPAU123@@Z 93e56a5b52f24625
+@ static:??$forward@PAUConverted@?A@@@std@@YA$$QAPAUConverted@?A@@AAPAU12@@Z 93e56a5b52f24625
 @ static:??$forward@PAUEffects@?A@@@std@@YA$$QAPAUEffects@?A@@AAPAU12@@Z 93e56a5b52f24625
 @ static:??$forward@PAUFace@?A@@@std@@YA$$QAPAUFace@?A@@AAPAU12@@Z 93e56a5b52f24625
 @ static:??$forward@PAUSlotView@?A@@@std@@YA$$QAPAUSlotView@?A@@AAPAU12@@Z 93e56a5b52f24625
@@ -12241,6 +12279,7 @@
 @ static:??$forward@PAVWhisperOptions@?A@@@std@@YA$$QAPAVWhisperOptions@?A@@AAPAV12@@Z 93e56a5b52f24625
 @ static:??$forward@PAVWorldMap@?A@@@std@@YA$$QAPAVWorldMap@?A@@AAPAV12@@Z 93e56a5b52f24625
 @ static:??$forward@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@YA$$QAU?$default_delete@UBlock@Arena@?A@@@0@AAU10@@Z 93e56a5b52f24625
+@ static:??$forward@U?$default_delete@UConverted@?A@@@std@@@std@@YA$$QAU?$default_delete@UConverted@?A@@@0@AAU10@@Z 93e56a5b52f24625
 @ static:??$forward@U?$default_delete@UEffects@?A@@@std@@@std@@YA$$QAU?$default_delete@UEffects@?A@@@0@AAU10@@Z 93e56a5b52f24625
 @ static:??$forward@U?$default_delete@UFace@?A@@@std@@@std@@YA$$QAU?$default_delete@UFace@?A@@@0@AAU10@@Z 93e56a5b52f24625
 @ static:??$forward@U?$default_delete@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@@std@@@std@@YA$$QAU?$default_delete@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@@0@AAU10@@Z 93e56a5b52f24625
@@ -12940,6 +12979,7 @@
 @ static:??$forward@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@@std@@@std@@@std@@@std@@YA$$QAV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@@std@@@std@@@0@AAV10@@Z 93e56a5b52f24625
 @ static:??$forward@V?$allocator@USlotView@?A@@@std@@@std@@YA$$QAV?$allocator@USlotView@?A@@@0@AAV10@@Z 93e56a5b52f24625
 @ static:??$forward@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@YA$$QAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@AAV10@@Z 93e56a5b52f24625
+@ static:??$forward@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@YA$$QAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@AAV10@@Z 93e56a5b52f24625
 @ static:??$forward@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@YA$$QAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@0@AAV10@@Z 93e56a5b52f24625
 @ static:??$forward@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@std@@@std@@YA$$QAV?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@0@AAV10@@Z 93e56a5b52f24625
 @ static:??$invoke@AAV<lambda_10>@?1??Bind@Skills@?A@@UAEXAAVDataModelConstructor@Rml@@@Z@VDataModelHandle@6@AAVEvent@6@ABV?$vector@VVariant@Rml@@V?$allocator@VVariant@Rml@@@std@@@std@@@std@@YAXAAV<lambda_10>@?1??Bind@Skills@?A@@UAEXAAVDataModelConstructor@Rml@@@Z@$$QAVDataModelHandle@6@AAVEvent@6@ABV?$vector@VVariant@Rml@@V?$allocator@VVariant@Rml@@@std@@@0@@Z ca1554293c383fef
@@ -13385,6 +13425,7 @@
 @ static:??$iter_swap@PAUTile@?A@@PAU12@@std@@YAXPAUTile@?A@@0@Z a969b60d9ea2e84a
 @ static:??$make_shared@UHeadImage@?A@@$$V@std@@YA?AV?$shared_ptr@UHeadImage@?A@@@0@XZ 6255a7efb6dd3053
 @ static:??$make_unique@UBlock@Arena@?A@@$$V$0A@@std@@YA?AV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@XZ fb801b1dbf8346b1
+@ static:??$make_unique@UConverted@?A@@$$V$0A@@std@@YA?AV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@XZ bf4e84307aee91c3
 @ static:??$make_unique@UEffects@?A@@AAU12@$0A@@std@@YA?AV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@0@AAUEffects@?A@@@Z 048e99c6d8666cb7
 @ static:??$make_unique@UFace@?A@@$$V$0A@@std@@YA?AV?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@0@XZ 681d409a4c6b89bd
 @ static:??$make_unique@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@AAPAVVariableDefinition@2@$0A@@std@@YA?AV?$unique_ptr@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@U?$default_delete@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@@std@@@0@AAPAVVariableDefinition@Rml@@@Z 74394e7ea1eb2830
@@ -14169,6 +14210,7 @@
 @ static:??$move@AAV?$shared_ptr@$$CBUHeadImage@?A@@@std@@@std@@YA$$QAV?$shared_ptr@$$CBUHeadImage@?A@@@0@AAV10@@Z 93e56a5b52f24625
 @ static:??$move@AAV?$shared_ptr@UHeadImage@?A@@@std@@@std@@YA$$QAV?$shared_ptr@UHeadImage@?A@@@0@AAV10@@Z 93e56a5b52f24625
 @ static:??$move@AAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@YA$$QAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@AAV10@@Z 93e56a5b52f24625
+@ static:??$move@AAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@YA$$QAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@AAV10@@Z 93e56a5b52f24625
 @ static:??$move@AAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@YA$$QAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@0@AAV10@@Z 93e56a5b52f24625
 @ static:??$move@AAV?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@std@@@std@@YA$$QAV?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@0@AAV10@@Z 93e56a5b52f24625
 @ static:??$move@AAV?$unique_ptr@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@U?$default_delete@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@@std@@@std@@@std@@YA$$QAV?$unique_ptr@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@U?$default_delete@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@@std@@@0@AAV10@@Z 93e56a5b52f24625
@@ -14833,6 +14875,7 @@
 @ static:??0?$_Uninitialized_backout_al@V?$allocator@UTab@?A@@@std@@@std@@QAE@PAUTab@?A@@AAV?$allocator@UTab@?A@@@1@@Z ddbac96abc1addb6
 @ static:??0?$_Uninitialized_backout_al@V?$allocator@UTile@?A@@@std@@@std@@QAE@PAUTile@?A@@AAV?$allocator@UTile@?A@@@1@@Z ddbac96abc1addb6
 @ static:??0?$_Uninitialized_backout_al@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@@std@@QAE@PAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@1@AAV?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@1@@Z ddbac96abc1addb6
+@ static:??0?$_Uninitialized_backout_al@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@@std@@QAE@PAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@1@AAV?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@1@@Z ddbac96abc1addb6
 @ static:??0?$_Uninitialized_backout_al@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@@std@@QAE@PAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@1@AAV?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@1@@Z ddbac96abc1addb6
 @ static:??0?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@UAbility@?A@@@std@@@std@@@std@@QAE@PAUAbility@?A@@PBU_Container_base0@1@@Z c0d23861e141edd4
 @ static:??0?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@UCard@?A@@@std@@@std@@@std@@QAE@PAUCard@?A@@PBU_Container_base0@1@@Z c0d23861e141edd4
@@ -14901,6 +14944,7 @@
 @ static:??0?$_Vector_val@U?$_Simple_types@UTile@?A@@@std@@@std@@QAE@XZ 2c343f054639496b
 @ static:??0?$_Vector_val@U?$_Simple_types@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@std@@@std@@@std@@QAE@XZ 2c343f054639496b
 @ static:??0?$_Vector_val@U?$_Simple_types@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@@std@@QAE@XZ 2c343f054639496b
+@ static:??0?$_Vector_val@U?$_Simple_types@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@@std@@QAE@XZ 2c343f054639496b
 @ static:??0?$_Vector_val@U?$_Simple_types@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@@std@@QAE@XZ 2c343f054639496b
 @ static:??0?$allocator@U?$_Tree_node@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@PAX@std@@@std@@QAE@XZ 03ca90960a9ca28f
 @ static:??0?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@std@@@std@@QAE@XZ 03ca90960a9ca28f
@@ -14930,6 +14974,7 @@
 @ static:??0?$allocator@UTab@?A@@@std@@QAE@XZ 03ca90960a9ca28f
 @ static:??0?$allocator@UTile@?A@@@std@@QAE@XZ 03ca90960a9ca28f
 @ static:??0?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@QAE@XZ 03ca90960a9ca28f
+@ static:??0?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@QAE@XZ 03ca90960a9ca28f
 @ static:??0?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@QAE@XZ 03ca90960a9ca28f
 @ static:??0?$list@U?$pair@$$CB_UUGlyph@?A@@@std@@V?$allocator@U?$pair@$$CB_UUGlyph@?A@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CB_UUGlyph@?A@@@std@@@1@@Z 66028e542e18743e
 @ static:??0?$map@V?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@U?$less@V?$array@H$04@std@@@2@V?$allocator@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@@2@@std@@QAE@XZ 787d2a5c92090be5
@@ -14969,6 +15014,7 @@
 @ static:??0?$vector@UTab@?A@@V?$allocator@UTab@?A@@@std@@@std@@QAE@XZ 2c343f054639496b
 @ static:??0?$vector@UTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@QAE@XZ 2c343f054639496b
 @ static:??0?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@QAE@XZ 2c343f054639496b
+@ static:??0?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@QAE@XZ 2c343f054639496b
 @ static:??0?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@QAE@XZ 2c343f054639496b
 @ static:??0Ability@?A@@QAE@$$QAU01@@Z 0e780c18994a980a
 @ static:??0AchievementTracker@?A@@QAE@XZ 87aec2d85e727fa7
@@ -15009,6 +15055,7 @@
 @ static:??0Collection@?A@@QAE@XZ 299861063ea65e73
 @ static:??0CompanionSkills@?A@@QAE@HPBD0_N@Z de4e73c45a1a9aae
 @ static:??0Composition@?A@@QAE@XZ ee3de82c3734effe
+@ static:??0Converted@?A@@QAE@XZ 5f4250385c80ec2e
 @ static:??0Costume@?A@@QAE@XZ 17d79240f62aacf3
 @ static:??0Creator@?A@@QAE@HPBD0HV?$function@$$A6AXAAVUIWindow@@@Z@std@@@Z 5b0cb31b331c31dd
 @ static:??0DebuffRemove@?A@@QAE@XZ 58b174ee9fd60120
@@ -15031,7 +15078,7 @@
 @ static:??0Face@?A@@QAE@XZ 7e90277891a31aac
 @ static:??0Forge@?A@@QAE@HPBD0HV?$function@$$A6AXAAVUIWindow@@@Z@std@@@Z a73594807533d0a5
 @ static:??0Friends@?A@@QAE@XZ d606e276f25a4c8a
-@ static:??0Geometry@?A@@QAE@XZ bcf21ba3f3a57d32
+@ static:??0Geometry@?A@@QAE@XZ e97094787efc15d9
 @ static:??0Glyph@?A@@QAE@XZ ac651e119b8e4838
 @ static:??0GradeEnchant@?A@@QAE@HPBD0HV?$function@$$A6AXAAVUIWindow@@@Z@std@@@Z a73594807533d0a5
 @ static:??0Graffiti@?A@@QAE@HPBD0HV?$function@$$A6AXAAVUIWindow@@@Z@std@@@Z a73594807533d0a5
@@ -15120,7 +15167,7 @@
 @ static:??0Refining@?A@@QAE@HPBD0HV?$function@$$A6AXAAVUIWindow@@@Z@std@@@Z a73594807533d0a5
 @ static:??0Reform@?A@@QAE@HPBD0HV?$function@$$A6AXAAVUIWindow@@@Z@std@@@Z a73594807533d0a5
 @ static:??0RegisterParty@?A@@QAE@XZ 90cd378145e4f716
-@ static:??0Renderer@?A@@QAE@XZ fabe1faa04f4f775
+@ static:??0Renderer@?A@@QAE@XZ e5c265e98ffd40b4
 @ static:??0ReplayRecord@?A@@QAE@XZ 01552ee7b5a471f0
 @ static:??0Reputation@?A@@QAE@XZ 9717729078dbfa7d
 @ static:??0RoomSettings@?A@@QAE@HPBD0HV?$function@$$A6AXAAVUIWindow@@@Z@std@@@Z a73594807533d0a5
@@ -15384,6 +15431,7 @@
 @ static:??1?$_Uninitialized_backout_al@V?$allocator@UTab@?A@@@std@@@std@@QAE@XZ fa787dbf0f6dc4f0
 @ static:??1?$_Uninitialized_backout_al@V?$allocator@UTile@?A@@@std@@@std@@QAE@XZ c391ff7d84e00b9a
 @ static:??1?$_Uninitialized_backout_al@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@@std@@QAE@XZ d466102c1cf7bdd9
+@ static:??1?$_Uninitialized_backout_al@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@@std@@QAE@XZ d466102c1cf7bdd9
 @ static:??1?$_Uninitialized_backout_al@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@@std@@QAE@XZ 10a016c35570319d
 @ static:??1?$list@U?$pair@$$CB_UUGlyph@?A@@@std@@V?$allocator@U?$pair@$$CB_UUGlyph@?A@@@std@@@2@@std@@QAE@XZ 5b890ff0d5efc819
 @ static:??1?$map@V?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@U?$less@V?$array@H$04@std@@@2@V?$allocator@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@@2@@std@@QAE@XZ 80b26a2c0e7c5b7f
@@ -15393,6 +15441,7 @@
 @ static:??1?$shared_ptr@$$CBUHeadImage@?A@@@std@@QAE@XZ 2a3d9ab084b0baed
 @ static:??1?$shared_ptr@UHeadImage@?A@@@std@@QAE@XZ 2a3d9ab084b0baed
 @ static:??1?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@QAE@XZ f6750bfb32d56f60
+@ static:??1?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QAE@XZ f6750bfb32d56f60
 @ static:??1?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@QAE@XZ 9e73309f5739f63f
 @ static:??1?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@std@@QAE@XZ 55794e03252e4132
 @ static:??1?$unique_ptr@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@U?$default_delete@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@@std@@@std@@QAE@XZ 4b1756d4a5f30875
@@ -15653,6 +15702,7 @@
 @ static:??1?$vector@UTab@?A@@V?$allocator@UTab@?A@@@std@@@std@@QAE@XZ 814c0b20a851ec8f
 @ static:??1?$vector@UTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@QAE@XZ 2ccc36bda3077106
 @ static:??1?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@QAE@XZ 9d02e7d7cb85e207
+@ static:??1?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@QAE@XZ 9d02e7d7cb85e207
 @ static:??1?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@QAE@XZ 0ebcd1e1b510763b
 @ static:??1Ability@?A@@QAE@XZ 95dce8db434b7a96
 @ static:??1AchievementTracker@?A@@UAE@XZ e6e7ccdcee68a16b
@@ -15692,6 +15742,7 @@
 @ static:??1Collection@?A@@UAE@XZ e6e7ccdcee68a16b
 @ static:??1CompanionSkills@?A@@UAE@XZ e6e7ccdcee68a16b
 @ static:??1Composition@?A@@UAE@XZ e6e7ccdcee68a16b
+@ static:??1Converted@?A@@QAE@XZ b9e1e61502d64192
 @ static:??1Costume@?A@@UAE@XZ 1a3524d28b397277
 @ static:??1Creator@?A@@UAE@XZ 1a3524d28b397277
 @ static:??1DebuffRemove@?A@@UAE@XZ e6e7ccdcee68a16b
@@ -15713,7 +15764,7 @@
 @ static:??1FilterGroup@?A@@QAE@XZ 55fd2a117d6fcc3d
 @ static:??1Forge@?A@@UAE@XZ e6e7ccdcee68a16b
 @ static:??1Friends@?A@@UAE@XZ 6f51dee69e6d2741
-@ static:??1Geometry@?A@@QAE@XZ 385886de309657ea
+@ static:??1Geometry@?A@@QAE@XZ 09f4d862f1b66b00
 @ static:??1GradeEnchant@?A@@UAE@XZ e6e7ccdcee68a16b
 @ static:??1Graffiti@?A@@UAE@XZ e6e7ccdcee68a16b
 @ static:??1GuildHead@?A@@UAE@XZ bbfb40bb3a7e2311
@@ -15799,7 +15850,7 @@
 @ static:??1Refining@?A@@UAE@XZ e6e7ccdcee68a16b
 @ static:??1Reform@?A@@UAE@XZ e6e7ccdcee68a16b
 @ static:??1RegisterParty@?A@@UAE@XZ e6e7ccdcee68a16b
-@ static:??1Renderer@?A@@UAE@XZ 8e0f3039a595d6c7
+@ static:??1Renderer@?A@@UAE@XZ de446b476774db76
 @ static:??1ReplayRecord@?A@@UAE@XZ e6e7ccdcee68a16b
 @ static:??1Reputation@?A@@UAE@XZ e6e7ccdcee68a16b
 @ static:??1RoomSettings@?A@@UAE@XZ e6e7ccdcee68a16b
@@ -15949,11 +16000,13 @@
 @ static:??B?$StructHandle@UTab@?A@@@Rml@@QBE_NXZ 555dfa7ef9e767ab
 @ static:??B?$StructHandle@UTile@?A@@@Rml@@QBE_NXZ 555dfa7ef9e767ab
 @ static:??B?$shared_ptr@$$CBUHeadImage@?A@@@std@@QBE_NXZ 17824ffe55df1eb7
+@ static:??B?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QBE_NXZ 17824ffe55df1eb7
 @ static:??C?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@std@@QBEPAU?$pair@$$CB_UUGlyph@?A@@@1@XZ f68ec794ce07e65c
 @ static:??C?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@@std@@@std@@@std@@QBEPAU?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@1@XZ d157fada3e00319b
 @ static:??C?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@@std@@@std@@@std@@QBEPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@1@XZ d157fada3e00319b
 @ static:??C?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@URow@?A@@@std@@@std@@@std@@QBEPAURow@?A@@XZ afd9af5832996bc9
 @ static:??C?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@QBEPAUBlock@Arena@?A@@XZ afd9af5832996bc9
+@ static:??C?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QBEPAUConverted@?A@@XZ afd9af5832996bc9
 @ static:??C?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@std@@QBEPAUFace@?A@@XZ afd9af5832996bc9
 @ static:??D?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@std@@QBEABU?$pair@$$CB_UUGlyph@?A@@@1@XZ f68ec794ce07e65c
 @ static:??D?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@std@@QBEAAU?$pair@$$CB_UUGlyph@?A@@@1@XZ f68ec794ce07e65c
@@ -16529,6 +16582,7 @@
 @ static:??R<lambda_9>@?1??Build@Enchant@?A@@UAEXAAVControls@cui@@AAVUIWindow@@@Z@QBE@1@Z 28fa0ec4e0030dac
 @ static:??R<lambda_9>@?L@??Build@SeekPartyList@?A@@UAEXAAVControls@cui@@AAVUIWindow@@@Z@QBE@1@Z 783b0a70e5128461
 @ static:??R?$default_delete@UBlock@Arena@?A@@@std@@QBEXPAUBlock@Arena@?A@@@Z 9a2bd84ff70a1349
+@ static:??R?$default_delete@UConverted@?A@@@std@@QBEXPAUConverted@?A@@@Z 9a2bd84ff70a1349
 @ static:??R?$default_delete@UEffects@?A@@@std@@QBEXPAUEffects@?A@@@Z da436409645b4318
 @ static:??R?$default_delete@UFace@?A@@@std@@QBEXPAUFace@?A@@@Z 69a568c56eb92af3
 @ static:??R?$default_delete@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@@std@@QBEXPAV?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@@Z fc1a4c88bdc8c63c
@@ -16935,6 +16989,7 @@
 @ static:??_G?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@QAEPAXI@Z 7ea8a89761d3089e
 @ static:??_G?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@QAEPAXI@Z c4d7356b1426a571
 @ static:??_G?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@QAEPAXI@Z a6ba38039c675cd0
+@ static:??_G?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QAEPAXI@Z a6ba38039c675cd0
 @ static:??_G?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@QAEPAXI@Z f3eeba92c0ca1010
 @ static:??_GAbility@?A@@QAEPAXI@Z c7405ff85265159d
 @ static:??_GAchievementTracker@?A@@UAEPAXI@Z 09e5a910a1c5b9b2
@@ -16972,6 +17027,7 @@
 @ static:??_GCollection@?A@@UAEPAXI@Z 09e5a910a1c5b9b2
 @ static:??_GCompanionSkills@?A@@UAEPAXI@Z 3f35c1cd2b5be6c7
 @ static:??_GComposition@?A@@UAEPAXI@Z 09e5a910a1c5b9b2
+@ static:??_GConverted@?A@@QAEPAXI@Z 8b00894f4b867d3e
 @ static:??_GCostume@?A@@UAEPAXI@Z 5a874cb9dd5888cc
 @ static:??_GCreator@?A@@UAEPAXI@Z 5a874cb9dd5888cc
 @ static:??_GDebuffRemove@?A@@UAEPAXI@Z 09e5a910a1c5b9b2
@@ -16992,7 +17048,7 @@
 @ static:??_GFace@?A@@QAEPAXI@Z c77206cb21d0157c
 @ static:??_GForge@?A@@UAEPAXI@Z 09e5a910a1c5b9b2
 @ static:??_GFriends@?A@@UAEPAXI@Z 9fcdfacf9583376a
-@ static:??_GGeometry@?A@@QAEPAXI@Z 0af33e90a7723815
+@ static:??_GGeometry@?A@@QAEPAXI@Z 9b68258862a42dff
 @ static:??_GGradeEnchant@?A@@UAEPAXI@Z 09e5a910a1c5b9b2
 @ static:??_GGraffiti@?A@@UAEPAXI@Z 09e5a910a1c5b9b2
 @ static:??_GGuildHead@?A@@UAEPAXI@Z 6f84e3e9df5b4989
@@ -17072,7 +17128,7 @@
 @ static:??_GRefining@?A@@UAEPAXI@Z 09e5a910a1c5b9b2
 @ static:??_GReform@?A@@UAEPAXI@Z 09e5a910a1c5b9b2
 @ static:??_GRegisterParty@?A@@UAEPAXI@Z 09e5a910a1c5b9b2
-@ static:??_GRenderer@?A@@UAEPAXI@Z 23e82ae4512e19b9
+@ static:??_GRenderer@?A@@UAEPAXI@Z c14ba0f297dd71c3
 @ static:??_GReplayRecord@?A@@UAEPAXI@Z 09e5a910a1c5b9b2
 @ static:??_GReputation@?A@@UAEPAXI@Z 09e5a910a1c5b9b2
 @ static:??_GRoomSettings@?A@@UAEPAXI@Z 09e5a910a1c5b9b2
@@ -17127,7 +17183,7 @@
 @ static:??__Eg_hoverModel@?A@@YAXXZ c21cbaf9b537056e
 @ static:??__Eg_hoverTitle@?A@@YAXXZ 86dff6108c88c04f
 @ static:??__Eg_icons@?A@@YAXXZ b593da73b983df80
-@ static:??__Eg_renderInterface@?A@@YAXXZ 71f15d1ce66e6458
+@ static:??__Eg_renderInterface@?A@@YAXXZ d18c74ceb52e4b40
 @ static:??__Eg_settings@cui@@YAXXZ 0dfeec06d405dac3
 @ static:??__Eg_system@?A@@YAXXZ ab113254b903aceb
 @ static:??__Eg_themeClass@?A@@YAXXZ 86dff6108c88c04f
@@ -17140,7 +17196,7 @@
 @ static:??__Fg_hoverTitle@?A@@YAXXZ ef33f6b2f2e0f646
 @ static:??__Fg_icons@?A@@YAXXZ 1c5468bb5d9f34b1
 @ static:??__Fg_layer@?A@@YAXXZ 3097e174f8b297b8
-@ static:??__Fg_renderInterface@?A@@YAXXZ 5190beec3c39c96a
+@ static:??__Fg_renderInterface@?A@@YAXXZ c097628897e5026b
 @ static:??__Fg_settings@cui@@YAXXZ d016a9f6e29de20f
 @ static:??__Fg_sheet@?A@@YAXXZ c095768f0296b250
 @ static:??__Fg_system@?A@@YAXXZ 4f9fb20cd6c5cc6b
@@ -17174,7 +17230,7 @@
 @ static:?Bar@Achievements@?A@@SA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HH@Z bf7afb864a18808c
 @ static:?Basic@?A@@YAAAVCUIBasicPage@GameSettingsUI@@AAVCUIGameSettingsUI@@@Z 2eeb14020ef6d76a
 @ static:?Begin@GuildWindow@?A@@QAEXVDataModelHandle@Rml@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HH@Z bf12c832aaf435af
-@ static:?BeginFrame@Renderer@?A@@QAEXXZ d7fb0eb756ba6e54
+@ static:?BeginFrame@Renderer@?A@@QAEXXZ e2e25466240c072c
 @ static:?Bind@BasicInfo@?A@@UAEXAAVDataModelConstructor@Rml@@@Z 5b341e67d3eabfc0
 @ static:?Bind@Characters@?A@@UAEXAAVDataModelConstructor@Rml@@@Z 8668a57e04de4407
 @ static:?Bind@Chat@?A@@UAEXAAVDataModelConstructor@Rml@@@Z e03ceca2dcf00de3
@@ -17374,8 +17430,9 @@
 @ static:?ClipQuad@?A@@YA_NAAURenderCommand@@ABV?$Rectangle@M@Rml@@@Z 55fe4d115ee03fde
 @ static:?Combo@?A@@YAXAAVControls@cui@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVUIComboBoxDefWnd@@PQUIWindow@@PAV6@V?$function@$$A6APAVUIComboBoxDefWnd@@AAVUIWindow@@@Z@5@@Z d8220af9590c7731
 @ static:?Commit@MacroReporter@?A@@QBE?AV?$function@$$A6AXAAVUIWindow@@@Z@std@@H@Z 1dabfd703d6df281
-@ static:?CompileGeometry@Renderer@?A@@UAEIV?$Span@$$CBUVertex@Rml@@@Rml@@V?$Span@$$CBH@4@@Z 2dd220f9b86a66ff
+@ static:?CompileGeometry@Renderer@?A@@UAEIV?$Span@$$CBUVertex@Rml@@@Rml@@V?$Span@$$CBH@4@@Z a1d54fb0eca50e35
 @ static:?ControlTooltip@Shortcuts@?A@@QBEXHH_N@Z 0b54083d4f519587
+@ static:?Convert@Renderer@?A@@SAXABUGeometry@2@V?$Vector2@M@Rml@@ABUTexture@2@PAURenderVertex@@PAG@Z 4e4e57b4d41cf44b
 @ static:?Cooldown@?A@@YAXIAAUSlotView@1@@Z 94a349693435bb44
 @ static:?Copy@Draft@?A@@AAEXAAVUIRodexComposeWnd@@@Z efd3316f16f86934
 @ static:?Copy@RegisterParty@?A@@AAEXAAVUIRegisterPartyWnd@@@Z 9ca4ac55baf1db29
@@ -17470,7 +17527,7 @@
 @ static:?ElementName@?A@@YAPBDH@Z 524cab0513ecd44c
 @ static:?Eligible@?A@@YA_NABUITEM_INFO@@@Z 5c6a666c15200c79
 @ static:?Empty@AdventureGuideDoc@?A@@SAXAAVControls@cui@@@Z 592669ac00e54b8e
-@ static:?EnableScissorRegion@Renderer@?A@@UAEX_N@Z 0caae4b13efc6794
+@ static:?EnableScissorRegion@Renderer@?A@@UAEX_N@Z d368f0c43bd742a3
 @ static:?Encode@GuildWindow@?A@@QAE_NVDataModelHandle@Rml@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAAV56@@Z 9e812d9335bc2cad
 @ static:?EncodeRml@?A@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z 2ccc866e18217fe2
 @ static:?Enter@?A@@YAXAAVUINewSelectCharWnd@@@Z 8f132f853b0eabdc
@@ -17806,10 +17863,10 @@
 @ static:?ReleaseElement@?$ElementInstancerGeneric@VPreview@?A@@@Rml@@UAEXPAVElement@2@@Z 125ebac4528df8d8
 @ static:?ReleaseElement@?$ElementInstancerGeneric@VWorldLayer@?A@@@Rml@@UAEXPAVElement@2@@Z 125ebac4528df8d8
 @ static:?ReleaseFontResources@Engine@?A@@UAEXXZ a1e928dac7d269cb
-@ static:?ReleaseGeometry@Renderer@?A@@UAEXI@Z e87132f66b47bfc4
-@ static:?ReleaseTexture@Renderer@?A@@UAEXI@Z d2e70e727ff88e75
+@ static:?ReleaseGeometry@Renderer@?A@@UAEXI@Z 920fc2e9d91d16f7
+@ static:?ReleaseTexture@Renderer@?A@@UAEXI@Z 24d905364182410e
 @ static:?Reload@?A@@YAXXZ ec43323d9ad7e7f5
-@ static:?RenderGeometry@Renderer@?A@@UAEXIV?$Vector2@M@Rml@@I@Z 26c4fd4486e60161
+@ static:?RenderGeometry@Renderer@?A@@UAEXIV?$Vector2@M@Rml@@I@Z e2412c232c8be1ce
 @ static:?Reply@?A@@YAXAAVDataModelConstructor@Rml@@@Z 57e07bd332129996
 @ static:?ReportNative@?A@@YAXXZ 9ce6988e5cad8e5a
 @ static:?Reset@Arena@?A@@QAEXXZ 65446bdf219292a8
@@ -17817,6 +17874,7 @@
 @ static:?ResetNotice@GuildWindow@?A@@QAEXVDataModelHandle@Rml@@@Z 45dc1e9c859cb269
 @ static:?Resize@Friends@?A@@QAEXVDataModelHandle@Rml@@AAVEvent@4@ABV?$vector@VVariant@Rml@@V?$allocator@VVariant@Rml@@@std@@@std@@@Z 234f65464c2b4751
 @ static:?Respond@Choices@?A@@QAEXH@Z 840347e76f28a28e
+@ static:?Retire@Renderer@?A@@QAEXV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@Z 8166d75df9f5b2af
 @ static:?Room@ChatRoom@?A@@CAPAVUIChatRoomWnd@@XZ 225219051d791ca1
 @ static:?Roster@?A@@YA?AV?$vector@HV?$allocator@H@std@@@std@@AAVUINewSelectCharWnd@@@Z 17337d71c0cb516b
 @ static:?Row@MacroReporter@?A@@SAXAAVUIWindow@@I_N@Z f529917d627ea40f
@@ -17848,8 +17906,8 @@
 @ static:?Send@MacroReportDoc@?A@@QBE?AV?$function@$$A6AXAAVUIWindow@@@Z@std@@XZ 5a0d688fe95728fc
 @ static:?Set@Runes@?A@@SAXAAVControls@cui@@AAVUIRuneSystemWnd@@_N@Z 545777acf0c87107
 @ static:?SetClipboardText@System@?A@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z 40664b010a6313fe
-@ static:?SetScissorRegion@Renderer@?A@@UAEXV?$Rectangle@H@Rml@@@Z 9a28770a189938df
-@ static:?SetTransform@Renderer@?A@@UAEXPBV?$Matrix4@MU?$ColumnMajorStorage@M@Rml@@@Rml@@@Z 2ddb7379a384a120
+@ static:?SetScissorRegion@Renderer@?A@@UAEXV?$Rectangle@H@Rml@@@Z a7b3cf92d860a05a
+@ static:?SetTransform@Renderer@?A@@UAEXPBV?$Matrix4@MU?$ColumnMajorStorage@M@Rml@@@Rml@@@Z 040367684346fbf8
 @ static:?Setup@?A@@YA_NH@Z e5b9bf8c4c3b21b7
 @ static:?ShowHover@?$MiniBase@$00@?A@@QBEXXZ 843934d9b6898cbe
 @ static:?ShowHover@?$MiniBase@$0A@@?A@@QBEXXZ 843934d9b6898cbe
@@ -18007,8 +18065,9 @@
 @ static:?Submit@CaptchaRegister@?A@@QBE?AV?$function@$$A6AXAAVUIWindow@@@Z@std@@XZ 5a0d688fe95728fc
 @ static:?Submit@GuildWindow@?A@@QAEXVDataModelHandle@Rml@@AAVCGameMode@@@Z d17525050d3e46c2
 @ static:?Submit@MacroDetector@?A@@QBE?AV?$function@$$A6AXAAVUIWindow@@@Z@std@@XZ 5a0d688fe95728fc
-@ static:?Submit@Renderer@?A@@QAEXABUGeometry@2@V?$Vector2@M@Rml@@ABUTexture@2@@Z 6ccd34bdd37dc8cd
-@ static:?SubmitClipped@Renderer@?A@@QAEXABUGeometry@2@V?$Vector2@M@Rml@@ABUTexture@2@@Z f7ac10a67e93343a
+@ static:?Submit@Renderer@?A@@QAEXABUGeometry@2@V?$Vector2@M@Rml@@ABUTexture@2@@Z 4c573752c49ad536
+@ static:?SubmitCached@Renderer@?A@@QAEXAAUGeometry@2@V?$Vector2@M@Rml@@ABUTexture@2@@Z 13dbff7cdc68a403
+@ static:?SubmitClipped@Renderer@?A@@QAEXABUGeometry@2@V?$Vector2@M@Rml@@ABUTexture@2@@Z 1fde1458bbe17740
 @ static:?Summary@Achievements@?A@@SAXAAVControls@cui@@@Z c9ab71571bc7ad31
 @ static:?Tab@?A@@YAPAVUIStylingshopTabParentWnd@@AAVUIStylingShopWnd@@H@Z 961fc1914ab1745f
 @ static:?TabLabel@AdventureGuideDoc@?A@@SA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCUITab@AdventureGuide@@@Z a572f32d598eefc2
@@ -18081,7 +18140,7 @@
 @ static:?WasPan@?$MiniBase@$0A@@?A@@UBE_NXZ bbc58e31feeae2a8
 @ static:?WasPan@Minimap@?A@@UBE_NXZ 00c8d07084ac647d
 @ static:?WebLink@?A@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z 5c4984536cf4662d
-@ static:?White@Renderer@?A@@QAEPBUTexture@2@XZ 6b877049aaeeb405
+@ static:?White@Renderer@?A@@QAEPBUTexture@2@XZ 39cea17197b73a66
 @ static:?Wide@?A@@YA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@@Z b54109fa59a99d44
 @ static:?Wide@System@?A@@SA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@4@@Z b54109fa59a99d44
 @ static:?WindowProcDetour@?A@@YGJPAUHWND__@@IIJ@Z 5200de7ca4dac35e
@@ -18127,6 +18186,7 @@
 @ static:?_Calculate_growth@?$vector@UTab@?A@@V?$allocator@UTab@?A@@@std@@@std@@ABEII@Z a1dc8c3060ac95a6
 @ static:?_Calculate_growth@?$vector@UTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@ABEII@Z d418f51694f3e7ae
 @ static:?_Calculate_growth@?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@ABEII@Z bff1e1772100b8c3
+@ static:?_Calculate_growth@?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@ABEII@Z bff1e1772100b8c3
 @ static:?_Calculate_growth@?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@ABEII@Z bff1e1772100b8c3
 @ static:?_Change_array@?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@AAEXQAUAbility@?A@@II@Z ba98bba3c77d71e7
 @ static:?_Change_array@?$vector@UCard@?A@@V?$allocator@UCard@?A@@@std@@@std@@AAEXQAUCard@?A@@II@Z 4c70d9ac1ed81cf2
@@ -18152,6 +18212,7 @@
 @ static:?_Change_array@?$vector@UTab@?A@@V?$allocator@UTab@?A@@@std@@@std@@AAEXQAUTab@?A@@II@Z 05f31e131df34a7f
 @ static:?_Change_array@?$vector@UTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@AAEXQAUTile@?A@@II@Z fcb9ce7b89ecd6d7
 @ static:?_Change_array@?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@AAEXQAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@2@II@Z a01a8942d2a623c0
+@ static:?_Change_array@?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@AAEXQAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@2@II@Z a01a8942d2a623c0
 @ static:?_Change_array@?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@AAEXQAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@2@II@Z b22a3e59b4655d46
 @ static:?_Check_grow_by_1@?$_Tree@V?$_Tmap_traits@V?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@U?$less@V?$array@H$04@std@@@2@V?$allocator@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@@2@$0A@@std@@@std@@IAEXXZ ac31748cc462f371
 @ static:?_Check_grow_by_1@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@@2@$0A@@std@@@std@@IAEXXZ ac31748cc462f371
@@ -19074,6 +19135,7 @@
 @ static:?_Destroy@?$vector@UTab@?A@@V?$allocator@UTab@?A@@@std@@@std@@AAEXPAUTab@?A@@0@Z bca3653eff415ae4
 @ static:?_Destroy@?$vector@UTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@AAEXPAUTile@?A@@0@Z c786d17f979d656a
 @ static:?_Destroy@?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@AAEXPAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@2@0@Z 05590dfbe87080d8
+@ static:?_Destroy@?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@AAEXPAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@2@0@Z 05590dfbe87080d8
 @ static:?_Destroy@?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@AAEXPAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@2@0@Z bca126e4e26bbb21
 @ static:?_Do_call@?$_Func_impl_no_alloc@V<lambda_10>@?1??Bind@Skills@?A@@UAEXAAVDataModelConstructor@Rml@@@Z@XVDataModelHandle@6@AAVEvent@6@ABV?$vector@VVariant@Rml@@V?$allocator@VVariant@Rml@@@std@@@std@@@std@@EAEX$$QAVDataModelHandle@Rml@@AAVEvent@4@ABV?$vector@VVariant@Rml@@V?$allocator@VVariant@Rml@@@std@@@2@@Z b9393290adb8641b
 @ static:?_Do_call@?$_Func_impl_no_alloc@V<lambda_10>@?1??Build@SeekPartyList@?A@@UAEXAAVControls@cui@@AAVUIWindow@@@Z@XAAV7@@std@@EAEXAAVUIWindow@@@Z 5b4b7a2bd628a636
@@ -19957,6 +20019,7 @@
 @ static:?_Get@?$_Func_impl_no_alloc@V<lambda_9>@?1??Build@Enchant@?A@@UAEXAAVControls@cui@@AAVUIWindow@@@Z@XAAV7@@std@@EBEPBXXZ ac38132482d10229
 @ static:?_Get@?$_Func_impl_no_alloc@V<lambda_9>@?L@??Build@SeekPartyList@?A@@UAEXAAVControls@cui@@AAVUIWindow@@@Z@XAAV7@@std@@EBEPBXXZ ac38132482d10229
 @ static:?_Get_first@?$_Compressed_pair@U?$default_delete@UBlock@Arena@?A@@@std@@PAUBlock@Arena@?A@@$00@std@@QAEAAU?$default_delete@UBlock@Arena@?A@@@2@XZ 03ca90960a9ca28f
+@ static:?_Get_first@?$_Compressed_pair@U?$default_delete@UConverted@?A@@@std@@PAUConverted@?A@@$00@std@@QAEAAU?$default_delete@UConverted@?A@@@2@XZ 03ca90960a9ca28f
 @ static:?_Get_first@?$_Compressed_pair@U?$default_delete@UEffects@?A@@@std@@PAUEffects@?A@@$00@std@@QAEAAU?$default_delete@UEffects@?A@@@2@XZ 03ca90960a9ca28f
 @ static:?_Get_first@?$_Compressed_pair@U?$default_delete@UFace@?A@@@std@@PAUFace@?A@@$00@std@@QAEAAU?$default_delete@UFace@?A@@@2@XZ 03ca90960a9ca28f
 @ static:?_Get_first@?$_Compressed_pair@U?$default_delete@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@@std@@PAV?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@$00@std@@QAEAAU?$default_delete@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@@2@XZ 03ca90960a9ca28f
@@ -20252,6 +20315,8 @@
 @ static:?_Get_first@?$_Compressed_pair@V?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@std@@@std@@V?$_Vector_val@U?$_Simple_types@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@std@@@std@@@2@$00@std@@QBEABV?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@std@@@2@XZ 03ca90960a9ca28f
 @ static:?_Get_first@?$_Compressed_pair@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@V?$_Vector_val@U?$_Simple_types@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@@2@$00@std@@QAEAAV?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@XZ 03ca90960a9ca28f
 @ static:?_Get_first@?$_Compressed_pair@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@V?$_Vector_val@U?$_Simple_types@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@@2@$00@std@@QBEABV?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@XZ 03ca90960a9ca28f
+@ static:?_Get_first@?$_Compressed_pair@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@V?$_Vector_val@U?$_Simple_types@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@@2@$00@std@@QAEAAV?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@XZ 03ca90960a9ca28f
+@ static:?_Get_first@?$_Compressed_pair@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@V?$_Vector_val@U?$_Simple_types@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@@2@$00@std@@QBEABV?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@XZ 03ca90960a9ca28f
 @ static:?_Get_first@?$_Compressed_pair@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@V?$_Vector_val@U?$_Simple_types@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@@2@$00@std@@QAEAAV?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@XZ 03ca90960a9ca28f
 @ static:?_Get_first@?$_Compressed_pair@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@V?$_Vector_val@U?$_Simple_types@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@@2@$00@std@@QBEABV?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@XZ 03ca90960a9ca28f
 @ static:?_Get_scary@?$_Tree@V?$_Tmap_traits@V?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@U?$less@V?$array@H$04@std@@@2@V?$allocator@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@@2@$0A@@std@@@std@@IAEPAV?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@@std@@@2@XZ 03ca90960a9ca28f
@@ -20316,6 +20381,8 @@
 @ static:?_Getal@?$vector@UTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@ABEABV?$allocator@UTile@?A@@@2@XZ 03ca90960a9ca28f
 @ static:?_Getal@?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@AAEAAV?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@XZ 03ca90960a9ca28f
 @ static:?_Getal@?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@ABEABV?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@XZ 03ca90960a9ca28f
+@ static:?_Getal@?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@AAEAAV?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@XZ 03ca90960a9ca28f
+@ static:?_Getal@?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@ABEABV?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@XZ 03ca90960a9ca28f
 @ static:?_Getal@?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@AAEAAV?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@XZ 03ca90960a9ca28f
 @ static:?_Getal@?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@ABEABV?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@XZ 03ca90960a9ca28f
 @ static:?_Getcomp@?$_Tree@V?$_Tmap_traits@V?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@U?$less@V?$array@H$04@std@@@2@V?$allocator@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@@2@$0A@@std@@@std@@IBEABU?$less@V?$array@H$04@std@@@2@XZ 03ca90960a9ca28f
@@ -20794,6 +20861,7 @@
 @ static:?_Orphan_range@?$vector@UTab@?A@@V?$allocator@UTab@?A@@@std@@@std@@ABEXPAUTab@?A@@0@Z a4f5248d9b7df8d5
 @ static:?_Orphan_range@?$vector@UTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@ABEXPAUTile@?A@@0@Z a4f5248d9b7df8d5
 @ static:?_Orphan_range@?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@ABEXPAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@2@0@Z a4f5248d9b7df8d5
+@ static:?_Orphan_range@?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@ABEXPAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@2@0@Z a4f5248d9b7df8d5
 @ static:?_Orphan_range@?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@ABEXPAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@2@0@Z a4f5248d9b7df8d5
 @ static:?_Reallocate_exactly@?$vector@UChoice@?A@@V?$allocator@UChoice@?A@@@std@@@std@@AAEXI@Z c476775ba1d869ce
 @ static:?_Reallocate_exactly@?$vector@UDocument@?A@@V?$allocator@UDocument@?A@@@std@@@std@@AAEXI@Z b5b1f578fbfbb487
@@ -20834,6 +20902,7 @@
 @ static:?_Release@?$_Uninitialized_backout_al@V?$allocator@UTab@?A@@@std@@@std@@QAEPAUTab@?A@@XZ 50e59444bacdaabb
 @ static:?_Release@?$_Uninitialized_backout_al@V?$allocator@UTile@?A@@@std@@@std@@QAEPAUTile@?A@@XZ 50e59444bacdaabb
 @ static:?_Release@?$_Uninitialized_backout_al@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@@std@@QAEPAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@2@XZ 50e59444bacdaabb
+@ static:?_Release@?$_Uninitialized_backout_al@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@@std@@QAEPAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@2@XZ 50e59444bacdaabb
 @ static:?_Release@?$_Uninitialized_backout_al@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@@std@@QAEPAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@2@XZ 50e59444bacdaabb
 @ static:?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@PAX@2@@Z 896d7c39287f6db7
 @ static:?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@2@@Z 896d7c39287f6db7
@@ -21306,6 +21375,7 @@
 @ static:?_Tidy@?$vector@UTab@?A@@V?$allocator@UTab@?A@@@std@@@std@@AAEXXZ 814c0b20a851ec8f
 @ static:?_Tidy@?$vector@UTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@AAEXXZ 2ccc36bda3077106
 @ static:?_Tidy@?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@AAEXXZ 9d02e7d7cb85e207
+@ static:?_Tidy@?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@AAEXXZ 9d02e7d7cb85e207
 @ static:?_Tidy@?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@AAEXXZ 0ebcd1e1b510763b
 @ static:?_Ufill@?$vector@UMember@?A@@V?$allocator@UMember@?A@@@std@@@std@@AAEPAUMember@?A@@PAU34@IU_Value_init_tag@2@@Z 3c11862392338679
 @ static:?_Ufill@?$vector@UNode@?A@@V?$allocator@UNode@?A@@@std@@@std@@AAEPAUNode@?A@@PAU34@IABU34@@Z 02514719c84bd37b
@@ -21335,6 +21405,7 @@
 @ static:?_Umove@?$vector@UTab@?A@@V?$allocator@UTab@?A@@@std@@@std@@AAEPAUTab@?A@@PAU34@00@Z a80ab87c4442b9ea
 @ static:?_Umove@?$vector@UTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@AAEPAUTile@?A@@PAU34@00@Z 69f34f9b8e2c67cb
 @ static:?_Umove@?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@AAEPAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@2@PAV32@00@Z 434e3897dab1dfbe
+@ static:?_Umove@?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@AAEPAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@2@PAV32@00@Z 434e3897dab1dfbe
 @ static:?_Umove@?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@AAEPAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@2@PAV32@00@Z 54283e7df56fcfa7
 @ static:?_Umove_if_noexcept1@?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@AAEXPAUAbility@?A@@00U?$integral_constant@_N$00@2@@Z caad93e820420688
 @ static:?_Umove_if_noexcept1@?$vector@UCard@?A@@V?$allocator@UCard@?A@@@std@@@std@@AAEXPAUCard@?A@@00U?$integral_constant@_N$00@2@@Z 08251642c5afb1c2
@@ -21360,6 +21431,7 @@
 @ static:?_Umove_if_noexcept1@?$vector@UTab@?A@@V?$allocator@UTab@?A@@@std@@@std@@AAEXPAUTab@?A@@00U?$integral_constant@_N$00@2@@Z 04e5053b589d7c03
 @ static:?_Umove_if_noexcept1@?$vector@UTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@AAEXPAUTile@?A@@00U?$integral_constant@_N$00@2@@Z caad93e820420688
 @ static:?_Umove_if_noexcept1@?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@AAEXPAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@2@00U?$integral_constant@_N$00@2@@Z 608fc6a722d9d8d9
+@ static:?_Umove_if_noexcept1@?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@AAEXPAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@2@00U?$integral_constant@_N$00@2@@Z 608fc6a722d9d8d9
 @ static:?_Umove_if_noexcept1@?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@AAEXPAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@2@00U?$integral_constant@_N$00@2@@Z 10e141f771d2564d
 @ static:?_Umove_if_noexcept@?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@AAEXPAUAbility@?A@@00@Z 69f34f9b8e2c67cb
 @ static:?_Umove_if_noexcept@?$vector@UCard@?A@@V?$allocator@UCard@?A@@@std@@@std@@AAEXPAUCard@?A@@00@Z 3d58d9eae2787228
@@ -21385,6 +21457,7 @@
 @ static:?_Umove_if_noexcept@?$vector@UTab@?A@@V?$allocator@UTab@?A@@@std@@@std@@AAEXPAUTab@?A@@00@Z a80ab87c4442b9ea
 @ static:?_Umove_if_noexcept@?$vector@UTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@AAEXPAUTile@?A@@00@Z 69f34f9b8e2c67cb
 @ static:?_Umove_if_noexcept@?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@AAEXPAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@2@00@Z 434e3897dab1dfbe
+@ static:?_Umove_if_noexcept@?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@AAEXPAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@2@00@Z 434e3897dab1dfbe
 @ static:?_Umove_if_noexcept@?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@AAEXPAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@2@00@Z 54283e7df56fcfa7
 @ static:?_Unchecked_begin@?$_Hash@V?$_Umap_traits@_UUGlyph@?A@@V?$_Uhash_compare@_UU?$hash@_U@std@@U?$equal_to@_U@2@@std@@V?$allocator@U?$pair@$$CB_UUGlyph@?A@@@std@@@4@$0A@@std@@@std@@QAE?AV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@2@XZ e0a99f8dfcf8a7fe
 @ static:?_Unchecked_begin@?$list@U?$pair@$$CB_UUGlyph@?A@@@std@@V?$allocator@U?$pair@$$CB_UUGlyph@?A@@@std@@@2@@std@@QAE?AV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@2@XZ 38f29948623c8e74
@@ -21465,6 +21538,7 @@
 @ static:?_Xlength@?$vector@UTab@?A@@V?$allocator@UTab@?A@@@std@@@std@@CAXXZ c78d1c8577f87c55
 @ static:?_Xlength@?$vector@UTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@CAXXZ c78d1c8577f87c55
 @ static:?_Xlength@?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@CAXXZ c78d1c8577f87c55
+@ static:?_Xlength@?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@CAXXZ c78d1c8577f87c55
 @ static:?_Xlength@?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@CAXXZ c78d1c8577f87c55
 @ static:?allocate@?$allocator@U?$_List_node@U?$pair@$$CB_UUGlyph@?A@@@std@@PAX@std@@@std@@QAEPAU?$_List_node@U?$pair@$$CB_UUGlyph@?A@@@std@@PAX@2@I@Z 270f24896f78fd2c
 @ static:?allocate@?$allocator@U?$_Tree_node@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@PAX@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@PAX@2@I@Z c82008abdfc4592f
@@ -21496,6 +21570,7 @@
 @ static:?allocate@?$allocator@UTile@?A@@@std@@QAEPAUTile@?A@@I@Z 287c7453f38acebc
 @ static:?allocate@?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@std@@@std@@QAEPAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@2@I@Z 14d2a3ffc2a3206b
 @ static:?allocate@?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@QAEPAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@2@I@Z 14d2a3ffc2a3206b
+@ static:?allocate@?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@QAEPAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@2@I@Z 14d2a3ffc2a3206b
 @ static:?allocate@?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@QAEPAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@2@I@Z 14d2a3ffc2a3206b
 @ static:?assign@?$vector@UNode@?A@@V?$allocator@UNode@?A@@@std@@@std@@QAEXIABUNode@?A@@@Z 90167809d65cff00
 @ static:?back@?$vector@UTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@QAEAAUTile@?A@@XZ adb160ea14db34f8
@@ -21547,6 +21622,7 @@
 @ static:?capacity@?$vector@UTab@?A@@V?$allocator@UTab@?A@@@std@@@std@@QBEIXZ 3a25fc236f0dd273
 @ static:?capacity@?$vector@UTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@QBEIXZ 05de7838fc03b335
 @ static:?capacity@?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@QBEIXZ ed5631eee1d2f18a
+@ static:?capacity@?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@QBEIXZ ed5631eee1d2f18a
 @ static:?capacity@?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@QBEIXZ ed5631eee1d2f18a
 @ static:?clear@?$_Hash@V?$_Umap_traits@_UUGlyph@?A@@V?$_Uhash_compare@_UU?$hash@_U@std@@U?$equal_to@_U@2@@std@@V?$allocator@U?$pair@$$CB_UUGlyph@?A@@@std@@@4@$0A@@std@@@std@@QAEXXZ 0b7243cb2f4ac86a
 @ static:?clear@?$list@U?$pair@$$CB_UUGlyph@?A@@@std@@V?$allocator@U?$pair@$$CB_UUGlyph@?A@@@std@@@2@@std@@QAEXXZ c1eecd25eb6c58bf
@@ -21565,6 +21641,7 @@
 @ static:?clear@?$vector@USkill@?A@@V?$allocator@USkill@?A@@@std@@@std@@QAEXXZ 29d5dac8c8dcf662
 @ static:?clear@?$vector@USlot@?A@@V?$allocator@USlot@?A@@@std@@@std@@QAEXXZ bb103f14f33090ff
 @ static:?clear@?$vector@UTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@QAEXXZ 9fd9fca2902c9a7a
+@ static:?clear@?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@QAEXXZ e7781521ea094e7e
 @ static:?deallocate@?$_Default_allocator_traits@V?$allocator@U?$_List_node@U?$pair@$$CB_UUGlyph@?A@@@std@@PAX@std@@@std@@@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CB_UUGlyph@?A@@@std@@PAX@std@@@2@QAU?$_List_node@U?$pair@$$CB_UUGlyph@?A@@@std@@PAX@2@I@Z 7997c967d02e4161
 @ static:?deallocate@?$_Default_allocator_traits@V?$allocator@U?$_Tree_node@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@PAX@std@@@std@@@std@@SAXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@PAX@std@@@2@QAU?$_Tree_node@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@PAX@2@I@Z ca256aea2826aeef
 @ static:?deallocate@?$_Default_allocator_traits@V?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@std@@@std@@@std@@SAXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@std@@@2@QAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@2@I@Z ca256aea2826aeef
@@ -21598,6 +21675,7 @@
 @ static:?deallocate@?$allocator@UTile@?A@@@std@@QAEXQAUTile@?A@@I@Z 0bc61d32fa3620b4
 @ static:?deallocate@?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@std@@@std@@QAEXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@2@I@Z 261278d708452645
 @ static:?deallocate@?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@QAEXQAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@2@I@Z 261278d708452645
+@ static:?deallocate@?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@QAEXQAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@2@I@Z 261278d708452645
 @ static:?deallocate@?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@QAEXQAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@2@I@Z 261278d708452645
 @ static:?empty@?$vector@URow@?A@@V?$allocator@URow@?A@@@std@@@std@@QBE_NXZ f646931cca4daa52
 @ static:?empty@?$vector@USlot@?A@@V?$allocator@USlot@?A@@@std@@@std@@QBE_NXZ f646931cca4daa52
@@ -21615,6 +21693,7 @@
 @ static:?get@?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@QBEPAUEffects@?A@@XZ afd9af5832996bc9
 @ static:?get@?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@std@@QBEPAUFace@?A@@XZ afd9af5832996bc9
 @ static:?get_deleter@?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@QAEAAU?$default_delete@UBlock@Arena@?A@@@2@XZ 03ca90960a9ca28f
+@ static:?get_deleter@?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QAEAAU?$default_delete@UConverted@?A@@@2@XZ 03ca90960a9ca28f
 @ static:?get_deleter@?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@QAEAAU?$default_delete@UEffects@?A@@@2@XZ 03ca90960a9ca28f
 @ static:?get_deleter@?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@std@@QAEAAU?$default_delete@UFace@?A@@@2@XZ 03ca90960a9ca28f
 @ static:?get_deleter@?$unique_ptr@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@U?$default_delete@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@@std@@@std@@QAEAAU?$default_delete@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@@2@XZ 03ca90960a9ca28f
@@ -21879,6 +21958,7 @@
 @ static:?max_size@?$_Default_allocator_traits@V?$allocator@UTile@?A@@@std@@@std@@SAIABV?$allocator@UTile@?A@@@2@@Z 4d2e40f258e98b38
 @ static:?max_size@?$_Default_allocator_traits@V?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@std@@@std@@@std@@SAIABV?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@std@@@2@@Z 0a34a92932b21c91
 @ static:?max_size@?$_Default_allocator_traits@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@@std@@SAIABV?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@Z 0a34a92932b21c91
+@ static:?max_size@?$_Default_allocator_traits@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@@std@@SAIABV?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@Z 0a34a92932b21c91
 @ static:?max_size@?$_Default_allocator_traits@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@std@@@std@@SAIABV?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@Z 0a34a92932b21c91
 @ static:?max_size@?$_Hash_vec@V?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@std@@@std@@@std@@QBEIXZ 0a34a92932b21c91
 @ static:?max_size@?$_Tree@V?$_Tmap_traits@V?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@U?$less@V?$array@H$04@std@@@2@V?$allocator@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@@2@$0A@@std@@@std@@QBEIXZ 6e30595368ce9cd6
@@ -21910,6 +21990,7 @@
 @ static:?max_size@?$vector@UTab@?A@@V?$allocator@UTab@?A@@@std@@@std@@QBEIXZ 89bb4d8d682976b8
 @ static:?max_size@?$vector@UTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@QBEIXZ 4d2e40f258e98b38
 @ static:?max_size@?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@QBEIXZ 0a34a92932b21c91
+@ static:?max_size@?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@QBEIXZ 0a34a92932b21c91
 @ static:?max_size@?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@QBEIXZ 0a34a92932b21c91
 @ static:?pointer_to@?$pointer_traits@PAU?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@@std@@SAPAU?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@2@AAU32@@Z 93e56a5b52f24625
 @ static:?pointer_to@?$pointer_traits@PAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@@std@@SAPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@2@AAU32@@Z 93e56a5b52f24625
@@ -21937,8 +22018,10 @@
 @ static:?push_back@?$vector@UTab@?A@@V?$allocator@UTab@?A@@@std@@@std@@QAEX$$QAUTab@?A@@@Z 3819ea06b16df562
 @ static:?push_back@?$vector@UTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@QAEX$$QAUTile@?A@@@Z 91e6ece437946d92
 @ static:?push_back@?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@QAEX$$QAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@2@@Z a55f01c87be87714
+@ static:?push_back@?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@QAEX$$QAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@2@@Z a55f01c87be87714
 @ static:?push_back@?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@QAEX$$QAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@2@@Z 5be4f9ba0ab79cb2
 @ static:?release@?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@QAEPAUBlock@Arena@?A@@XZ 0833b39123620d1d
+@ static:?release@?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QAEPAUConverted@?A@@XZ 0833b39123620d1d
 @ static:?release@?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@QAEPAUEffects@?A@@XZ 0833b39123620d1d
 @ static:?release@?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@std@@QAEPAUFace@?A@@XZ 0833b39123620d1d
 @ static:?release@?$unique_ptr@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@U?$default_delete@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@@std@@@std@@QAEPAV?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@XZ 0833b39123620d1d
@@ -22180,6 +22263,7 @@
 @ static:?reserve@?$vector@URowView@?A@@V?$allocator@URowView@?A@@@std@@@std@@QAEXI@Z 682b22deaefb5883
 @ static:?reserve@?$vector@USlotView@?A@@V?$allocator@USlotView@?A@@@std@@@std@@QAEXI@Z 4e39ef72b201eb44
 @ static:?reserve@?$vector@UTile@?A@@V?$allocator@UTile@?A@@@std@@@std@@QAEXI@Z f2d24db0a225a952
+@ static:?reset@?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QAEXPAUConverted@?A@@@Z 3a365c15876b2b09
 @ static:?resize@?$vector@UMember@?A@@V?$allocator@UMember@?A@@@std@@@std@@QAEXI@Z 49322cd96058cef8
 @ static:?select_on_container_copy_construction@?$_Default_allocator_traits@V?$allocator@USlotView@?A@@@std@@@std@@SA?AV?$allocator@USlotView@?A@@@2@ABV32@@Z 93e56a5b52f24625
 @ static:?size@?$_Hash_vec@V?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CB_UUGlyph@?A@@@std@@@std@@@std@@@std@@@std@@@std@@QBEIXZ 1703624a7b190f16
@@ -22270,6 +22354,7 @@
 @ static:__catch$??$_Emplace_reallocate@V?$function@$$A6AXAAVUIWindow@@@Z@std@@@?$vector@V?$function@$$A6AXAAVUIWindow@@@Z@std@@V?$allocator@V?$function@$$A6AXAAVUIWindow@@@Z@std@@@2@@std@@QAEPAV?$function@$$A6AXAAVUIWindow@@@Z@1@QAV21@$$QAV21@@Z$0 5f897e55c752734d
 @ static:__catch$??$_Emplace_reallocate@V?$function@$$A6AXXZ@std@@@?$vector@V?$function@$$A6AXXZ@std@@V?$allocator@V?$function@$$A6AXXZ@std@@@2@@std@@QAEPAV?$function@$$A6AXXZ@1@QAV21@$$QAV21@@Z$0 2eafe386c28a8c4a
 @ static:__catch$??$_Emplace_reallocate@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@QAEPAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@1@QAV21@$$QAV21@@Z$0 549d16f91f4c3504
+@ static:__catch$??$_Emplace_reallocate@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@QAEPAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@1@QAV21@$$QAV21@@Z$0 549d16f91f4c3504
 @ static:__catch$??$_Emplace_reallocate@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@QAEPAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@1@QAV21@$$QAV21@@Z$0 76be3b702c6de7d1
 @ static:__catch$??$_Insert_range@PAUDepthPrimitive@@@?$vector@UDepthPrimitive@@V?$allocator@UDepthPrimitive@@@std@@@std@@AAEXV?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@UDepthPrimitive@@@std@@@std@@@1@PAUDepthPrimitive@@1Uforward_iterator_tag@1@@Z$0 4f15d8a3a6dfc736
 @ static:__catch$??$_Insert_range@PAUDepthPrimitive@@@?$vector@UDepthPrimitive@@V?$allocator@UDepthPrimitive@@@std@@@std@@AAEXV?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@UDepthPrimitive@@@std@@@std@@@1@PAUDepthPrimitive@@1Uforward_iterator_tag@1@@Z$2 4f15d8a3a6dfc736
@@ -22825,6 +22910,7 @@
 @ static:__ehhandler$??$?0V?$tuple@ABH@std@@V?$tuple@$$V@1@$0A@$$Z$S@?$pair@$$CBHUSubChatWndInfo@@@std@@QAE@AAV?$tuple@ABH@1@AAV?$tuple@$$V@1@U?$integer_sequence@I$0A@@1@U?$integer_sequence@I$S@1@@Z fe7037fe86e6a9e6
 @ static:__ehhandler$??$?0V?$tuple@ABV?$array@H$04@std@@@std@@V?$tuple@$$V@1@$0A@$$Z$S@?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@QAE@AAV?$tuple@ABV?$array@H$04@std@@@1@AAV?$tuple@$$V@1@U?$integer_sequence@I$0A@@1@U?$integer_sequence@I$S@1@@Z ce908cef53f646b1
 @ static:__ehhandler$??$?0V?$tuple@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@V?$tuple@$$V@1@$0A@$$Z$S@?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@MM@2@@std@@QAE@AAV?$tuple@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@AAV?$tuple@$$V@1@U?$integer_sequence@I$0A@@1@U?$integer_sequence@I$S@1@@Z d3c49b5b96b89c15
+@ static:__ehhandler$??$?4U?$default_delete@UConverted@?A@@@std@@$0A@@?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QAEAAV01@$$QAV01@@Z 651c5bb3e6633183
 @ static:__ehhandler$??$?4UHeadImage@?A@@@?$shared_ptr@$$CBUHeadImage@?A@@@std@@QAEAAV01@$$QAV?$shared_ptr@UHeadImage@?A@@@1@@Z b94d64429f11d92e
 @ static:__ehhandler$??$?4V<lambda_2>@?3??Item@Controls@cui@@QAEXABUITEM_INFO@@V?$function@$$A6AXAAVUIWindow@@@Z@std@@HH11@Z@$0A@@?$function@$$A6AXAAVUIWindow@@@Z@std@@QAEAAV01@$$QAV<lambda_2>@?3??Item@Controls@cui@@QAEXABUITEM_INFO@@V01@HH11@Z@@Z f13c2c9a31ca75de
 @ static:__ehhandler$??$?4V<lambda_3>@?5??Item@Controls@cui@@QAEXABUITEM_INFO@@V?$function@$$A6AXAAVUIWindow@@@Z@std@@HH11@Z@$0A@@?$function@$$A6AXAAVUIWindow@@@Z@std@@QAEAAV01@$$QAV<lambda_3>@?5??Item@Controls@cui@@QAEXABUITEM_INFO@@V01@HH11@Z@@Z 9c1a2b51015fbc66
@@ -23307,6 +23393,7 @@
 @ static:__ehhandler$??$_Destroy_range@V?$allocator@V?$function@$$A6AXXZ@std@@@std@@@std@@YAXPAV?$function@$$A6AXXZ@0@QAV10@AAV?$allocator@V?$function@$$A6AXXZ@std@@@0@@Z ff5cd19b0574e420
 @ static:__ehhandler$??$_Destroy_range@V?$allocator@V?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@std@@@std@@@std@@YAXPAV?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@0@QAV10@AAV?$allocator@V?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@std@@@0@@Z 6b27767ea9f726d3
 @ static:__ehhandler$??$_Destroy_range@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@@std@@YAXPAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@QAV10@AAV?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@0@@Z 94938d4132bf6a0d
+@ static:__ehhandler$??$_Destroy_range@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@@std@@YAXPAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@QAV10@AAV?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@0@@Z 94938d4132bf6a0d
 @ static:__ehhandler$??$_Emplace@AAHUGuildMemberManageEntry@@@?$_Tree@V?$_Tmap_traits@HUGuildMemberManageEntry@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUGuildMemberManageEntry@@@std@@@3@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_Tree_node@U?$pair@$$CBHUGuildMemberManageEntry@@@std@@PAX@std@@_N@1@AAH$$QAUGuildMemberManageEntry@@@Z 494803fc9d4fad8f
 @ static:__ehhandler$??$_Emplace@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@@2@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@2@@std@@PAX@std@@_N@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@$$QAV?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@1@@Z b5a7a3abbee1c2e5
 @ static:__ehhandler$??$_Emplace_back@$$V@?$_Uninitialized_backout_al@V?$allocator@UStat@?A@@@std@@@std@@QAEXXZ c049d860f203cc6c
@@ -23389,6 +23476,7 @@
 @ static:__ehhandler$??$_Emplace_reallocate@V?$function@$$A6AXAAVUIWindow@@@Z@std@@@?$vector@V?$function@$$A6AXAAVUIWindow@@@Z@std@@V?$allocator@V?$function@$$A6AXAAVUIWindow@@@Z@std@@@2@@std@@QAEPAV?$function@$$A6AXAAVUIWindow@@@Z@1@QAV21@$$QAV21@@Z bc5b28c970e03b57
 @ static:__ehhandler$??$_Emplace_reallocate@V?$function@$$A6AXXZ@std@@@?$vector@V?$function@$$A6AXXZ@std@@V?$allocator@V?$function@$$A6AXXZ@std@@@2@@std@@QAEPAV?$function@$$A6AXXZ@1@QAV21@$$QAV21@@Z bc5b28c970e03b57
 @ static:__ehhandler$??$_Emplace_reallocate@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@QAEPAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@1@QAV21@$$QAV21@@Z e143a9f658939dbc
+@ static:__ehhandler$??$_Emplace_reallocate@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@QAEPAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@1@QAV21@$$QAV21@@Z e143a9f658939dbc
 @ static:__ehhandler$??$_Emplace_reallocate@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@QAEPAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@1@QAV21@$$QAV21@@Z e143a9f658939dbc
 @ static:__ehhandler$??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBHJ@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBHJ@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBHJ@std@@PAX@std@@@1@@Z 0cb4552dbc14fbce
 @ static:__ehhandler$??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBHUGuildPositionEntry@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBHUGuildPositionEntry@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBHUGuildPositionEntry@@@std@@PAX@std@@@1@@Z 2a69b55f23d4da86
@@ -23573,6 +23661,7 @@
 @ static:__ehhandler$??$_Uninitialized_move@PAV?$function@$$A6AXAAVUIWindow@@@Z@std@@V?$allocator@V?$function@$$A6AXAAVUIWindow@@@Z@std@@@2@@std@@YAPAV?$function@$$A6AXAAVUIWindow@@@Z@0@QAV10@0PAV10@AAV?$allocator@V?$function@$$A6AXAAVUIWindow@@@Z@std@@@0@@Z 0d880b9125832aeb
 @ static:__ehhandler$??$_Uninitialized_move@PAV?$function@$$A6AXXZ@std@@V?$allocator@V?$function@$$A6AXXZ@std@@@2@@std@@YAPAV?$function@$$A6AXXZ@0@QAV10@0PAV10@AAV?$allocator@V?$function@$$A6AXXZ@std@@@0@@Z a8006f62c35f633c
 @ static:__ehhandler$??$_Uninitialized_move@PAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@YAPAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@QAV10@0PAV10@AAV?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@0@@Z 2ce619a479b992fb
+@ static:__ehhandler$??$_Uninitialized_move@PAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@YAPAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@QAV10@0PAV10@AAV?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@0@@Z 2ce619a479b992fb
 @ static:__ehhandler$??$_Uninitialized_move@PAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@YAPAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@0@QAV10@0PAV10@AAV?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@0@@Z d0f74eb8b27eb929
 @ static:__ehhandler$??$_Uninitialized_value_construct_n@V?$allocator@UMember@?A@@@std@@@std@@YAPAUMember@?A@@PAU12@IAAV?$allocator@UMember@?A@@@0@@Z 1ffc77920ba8b304
 @ static:__ehhandler$??$_Uninitialized_value_construct_n@V?$allocator@USlotView@?A@@@std@@@std@@YAPAUSlotView@?A@@PAU12@IAAV?$allocator@USlotView@?A@@@0@@Z 1ffc77920ba8b304
@@ -23656,6 +23745,7 @@
 @ static:__ehhandler$??$destroy@V?$function@$$A6AXXZ@std@@@?$_Default_allocator_traits@V?$allocator@V?$function@$$A6AXXZ@std@@@std@@@std@@SAXAAV?$allocator@V?$function@$$A6AXXZ@std@@@1@QAV?$function@$$A6AXXZ@1@@Z e888ba09a52f7cd9
 @ static:__ehhandler$??$destroy@V?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@std@@@?$_Default_allocator_traits@V?$allocator@V?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@std@@@std@@@std@@SAXAAV?$allocator@V?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@std@@@1@QAV?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@1@@Z b67e214428005bd0
 @ static:__ehhandler$??$destroy@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@?$_Default_allocator_traits@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@@std@@SAXAAV?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@1@QAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@1@@Z 47478cbbd9fb165a
+@ static:__ehhandler$??$destroy@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@?$_Default_allocator_traits@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@@std@@SAXAAV?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@1@QAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@1@@Z 47478cbbd9fb165a
 @ static:__ehhandler$??$destroy_at@U?$pair@$$CBHUGuildPositionEntry@@@std@@@std@@YAXQAU?$pair@$$CBHUGuildPositionEntry@@@0@@Z 7b363d4132981c3e
 @ static:__ehhandler$??$destroy_at@U?$pair@$$CBHUSubChatWndInfo@@@std@@@std@@YAXQAU?$pair@$$CBHUSubChatWndInfo@@@0@@Z b5d6afdf5c35fe88
 @ static:__ehhandler$??$destroy_at@U?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@@std@@YAXQAU?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@0@@Z ab4d63f7bc39fb32
@@ -23695,6 +23785,7 @@
 @ static:__ehhandler$??$destroy_at@V?$function@$$A6AXXZ@std@@@std@@YAXQAV?$function@$$A6AXXZ@0@@Z bfaad93ff0fc3f09
 @ static:__ehhandler$??$destroy_at@V?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@std@@@std@@YAXQAV?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@0@@Z 96b2cf825ac6de5c
 @ static:__ehhandler$??$destroy_at@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@YAXQAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@@Z 722886ef97a4641d
+@ static:__ehhandler$??$destroy_at@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@YAXQAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@@Z 722886ef97a4641d
 @ static:__ehhandler$??$doInsert@V?$DataNode@V?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@$00@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@QAE?AU?$pair@V?$Iter@$0A@@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@_N@std@@$$QAV?$DataNode@V?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@$00@012@@Z 13f74d9e2ab25276
 @ static:__ehhandler$??$emplace@AAHUGuildMemberManageEntry@@@?$_Tree@V?$_Tmap_traits@HUGuildMemberManageEntry@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUGuildMemberManageEntry@@@std@@@3@$0A@@std@@@std@@QAE?AU?$pair@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBHUGuildMemberManageEntry@@@std@@@std@@@std@@@std@@_N@1@AAH$$QAUGuildMemberManageEntry@@@Z 494803fc9d4fad8f
 @ static:__ehhandler$??$emplace@AAW4FamilyId@Rml@@$$T@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@QAE?AU?$pair@V?$Iter@$0A@@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@_N@std@@AAW4FamilyId@Rml@@$$QA$$T@Z 85fb099f577c5148
@@ -23827,6 +23918,7 @@
 @ static:__ehhandler$??$iter_swap@PAUTile@?A@@PAU12@@std@@YAXPAUTile@?A@@0@Z ed813b4126617ae4
 @ static:__ehhandler$??$make_shared@UHeadImage@?A@@$$V@std@@YA?AV?$shared_ptr@UHeadImage@?A@@@0@XZ 6cbeb22285da1fde
 @ static:__ehhandler$??$make_unique@UBlock@Arena@?A@@$$V$0A@@std@@YA?AV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@XZ 9519a0c1e170ac19
+@ static:__ehhandler$??$make_unique@UConverted@?A@@$$V$0A@@std@@YA?AV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@XZ 9d484c24eadc1e3f
 @ static:__ehhandler$??$make_unique@UEffects@?A@@AAU12@$0A@@std@@YA?AV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@0@AAUEffects@?A@@@Z 0001745a7f8b3b8f
 @ static:__ehhandler$??$make_unique@UFace@?A@@$$V$0A@@std@@YA?AV?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@0@XZ 893a955a3cb92d1a
 @ static:__ehhandler$??$make_unique@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@AAPAVVariableDefinition@2@$0A@@std@@YA?AV?$unique_ptr@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@U?$default_delete@V?$ArrayDefinition@V?$vector@UAbility@?A@@V?$allocator@UAbility@?A@@@std@@@std@@@Rml@@@std@@@0@AAPAVVariableDefinition@Rml@@@Z 902c2cbec51febe6
@@ -24367,6 +24459,7 @@
 @ static:__ehhandler$??0Composition@?A@@QAE@XZ 19d2c27308d4b62b
 @ static:__ehhandler$??0Controls@cui@@QAE@XZ edda972fd9971a50
 @ static:__ehhandler$??0ControlsWindow@cui@@QAE@HPBD0HV?$function@$$A6AXAAVUIWindow@@@Z@std@@@Z 4a188b10cd2046f4
+@ static:__ehhandler$??0Converted@?A@@QAE@XZ 5ac73e2b315b37a7
 @ static:__ehhandler$??0Costume@?A@@QAE@XZ cfae3151fab0e965
 @ static:__ehhandler$??0Creator@?A@@QAE@HPBD0HV?$function@$$A6AXAAVUIWindow@@@Z@std@@@Z f80d5767c01f95c7
 @ static:__ehhandler$??0DebuffRemove@?A@@QAE@XZ 19d2c27308d4b62b
@@ -24388,7 +24481,7 @@
 @ static:__ehhandler$??0Face@?A@@QAE@XZ 693e1a50b5030dc6
 @ static:__ehhandler$??0Forge@?A@@QAE@HPBD0HV?$function@$$A6AXAAVUIWindow@@@Z@std@@@Z e1608cbfe4b8fe14
 @ static:__ehhandler$??0Friends@?A@@QAE@XZ 42393484ed85871e
-@ static:__ehhandler$??0Geometry@?A@@QAE@XZ 8e74388334e0dc76
+@ static:__ehhandler$??0Geometry@?A@@QAE@XZ 717bab951991938d
 @ static:__ehhandler$??0Geometry@Rml@@QAE@XZ c16f1566872ddc65
 @ static:__ehhandler$??0GradeEnchant@?A@@QAE@HPBD0HV?$function@$$A6AXAAVUIWindow@@@Z@std@@@Z e1608cbfe4b8fe14
 @ static:__ehhandler$??0Graffiti@?A@@QAE@HPBD0HV?$function@$$A6AXAAVUIWindow@@@Z@std@@@Z e1608cbfe4b8fe14
@@ -24479,7 +24572,7 @@
 @ static:__ehhandler$??0Refining@?A@@QAE@HPBD0HV?$function@$$A6AXAAVUIWindow@@@Z@std@@@Z e1608cbfe4b8fe14
 @ static:__ehhandler$??0Reform@?A@@QAE@HPBD0HV?$function@$$A6AXAAVUIWindow@@@Z@std@@@Z e1608cbfe4b8fe14
 @ static:__ehhandler$??0RegisterParty@?A@@QAE@XZ 19d2c27308d4b62b
-@ static:__ehhandler$??0Renderer@?A@@QAE@XZ 086b996d1665512f
+@ static:__ehhandler$??0Renderer@?A@@QAE@XZ c481b02a850f344e
 @ static:__ehhandler$??0ReplayRecord@?A@@QAE@XZ cd764358762b8d86
 @ static:__ehhandler$??0Reputation@?A@@QAE@XZ cd764358762b8d86
 @ static:__ehhandler$??0RoomSettings@?A@@QAE@HPBD0HV?$function@$$A6AXAAVUIWindow@@@Z@std@@@Z e1608cbfe4b8fe14
@@ -24715,6 +24808,7 @@
 @ static:__ehhandler$??1?$tuple@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@QAE@XZ f3e57237e3cf0d9c
 @ static:__ehhandler$??1?$tuple@_NV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@QAE@XZ 0c7c2f4ac68841c2
 @ static:__ehhandler$??1?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@QAE@XZ 96f6c68abc487d85
+@ static:__ehhandler$??1?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QAE@XZ 96f6c68abc487d85
 @ static:__ehhandler$??1?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@std@@QAE@XZ 251c2a79d33bc0ee
 @ static:__ehhandler$??1?$unique_ptr@V?$Lapine@VUILapineBoxWnd@@@?A@@U?$default_delete@V?$Lapine@VUILapineBoxWnd@@@?A@@@std@@@std@@QAE@XZ 7d3f7f7ad8e114e6
 @ static:__ehhandler$??1?$unique_ptr@V?$Lapine@VUILapineUpgradeBoxWnd@@@?A@@U?$default_delete@V?$Lapine@VUILapineUpgradeBoxWnd@@@?A@@@std@@@std@@QAE@XZ 7d3f7f7ad8e114e6
@@ -24908,6 +25002,7 @@
 @ static:__ehhandler$??1?$vector@V?$function@$$A6AXXZ@std@@V?$allocator@V?$function@$$A6AXXZ@std@@@2@@std@@QAE@XZ 53284cebe52d7cc0
 @ static:__ehhandler$??1?$vector@V?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@std@@V?$allocator@V?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@std@@@2@@std@@QAE@XZ 28f6f2eba4d8ef3f
 @ static:__ehhandler$??1?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@QAE@XZ 2a69b55f23d4da86
+@ static:__ehhandler$??1?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@QAE@XZ 2a69b55f23d4da86
 @ static:__ehhandler$??1?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@QAE@XZ 0cb4552dbc14fbce
 @ static:__ehhandler$??1?$vector@_KV?$allocator@_K@std@@@std@@QAE@XZ 2a69b55f23d4da86
 @ static:__ehhandler$??1?$vector@_NV?$allocator@_N@std@@@std@@QAE@XZ 7562441da42a0f4b
@@ -24960,6 +25055,7 @@
 @ static:__ehhandler$??1Composition@?A@@UAE@XZ 7d3f7f7ad8e114e6
 @ static:__ehhandler$??1Controls@cui@@QAE@XZ 0981fe01b9339e3e
 @ static:__ehhandler$??1ControlsWindow@cui@@UAE@XZ 5cc52842ad119e19
+@ static:__ehhandler$??1Converted@?A@@QAE@XZ 96f6c68abc487d85
 @ static:__ehhandler$??1Costume@?A@@UAE@XZ 348ecebdd6b63c3e
 @ static:__ehhandler$??1Creator@?A@@UAE@XZ 348ecebdd6b63c3e
 @ static:__ehhandler$??1DebuffRemove@?A@@UAE@XZ 7d3f7f7ad8e114e6
@@ -24981,7 +25077,7 @@
 @ static:__ehhandler$??1FilterGroup@?A@@QAE@XZ 5a985a8dc5cd98e5
 @ static:__ehhandler$??1Forge@?A@@UAE@XZ 7d3f7f7ad8e114e6
 @ static:__ehhandler$??1Friends@?A@@UAE@XZ 0503abdea3ee6b22
-@ static:__ehhandler$??1Geometry@?A@@QAE@XZ 4155c0416768eb84
+@ static:__ehhandler$??1Geometry@?A@@QAE@XZ 9e3585b26b210c5a
 @ static:__ehhandler$??1Geometry@Rml@@QAE@XZ 1cac3455fb2d60ad
 @ static:__ehhandler$??1GradeEnchant@?A@@UAE@XZ 7d3f7f7ad8e114e6
 @ static:__ehhandler$??1Graffiti@?A@@UAE@XZ 7d3f7f7ad8e114e6
@@ -25075,7 +25171,7 @@
 @ static:__ehhandler$??1Refining@?A@@UAE@XZ 7d3f7f7ad8e114e6
 @ static:__ehhandler$??1Reform@?A@@UAE@XZ 7d3f7f7ad8e114e6
 @ static:__ehhandler$??1RegisterParty@?A@@UAE@XZ 7d3f7f7ad8e114e6
-@ static:__ehhandler$??1Renderer@?A@@UAE@XZ 9d669dd739edb885
+@ static:__ehhandler$??1Renderer@?A@@UAE@XZ b55240f4c35b3086
 @ static:__ehhandler$??1ReplayRecord@?A@@UAE@XZ 7d3f7f7ad8e114e6
 @ static:__ehhandler$??1Reputation@?A@@UAE@XZ 7d3f7f7ad8e114e6
 @ static:__ehhandler$??1RoomSettings@?A@@UAE@XZ 7d3f7f7ad8e114e6
@@ -25375,6 +25471,7 @@
 @ static:__ehhandler$??R<lambda_9>@?1??Bind@Skills@?A@@UAEXAAVDataModelConstructor@Rml@@@Z@QBE@VDataModelHandle@5@AAVEvent@5@ABV?$vector@VVariant@Rml@@V?$allocator@VVariant@Rml@@@std@@@std@@@Z f9be6b0f31404bcf
 @ static:__ehhandler$??R<lambda_9>@?L@??Build@SeekPartyList@?A@@UAEXAAVControls@cui@@AAVUIWindow@@@Z@QBE@1@Z 24bdfba080dde817
 @ static:__ehhandler$??R?$default_delete@UBlock@Arena@?A@@@std@@QBEXPAUBlock@Arena@?A@@@Z 722886ef97a4641d
+@ static:__ehhandler$??R?$default_delete@UConverted@?A@@@std@@QBEXPAUConverted@?A@@@Z 722886ef97a4641d
 @ static:__ehhandler$??R?$default_delete@UFace@?A@@@std@@QBEXPAUFace@?A@@@Z 0654230869ec8c81
 @ static:__ehhandler$??R?$default_delete@V?$Lapine@VUILapineBoxWnd@@@?A@@@std@@QBEXPAV?$Lapine@VUILapineBoxWnd@@@?A@@@Z 057c49b61b1559ac
 @ static:__ehhandler$??R?$default_delete@V?$Lapine@VUILapineUpgradeBoxWnd@@@?A@@@std@@QBEXPAV?$Lapine@VUILapineUpgradeBoxWnd@@@?A@@@Z 057c49b61b1559ac
@@ -25592,6 +25689,7 @@
 @ static:__ehhandler$??_G?$pair@PAVRenderManager@Rml@@VCallbackTexture@2@@std@@QAEPAXI@Z e509eb9fb2435eed
 @ static:__ehhandler$??_G?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@2@@std@@QAEPAXI@Z d8caa1d4603c574e
 @ static:__ehhandler$??_G?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@QAEPAXI@Z 3bdcf725181f954f
+@ static:__ehhandler$??_G?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QAEPAXI@Z 3bdcf725181f954f
 @ static:__ehhandler$??_GAbility@?A@@QAEPAXI@Z a8442fbc22fd62a3
 @ static:__ehhandler$??_GAchievementReward@@QAEPAXI@Z f64c4b96ddcb078e
 @ static:__ehhandler$??_GAchievementTracker@?A@@UAEPAXI@Z 7d3f7f7ad8e114e6
@@ -25631,6 +25729,7 @@
 @ static:__ehhandler$??_GCompanionSkills@?A@@UAEPAXI@Z 7d3f7f7ad8e114e6
 @ static:__ehhandler$??_GComposition@?A@@UAEPAXI@Z 7d3f7f7ad8e114e6
 @ static:__ehhandler$??_GControlsWindow@cui@@UAEPAXI@Z 5cc52842ad119e19
+@ static:__ehhandler$??_GConverted@?A@@QAEPAXI@Z 96f6c68abc487d85
 @ static:__ehhandler$??_GCostume@?A@@UAEPAXI@Z 348ecebdd6b63c3e
 @ static:__ehhandler$??_GCreator@?A@@UAEPAXI@Z 348ecebdd6b63c3e
 @ static:__ehhandler$??_GDebuffRemove@?A@@UAEPAXI@Z 7d3f7f7ad8e114e6
@@ -25651,7 +25750,7 @@
 @ static:__ehhandler$??_GFace@?A@@QAEPAXI@Z 251c2a79d33bc0ee
 @ static:__ehhandler$??_GForge@?A@@UAEPAXI@Z 7d3f7f7ad8e114e6
 @ static:__ehhandler$??_GFriends@?A@@UAEPAXI@Z 0503abdea3ee6b22
-@ static:__ehhandler$??_GGeometry@?A@@QAEPAXI@Z 4155c0416768eb84
+@ static:__ehhandler$??_GGeometry@?A@@QAEPAXI@Z 9e3585b26b210c5a
 @ static:__ehhandler$??_GGradeEnchant@?A@@UAEPAXI@Z 7d3f7f7ad8e114e6
 @ static:__ehhandler$??_GGraffiti@?A@@UAEPAXI@Z 7d3f7f7ad8e114e6
 @ static:__ehhandler$??_GGuildHead@?A@@UAEPAXI@Z 2bdf7d33c0abeb7f
@@ -25788,7 +25887,7 @@
 @ static:__ehhandler$??_Gruntime_error@std@@UAEPAXI@Z 1e676d94890876ae
 @ static:__ehhandler$??__Eg_hover@?A@@YAXXZ 6209132181ac4884
 @ static:__ehhandler$??__Eg_icons@?A@@YAXXZ b9ad8bb9ef118e59
-@ static:__ehhandler$??__Eg_renderInterface@?A@@YAXXZ f4a6ab450efb8793
+@ static:__ehhandler$??__Eg_renderInterface@?A@@YAXXZ 932790423a38d1d4
 @ static:__ehhandler$??__Eg_settings@cui@@YAXXZ 698401c813f71e37
 @ static:__ehhandler$??__Eg_system@?A@@YAXXZ 29775fb9e8f27d1e
 @ static:__ehhandler$??__EkFilterGroups@?A@@YAXXZ 7cd8968cc42330e3
@@ -25998,7 +26097,7 @@
 @ static:__ehhandler$?Combo@?A@@YAXAAVControls@cui@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVUIComboBoxDefWnd@@PQUIWindow@@PAV6@V?$function@$$A6APAVUIComboBoxDefWnd@@AAVUIWindow@@@Z@5@@Z 1e77362d911cf3b9
 @ static:__ehhandler$?Command@cui@@YA?AV?$function@$$A6AXAAVUIWindow@@@Z@std@@HH@Z 9a957a389a6471f4
 @ static:__ehhandler$?Commit@MacroReporter@?A@@QBE?AV?$function@$$A6AXAAVUIWindow@@@Z@std@@H@Z 5907391af65dbdc4
-@ static:__ehhandler$?CompileGeometry@Renderer@?A@@UAEIV?$Span@$$CBUVertex@Rml@@@Rml@@V?$Span@$$CBH@4@@Z 8651a44baa9d27f8
+@ static:__ehhandler$?CompileGeometry@Renderer@?A@@UAEIV?$Span@$$CBUVertex@Rml@@@Rml@@V?$Span@$$CBH@4@@Z e3613e05bc34ba1f
 @ static:__ehhandler$?Confirm@Controls@cui@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$function@$$A6AXAAVUIWindow@@@Z@4@100@Z bd5a925036f13e26
 @ static:__ehhandler$?ControlTooltip@Shortcuts@?A@@QBEXHH_N@Z 28f5a1362cc8117b
 @ static:__ehhandler$?ControlsSheet@cui@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ 24166f8133958e90
@@ -26469,7 +26568,7 @@
 @ static:__ehhandler$?RegisterDefinition@DataTypeRegister@Rml@@QAE_NW4FamilyId@2@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@@Z adf6b476955d7eb7
 @ static:__ehhandler$?RegisterGuildHead@?A@@YAXXZ 6e016bf8412bc634
 @ static:__ehhandler$?RegisterSlots@?A@@YAXAAVDataModelConstructor@Rml@@@Z 3180be64e0c45b61
-@ static:__ehhandler$?ReleaseGeometry@Renderer@?A@@UAEXI@Z 6d98b9a185d3b577
+@ static:__ehhandler$?ReleaseGeometry@Renderer@?A@@UAEXI@Z cf71dad75700d7d3
 @ static:__ehhandler$?ReleaseInDerived@?$UniqueRenderResource@VGeometry@Rml@@W4StableVectorIndex@2@$0PPPPPPPP@@Rml@@QAEXXZ 47df4728d36735b7
 @ static:__ehhandler$?Reload@?A@@YAXXZ 72548c3df04e5870
 @ static:__ehhandler$?Reply@?A@@YAXAAVDataModelConstructor@Rml@@@Z 63ea80f716fad811
@@ -26478,6 +26577,7 @@
 @ static:__ehhandler$?Resize@Friends@?A@@QAEXVDataModelHandle@Rml@@AAVEvent@4@ABV?$vector@VVariant@Rml@@V?$allocator@VVariant@Rml@@@std@@@std@@@Z a48ce0b359a2308d
 @ static:__ehhandler$?ResourceSource@cui@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z 062c13f7f173781f
 @ static:__ehhandler$?Respond@Choices@?A@@QAEXH@Z 371e99c84ef3b2d3
+@ static:__ehhandler$?Retire@Renderer@?A@@QAEXV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@Z 38c1bc67e5259d70
 @ static:__ehhandler$?Rich@Controls@cui@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z 8f9ee2c4a0e3ee3f
 @ static:__ehhandler$?RichText@cui@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD@Z 4bec675b6f348a8f
 @ static:__ehhandler$?Roster@?A@@YA?AV?$vector@HV?$allocator@H@std@@@std@@AAVUINewSelectCharWnd@@@Z 86774842461a96d6
@@ -26537,6 +26637,7 @@
 @ static:__ehhandler$?Submit@CaptchaRegister@?A@@QBE?AV?$function@$$A6AXAAVUIWindow@@@Z@std@@XZ 5907391af65dbdc4
 @ static:__ehhandler$?Submit@GuildWindow@?A@@QAEXVDataModelHandle@Rml@@AAVCGameMode@@@Z 74015545c7f9994d
 @ static:__ehhandler$?Submit@MacroDetector@?A@@QBE?AV?$function@$$A6AXAAVUIWindow@@@Z@std@@XZ 5907391af65dbdc4
+@ static:__ehhandler$?SubmitCached@Renderer@?A@@QAEXAAUGeometry@2@V?$Vector2@M@Rml@@ABUTexture@2@@Z a5bf6fa42f12e0d0
 @ static:__ehhandler$?Summary@Achievements@?A@@SAXAAVControls@cui@@@Z 69a2afa8adb39ce7
 @ static:__ehhandler$?Tab@Controls@cui@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_NV?$function@$$A6AXAAVUIWindow@@@Z@4@@Z f6cc7babcbf199aa
 @ static:__ehhandler$?TabLabel@AdventureGuideDoc@?A@@SA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVCUITab@AdventureGuide@@@Z ce3e0f0b4a7c4092
@@ -27280,6 +27381,7 @@
 @ static:__ehhandler$?_Tidy@?$vector@V?$function@$$A6AXXZ@std@@V?$allocator@V?$function@$$A6AXXZ@std@@@2@@std@@AAEXXZ 53284cebe52d7cc0
 @ static:__ehhandler$?_Tidy@?$vector@V?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@std@@V?$allocator@V?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@std@@@2@@std@@AAEXXZ 28f6f2eba4d8ef3f
 @ static:__ehhandler$?_Tidy@?$vector@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@AAEXXZ 2a69b55f23d4da86
+@ static:__ehhandler$?_Tidy@?$vector@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@AAEXXZ 2a69b55f23d4da86
 @ static:__ehhandler$?_Tidy@?$vector@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@AAEXXZ 0cb4552dbc14fbce
 @ static:__ehhandler$?_Tidy@?$vector@_KV?$allocator@_K@std@@@std@@AAEXXZ 2a69b55f23d4da86
 @ static:__ehhandler$?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ 2a69b55f23d4da86
@@ -27320,6 +27422,7 @@
 @ static:__ehhandler$?push_back@?$vector@UTab@?A@@V?$allocator@UTab@?A@@@std@@@std@@QAEX$$QAUTab@?A@@@Z 2b8a7dde6ecfcc6f
 @ static:__ehhandler$?push_back@?$vector@UTexturedMesh@Rml@@V?$allocator@UTexturedMesh@Rml@@@std@@@std@@QAEX$$QAUTexturedMesh@Rml@@@Z 0422186ac5dadfc7
 @ static:__ehhandler$?rehashPowerOfTwo@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@QAEXI@Z f2bc36168a728152
+@ static:__ehhandler$?reset@?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QAEXPAUConverted@?A@@@Z 722886ef97a4641d
 @ static:__ehhandler$?shiftUp@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@QAEXII@Z 2fcfea6776e80155
 @ static:__ehhandler$?str@?$basic_ostringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QGBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ c5117ecdb4d2796c
 @ static:__ehhandler$?str@?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QGBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ f6b08144a0790856
@@ -28142,6 +28245,8 @@
 @ static:__unwindfunclet$??$?0V?$tuple@ABH@std@@V?$tuple@$$V@1@$0A@$$Z$S@?$pair@$$CBHUSubChatWndInfo@@@std@@QAE@AAV?$tuple@ABH@1@AAV?$tuple@$$V@1@U?$integer_sequence@I$0A@@1@U?$integer_sequence@I$S@1@@Z$0 fe7037fe86e6a9e6
 @ static:__unwindfunclet$??$?0V?$tuple@ABV?$array@H$04@std@@@std@@V?$tuple@$$V@1@$0A@$$Z$S@?$pair@$$CBV?$array@H$04@std@@V?$shared_ptr@$$CBUHeadImage@?A@@@2@@std@@QAE@AAV?$tuple@ABV?$array@H$04@std@@@1@AAV?$tuple@$$V@1@U?$integer_sequence@I$0A@@1@U?$integer_sequence@I$S@1@@Z$0 ce908cef53f646b1
 @ static:__unwindfunclet$??$?0V?$tuple@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@V?$tuple@$$V@1@$0A@$$Z$S@?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@MM@2@@std@@QAE@AAV?$tuple@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@AAV?$tuple@$$V@1@U?$integer_sequence@I$0A@@1@U?$integer_sequence@I$S@1@@Z$0 d3c49b5b96b89c15
+@ static:__unwindfunclet$??$?4U?$default_delete@UConverted@?A@@@std@@$0A@@?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QAEAAV01@$$QAV01@@Z$0 651c5bb3e6633183
+@ static:__unwindfunclet$??$?4U?$default_delete@UConverted@?A@@@std@@$0A@@?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QAEAAV01@$$QAV01@@Z$1 651c5bb3e6633183
 @ static:__unwindfunclet$??$?4UHeadImage@?A@@@?$shared_ptr@$$CBUHeadImage@?A@@@std@@QAEAAV01@$$QAV?$shared_ptr@UHeadImage@?A@@@1@@Z$0 b94d64429f11d92e
 @ static:__unwindfunclet$??$?4V<lambda_2>@?3??Item@Controls@cui@@QAEXABUITEM_INFO@@V?$function@$$A6AXAAVUIWindow@@@Z@std@@HH11@Z@$0A@@?$function@$$A6AXAAVUIWindow@@@Z@std@@QAEAAV01@$$QAV<lambda_2>@?3??Item@Controls@cui@@QAEXABUITEM_INFO@@V01@HH11@Z@@Z$1 f13c2c9a31ca75de
 @ static:__unwindfunclet$??$?4V<lambda_2>@?3??Item@Controls@cui@@QAEXABUITEM_INFO@@V?$function@$$A6AXAAVUIWindow@@@Z@std@@HH11@Z@$0A@@?$function@$$A6AXAAVUIWindow@@@Z@std@@QAEAAV01@$$QAV<lambda_2>@?3??Item@Controls@cui@@QAEXABUITEM_INFO@@V01@HH11@Z@@Z$10 f13c2c9a31ca75de
@@ -29841,6 +29946,8 @@
 @ static:__unwindfunclet$??$_Destroy_range@V?$allocator@V?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@std@@@std@@@std@@YAXPAV?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@0@QAV10@AAV?$allocator@V?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@std@@@0@@Z$0 6b27767ea9f726d3
 @ static:__unwindfunclet$??$_Destroy_range@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@@std@@YAXPAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@QAV10@AAV?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@0@@Z$0 94938d4132bf6a0d
 @ static:__unwindfunclet$??$_Destroy_range@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@@std@@YAXPAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@QAV10@AAV?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@0@@Z$1 94938d4132bf6a0d
+@ static:__unwindfunclet$??$_Destroy_range@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@@std@@YAXPAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@QAV10@AAV?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@0@@Z$0 94938d4132bf6a0d
+@ static:__unwindfunclet$??$_Destroy_range@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@@std@@YAXPAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@QAV10@AAV?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@0@@Z$1 94938d4132bf6a0d
 @ static:__unwindfunclet$??$_Emplace@AAHUGuildMemberManageEntry@@@?$_Tree@V?$_Tmap_traits@HUGuildMemberManageEntry@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUGuildMemberManageEntry@@@std@@@3@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_Tree_node@U?$pair@$$CBHUGuildMemberManageEntry@@@std@@PAX@std@@_N@1@AAH$$QAUGuildMemberManageEntry@@@Z$0 494803fc9d4fad8f
 @ static:__unwindfunclet$??$_Emplace@AAHUGuildMemberManageEntry@@@?$_Tree@V?$_Tmap_traits@HUGuildMemberManageEntry@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUGuildMemberManageEntry@@@std@@@3@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_Tree_node@U?$pair@$$CBHUGuildMemberManageEntry@@@std@@PAX@std@@_N@1@AAH$$QAUGuildMemberManageEntry@@@Z$1 494803fc9d4fad8f
 @ static:__unwindfunclet$??$_Emplace@AAHUGuildMemberManageEntry@@@?$_Tree@V?$_Tmap_traits@HUGuildMemberManageEntry@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUGuildMemberManageEntry@@@std@@@3@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_Tree_node@U?$pair@$$CBHUGuildMemberManageEntry@@@std@@PAX@std@@_N@1@AAH$$QAUGuildMemberManageEntry@@@Z$2 494803fc9d4fad8f
@@ -30323,6 +30430,7 @@
 @ static:__unwindfunclet$??$_Uninitialized_move@PAV?$function@$$A6AXXZ@std@@V?$allocator@V?$function@$$A6AXXZ@std@@@2@@std@@YAPAV?$function@$$A6AXXZ@0@QAV10@0PAV10@AAV?$allocator@V?$function@$$A6AXXZ@std@@@0@@Z$0 a8006f62c35f633c
 @ static:__unwindfunclet$??$_Uninitialized_move@PAV?$function@$$A6AXXZ@std@@V?$allocator@V?$function@$$A6AXXZ@std@@@2@@std@@YAPAV?$function@$$A6AXXZ@0@QAV10@0PAV10@AAV?$allocator@V?$function@$$A6AXXZ@std@@@0@@Z$2 a8006f62c35f633c
 @ static:__unwindfunclet$??$_Uninitialized_move@PAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@2@@std@@YAPAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@QAV10@0PAV10@AAV?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@0@@Z$0 2ce619a479b992fb
+@ static:__unwindfunclet$??$_Uninitialized_move@PAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@2@@std@@YAPAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@QAV10@0PAV10@AAV?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@0@@Z$0 2ce619a479b992fb
 @ static:__unwindfunclet$??$_Uninitialized_move@PAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@V?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@2@@std@@YAPAV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@0@QAV10@0PAV10@AAV?$allocator@V?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@std@@@0@@Z$0 d0f74eb8b27eb929
 @ static:__unwindfunclet$??$_Uninitialized_value_construct_n@V?$allocator@UMember@?A@@@std@@@std@@YAPAUMember@?A@@PAU12@IAAV?$allocator@UMember@?A@@@0@@Z$0 1ffc77920ba8b304
 @ static:__unwindfunclet$??$_Uninitialized_value_construct_n@V?$allocator@USlotView@?A@@@std@@@std@@YAPAUSlotView@?A@@PAU12@IAAV?$allocator@USlotView@?A@@@0@@Z$0 1ffc77920ba8b304
@@ -30459,6 +30567,8 @@
 @ static:__unwindfunclet$??$destroy@V?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@std@@@?$_Default_allocator_traits@V?$allocator@V?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@std@@@std@@@std@@SAXAAV?$allocator@V?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@std@@@1@QAV?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@1@@Z$0 b67e214428005bd0
 @ static:__unwindfunclet$??$destroy@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@?$_Default_allocator_traits@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@@std@@SAXAAV?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@1@QAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@1@@Z$0 47478cbbd9fb165a
 @ static:__unwindfunclet$??$destroy@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@?$_Default_allocator_traits@V?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@@std@@SAXAAV?$allocator@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@1@QAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@1@@Z$1 47478cbbd9fb165a
+@ static:__unwindfunclet$??$destroy@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@?$_Default_allocator_traits@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@@std@@SAXAAV?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@1@QAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@1@@Z$0 47478cbbd9fb165a
+@ static:__unwindfunclet$??$destroy@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@?$_Default_allocator_traits@V?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@@std@@SAXAAV?$allocator@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@1@QAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@1@@Z$1 47478cbbd9fb165a
 @ static:__unwindfunclet$??$destroy_at@U?$pair@$$CBHUGuildPositionEntry@@@std@@@std@@YAXQAU?$pair@$$CBHUGuildPositionEntry@@@0@@Z$0 7b363d4132981c3e
 @ static:__unwindfunclet$??$destroy_at@U?$pair@$$CBHUGuildPositionEntry@@@std@@@std@@YAXQAU?$pair@$$CBHUGuildPositionEntry@@@0@@Z$1 7b363d4132981c3e
 @ static:__unwindfunclet$??$destroy_at@U?$pair@$$CBHUSubChatWndInfo@@@std@@@std@@YAXQAU?$pair@$$CBHUSubChatWndInfo@@@0@@Z$0 b5d6afdf5c35fe88
@@ -30538,6 +30648,8 @@
 @ static:__unwindfunclet$??$destroy_at@V?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@std@@@std@@YAXQAV?$map@HJU?$less@H@std@@V?$allocator@U?$pair@$$CBHJ@std@@@2@@0@@Z$0 96b2cf825ac6de5c
 @ static:__unwindfunclet$??$destroy_at@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@YAXQAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@@Z$0 722886ef97a4641d
 @ static:__unwindfunclet$??$destroy_at@V?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@@std@@YAXQAV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@@Z$1 722886ef97a4641d
+@ static:__unwindfunclet$??$destroy_at@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@YAXQAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@@Z$0 722886ef97a4641d
+@ static:__unwindfunclet$??$destroy_at@V?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@std@@YAXQAV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@@Z$1 722886ef97a4641d
 @ static:__unwindfunclet$??$doInsert@V?$DataNode@V?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@$00@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@QAE?AU?$pair@V?$Iter@$0A@@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@_N@std@@$$QAV?$DataNode@V?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@$00@012@@Z$0 13f74d9e2ab25276
 @ static:__unwindfunclet$??$doInsert@V?$DataNode@V?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@$00@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@QAE?AU?$pair@V?$Iter@$0A@@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@_N@std@@$$QAV?$DataNode@V?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@$00@012@@Z$1 13f74d9e2ab25276
 @ static:__unwindfunclet$??$doInsert@V?$DataNode@V?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@$00@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@QAE?AU?$pair@V?$Iter@$0A@@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@_N@std@@$$QAV?$DataNode@V?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@$00@012@@Z$2 13f74d9e2ab25276
@@ -30842,6 +30954,9 @@
 @ static:__unwindfunclet$??$make_unique@UBlock@Arena@?A@@$$V$0A@@std@@YA?AV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@XZ$1 9519a0c1e170ac19
 @ static:__unwindfunclet$??$make_unique@UBlock@Arena@?A@@$$V$0A@@std@@YA?AV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@XZ$2 9519a0c1e170ac19
 @ static:__unwindfunclet$??$make_unique@UBlock@Arena@?A@@$$V$0A@@std@@YA?AV?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@0@XZ$3 9519a0c1e170ac19
+@ static:__unwindfunclet$??$make_unique@UConverted@?A@@$$V$0A@@std@@YA?AV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@XZ$0 9d484c24eadc1e3f
+@ static:__unwindfunclet$??$make_unique@UConverted@?A@@$$V$0A@@std@@YA?AV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@XZ$1 9d484c24eadc1e3f
+@ static:__unwindfunclet$??$make_unique@UConverted@?A@@$$V$0A@@std@@YA?AV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@0@XZ$2 9d484c24eadc1e3f
 @ static:__unwindfunclet$??$make_unique@UEffects@?A@@AAU12@$0A@@std@@YA?AV?$unique_ptr@UEffects@?A@@U?$default_delete@UEffects@?A@@@std@@@0@AAUEffects@?A@@@Z$0 0001745a7f8b3b8f
 @ static:__unwindfunclet$??$make_unique@UFace@?A@@$$V$0A@@std@@YA?AV?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@0@XZ$0 893a955a3cb92d1a
 @ static:__unwindfunclet$??$make_unique@UFace@?A@@$$V$0A@@std@@YA?AV?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@0@XZ$1 893a955a3cb92d1a
@@ -32473,6 +32588,8 @@
 @ static:__unwindfunclet$??0ControlsWindow@cui@@QAE@HPBD0HV?$function@$$A6AXAAVUIWindow@@@Z@std@@@Z$7 4a188b10cd2046f4
 @ static:__unwindfunclet$??0ControlsWindow@cui@@QAE@HPBD0HV?$function@$$A6AXAAVUIWindow@@@Z@std@@@Z$8 4a188b10cd2046f4
 @ static:__unwindfunclet$??0ControlsWindow@cui@@QAE@HPBD0HV?$function@$$A6AXAAVUIWindow@@@Z@std@@@Z$9 4a188b10cd2046f4
+@ static:__unwindfunclet$??0Converted@?A@@QAE@XZ$0 5ac73e2b315b37a7
+@ static:__unwindfunclet$??0Converted@?A@@QAE@XZ$1 5ac73e2b315b37a7
 @ static:__unwindfunclet$??0Costume@?A@@QAE@XZ$0 cfae3151fab0e965
 @ static:__unwindfunclet$??0Costume@?A@@QAE@XZ$1 cfae3151fab0e965
 @ static:__unwindfunclet$??0Costume@?A@@QAE@XZ$2 cfae3151fab0e965
@@ -32541,8 +32658,9 @@
 @ static:__unwindfunclet$??0Friends@?A@@QAE@XZ$2 42393484ed85871e
 @ static:__unwindfunclet$??0Friends@?A@@QAE@XZ$3 42393484ed85871e
 @ static:__unwindfunclet$??0Friends@?A@@QAE@XZ$4 42393484ed85871e
-@ static:__unwindfunclet$??0Geometry@?A@@QAE@XZ$0 8e74388334e0dc76
-@ static:__unwindfunclet$??0Geometry@?A@@QAE@XZ$1 8e74388334e0dc76
+@ static:__unwindfunclet$??0Geometry@?A@@QAE@XZ$0 717bab951991938d
+@ static:__unwindfunclet$??0Geometry@?A@@QAE@XZ$1 717bab951991938d
+@ static:__unwindfunclet$??0Geometry@?A@@QAE@XZ$2 717bab951991938d
 @ static:__unwindfunclet$??0Geometry@Rml@@QAE@XZ$0 c16f1566872ddc65
 @ static:__unwindfunclet$??0GradeEnchant@?A@@QAE@HPBD0HV?$function@$$A6AXAAVUIWindow@@@Z@std@@@Z$0 e1608cbfe4b8fe14
 @ static:__unwindfunclet$??0GradeEnchant@?A@@QAE@HPBD0HV?$function@$$A6AXAAVUIWindow@@@Z@std@@@Z$1 e1608cbfe4b8fe14
@@ -32860,11 +32978,12 @@
 @ static:__unwindfunclet$??0RegisterParty@?A@@QAE@XZ$0 19d2c27308d4b62b
 @ static:__unwindfunclet$??0RegisterParty@?A@@QAE@XZ$1 19d2c27308d4b62b
 @ static:__unwindfunclet$??0RegisterParty@?A@@QAE@XZ$2 19d2c27308d4b62b
-@ static:__unwindfunclet$??0Renderer@?A@@QAE@XZ$0 086b996d1665512f
-@ static:__unwindfunclet$??0Renderer@?A@@QAE@XZ$1 086b996d1665512f
-@ static:__unwindfunclet$??0Renderer@?A@@QAE@XZ$2 086b996d1665512f
-@ static:__unwindfunclet$??0Renderer@?A@@QAE@XZ$3 086b996d1665512f
-@ static:__unwindfunclet$??0Renderer@?A@@QAE@XZ$4 086b996d1665512f
+@ static:__unwindfunclet$??0Renderer@?A@@QAE@XZ$0 c481b02a850f344e
+@ static:__unwindfunclet$??0Renderer@?A@@QAE@XZ$1 c481b02a850f344e
+@ static:__unwindfunclet$??0Renderer@?A@@QAE@XZ$2 c481b02a850f344e
+@ static:__unwindfunclet$??0Renderer@?A@@QAE@XZ$3 c481b02a850f344e
+@ static:__unwindfunclet$??0Renderer@?A@@QAE@XZ$4 c481b02a850f344e
+@ static:__unwindfunclet$??0Renderer@?A@@QAE@XZ$5 c481b02a850f344e
 @ static:__unwindfunclet$??0ReplayRecord@?A@@QAE@XZ$0 cd764358762b8d86
 @ static:__unwindfunclet$??0ReplayRecord@?A@@QAE@XZ$1 cd764358762b8d86
 @ static:__unwindfunclet$??0Reputation@?A@@QAE@XZ$0 cd764358762b8d86
@@ -33344,6 +33463,8 @@
 @ static:__unwindfunclet$??1?$tuple@_NV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@QAE@XZ$5 0c7c2f4ac68841c2
 @ static:__unwindfunclet$??1?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@QAE@XZ$0 96f6c68abc487d85
 @ static:__unwindfunclet$??1?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@QAE@XZ$1 96f6c68abc487d85
+@ static:__unwindfunclet$??1?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QAE@XZ$0 96f6c68abc487d85
+@ static:__unwindfunclet$??1?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QAE@XZ$1 96f6c68abc487d85
 @ static:__unwindfunclet$??1?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@std@@QAE@XZ$0 251c2a79d33bc0ee
 @ static:__unwindfunclet$??1?$unique_ptr@UFace@?A@@U?$default_delete@UFace@?A@@@std@@@std@@QAE@XZ$1 251c2a79d33bc0ee
 @ static:__unwindfunclet$??1?$unique_ptr@V?$Lapine@VUILapineBoxWnd@@@?A@@U?$default_delete@V?$Lapine@VUILapineBoxWnd@@@?A@@@std@@@std@@QAE@XZ$0 7d3f7f7ad8e114e6
@@ -34307,6 +34428,8 @@
 @ static:__unwindfunclet$??1ControlsWindow@cui@@UAE@XZ$7 5cc52842ad119e19
 @ static:__unwindfunclet$??1ControlsWindow@cui@@UAE@XZ$8 5cc52842ad119e19
 @ static:__unwindfunclet$??1ControlsWindow@cui@@UAE@XZ$9 5cc52842ad119e19
+@ static:__unwindfunclet$??1Converted@?A@@QAE@XZ$0 96f6c68abc487d85
+@ static:__unwindfunclet$??1Converted@?A@@QAE@XZ$1 96f6c68abc487d85
 @ static:__unwindfunclet$??1Costume@?A@@UAE@XZ$0 348ecebdd6b63c3e
 @ static:__unwindfunclet$??1Costume@?A@@UAE@XZ$1 348ecebdd6b63c3e
 @ static:__unwindfunclet$??1Costume@?A@@UAE@XZ$2 348ecebdd6b63c3e
@@ -34390,8 +34513,11 @@
 @ static:__unwindfunclet$??1Friends@?A@@UAE@XZ$2 0503abdea3ee6b22
 @ static:__unwindfunclet$??1Friends@?A@@UAE@XZ$3 0503abdea3ee6b22
 @ static:__unwindfunclet$??1Friends@?A@@UAE@XZ$4 0503abdea3ee6b22
-@ static:__unwindfunclet$??1Geometry@?A@@QAE@XZ$0 4155c0416768eb84
-@ static:__unwindfunclet$??1Geometry@?A@@QAE@XZ$1 4155c0416768eb84
+@ static:__unwindfunclet$??1Geometry@?A@@QAE@XZ$0 9e3585b26b210c5a
+@ static:__unwindfunclet$??1Geometry@?A@@QAE@XZ$1 9e3585b26b210c5a
+@ static:__unwindfunclet$??1Geometry@?A@@QAE@XZ$2 9e3585b26b210c5a
+@ static:__unwindfunclet$??1Geometry@?A@@QAE@XZ$3 9e3585b26b210c5a
+@ static:__unwindfunclet$??1Geometry@?A@@QAE@XZ$4 9e3585b26b210c5a
 @ static:__unwindfunclet$??1Geometry@Rml@@QAE@XZ$0 1cac3455fb2d60ad
 @ static:__unwindfunclet$??1Geometry@Rml@@QAE@XZ$2 1cac3455fb2d60ad
 @ static:__unwindfunclet$??1Geometry@Rml@@QAE@XZ$3 1cac3455fb2d60ad
@@ -34811,11 +34937,12 @@
 @ static:__unwindfunclet$??1RegisterParty@?A@@UAE@XZ$2 7d3f7f7ad8e114e6
 @ static:__unwindfunclet$??1RegisterParty@?A@@UAE@XZ$3 7d3f7f7ad8e114e6
 @ static:__unwindfunclet$??1RegisterParty@?A@@UAE@XZ$4 7d3f7f7ad8e114e6
-@ static:__unwindfunclet$??1Renderer@?A@@UAE@XZ$0 9d669dd739edb885
-@ static:__unwindfunclet$??1Renderer@?A@@UAE@XZ$1 9d669dd739edb885
-@ static:__unwindfunclet$??1Renderer@?A@@UAE@XZ$2 9d669dd739edb885
-@ static:__unwindfunclet$??1Renderer@?A@@UAE@XZ$3 9d669dd739edb885
-@ static:__unwindfunclet$??1Renderer@?A@@UAE@XZ$4 9d669dd739edb885
+@ static:__unwindfunclet$??1Renderer@?A@@UAE@XZ$0 b55240f4c35b3086
+@ static:__unwindfunclet$??1Renderer@?A@@UAE@XZ$1 b55240f4c35b3086
+@ static:__unwindfunclet$??1Renderer@?A@@UAE@XZ$2 b55240f4c35b3086
+@ static:__unwindfunclet$??1Renderer@?A@@UAE@XZ$3 b55240f4c35b3086
+@ static:__unwindfunclet$??1Renderer@?A@@UAE@XZ$4 b55240f4c35b3086
+@ static:__unwindfunclet$??1Renderer@?A@@UAE@XZ$5 b55240f4c35b3086
 @ static:__unwindfunclet$??1ReplayRecord@?A@@UAE@XZ$0 7d3f7f7ad8e114e6
 @ static:__unwindfunclet$??1ReplayRecord@?A@@UAE@XZ$1 7d3f7f7ad8e114e6
 @ static:__unwindfunclet$??1ReplayRecord@?A@@UAE@XZ$2 7d3f7f7ad8e114e6
@@ -35655,6 +35782,8 @@
 @ static:__unwindfunclet$??R<lambda_9>@?L@??Build@SeekPartyList@?A@@UAEXAAVControls@cui@@AAVUIWindow@@@Z@QBE@1@Z$1 24bdfba080dde817
 @ static:__unwindfunclet$??R?$default_delete@UBlock@Arena@?A@@@std@@QBEXPAUBlock@Arena@?A@@@Z$0 722886ef97a4641d
 @ static:__unwindfunclet$??R?$default_delete@UBlock@Arena@?A@@@std@@QBEXPAUBlock@Arena@?A@@@Z$1 722886ef97a4641d
+@ static:__unwindfunclet$??R?$default_delete@UConverted@?A@@@std@@QBEXPAUConverted@?A@@@Z$0 722886ef97a4641d
+@ static:__unwindfunclet$??R?$default_delete@UConverted@?A@@@std@@QBEXPAUConverted@?A@@@Z$1 722886ef97a4641d
 @ static:__unwindfunclet$??R?$default_delete@UFace@?A@@@std@@QBEXPAUFace@?A@@@Z$0 0654230869ec8c81
 @ static:__unwindfunclet$??R?$default_delete@UFace@?A@@@std@@QBEXPAUFace@?A@@@Z$1 0654230869ec8c81
 @ static:__unwindfunclet$??R?$default_delete@V?$Lapine@VUILapineBoxWnd@@@?A@@@std@@QBEXPAV?$Lapine@VUILapineBoxWnd@@@?A@@@Z$0 057c49b61b1559ac
@@ -36558,6 +36687,8 @@
 @ static:__unwindfunclet$??_G?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@2@@std@@QAEPAXI@Z$1 d8caa1d4603c574e
 @ static:__unwindfunclet$??_G?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@QAEPAXI@Z$0 3bdcf725181f954f
 @ static:__unwindfunclet$??_G?$unique_ptr@UBlock@Arena@?A@@U?$default_delete@UBlock@Arena@?A@@@std@@@std@@QAEPAXI@Z$1 3bdcf725181f954f
+@ static:__unwindfunclet$??_G?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QAEPAXI@Z$0 3bdcf725181f954f
+@ static:__unwindfunclet$??_G?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QAEPAXI@Z$1 3bdcf725181f954f
 @ static:__unwindfunclet$??_GAbility@?A@@QAEPAXI@Z$0 a8442fbc22fd62a3
 @ static:__unwindfunclet$??_GAbility@?A@@QAEPAXI@Z$1 a8442fbc22fd62a3
 @ static:__unwindfunclet$??_GAchievementReward@@QAEPAXI@Z$0 f64c4b96ddcb078e
@@ -36731,6 +36862,8 @@
 @ static:__unwindfunclet$??_GControlsWindow@cui@@UAEPAXI@Z$7 5cc52842ad119e19
 @ static:__unwindfunclet$??_GControlsWindow@cui@@UAEPAXI@Z$8 5cc52842ad119e19
 @ static:__unwindfunclet$??_GControlsWindow@cui@@UAEPAXI@Z$9 5cc52842ad119e19
+@ static:__unwindfunclet$??_GConverted@?A@@QAEPAXI@Z$0 96f6c68abc487d85
+@ static:__unwindfunclet$??_GConverted@?A@@QAEPAXI@Z$1 96f6c68abc487d85
 @ static:__unwindfunclet$??_GCostume@?A@@UAEPAXI@Z$0 348ecebdd6b63c3e
 @ static:__unwindfunclet$??_GCostume@?A@@UAEPAXI@Z$1 348ecebdd6b63c3e
 @ static:__unwindfunclet$??_GCostume@?A@@UAEPAXI@Z$2 348ecebdd6b63c3e
@@ -36813,8 +36946,11 @@
 @ static:__unwindfunclet$??_GFriends@?A@@UAEPAXI@Z$2 0503abdea3ee6b22
 @ static:__unwindfunclet$??_GFriends@?A@@UAEPAXI@Z$3 0503abdea3ee6b22
 @ static:__unwindfunclet$??_GFriends@?A@@UAEPAXI@Z$4 0503abdea3ee6b22
-@ static:__unwindfunclet$??_GGeometry@?A@@QAEPAXI@Z$0 4155c0416768eb84
-@ static:__unwindfunclet$??_GGeometry@?A@@QAEPAXI@Z$1 4155c0416768eb84
+@ static:__unwindfunclet$??_GGeometry@?A@@QAEPAXI@Z$0 9e3585b26b210c5a
+@ static:__unwindfunclet$??_GGeometry@?A@@QAEPAXI@Z$1 9e3585b26b210c5a
+@ static:__unwindfunclet$??_GGeometry@?A@@QAEPAXI@Z$2 9e3585b26b210c5a
+@ static:__unwindfunclet$??_GGeometry@?A@@QAEPAXI@Z$3 9e3585b26b210c5a
+@ static:__unwindfunclet$??_GGeometry@?A@@QAEPAXI@Z$4 9e3585b26b210c5a
 @ static:__unwindfunclet$??_GGradeEnchant@?A@@UAEPAXI@Z$0 7d3f7f7ad8e114e6
 @ static:__unwindfunclet$??_GGradeEnchant@?A@@UAEPAXI@Z$1 7d3f7f7ad8e114e6
 @ static:__unwindfunclet$??_GGradeEnchant@?A@@UAEPAXI@Z$2 7d3f7f7ad8e114e6
@@ -37388,11 +37524,12 @@
 @ static:__unwindfunclet$??__Eg_hover@?A@@YAXXZ$0 6209132181ac4884
 @ static:__unwindfunclet$??__Eg_hover@?A@@YAXXZ$1 6209132181ac4884
 @ static:__unwindfunclet$??__Eg_icons@?A@@YAXXZ$0 b9ad8bb9ef118e59
-@ static:__unwindfunclet$??__Eg_renderInterface@?A@@YAXXZ$0 f4a6ab450efb8793
-@ static:__unwindfunclet$??__Eg_renderInterface@?A@@YAXXZ$1 f4a6ab450efb8793
-@ static:__unwindfunclet$??__Eg_renderInterface@?A@@YAXXZ$2 f4a6ab450efb8793
-@ static:__unwindfunclet$??__Eg_renderInterface@?A@@YAXXZ$3 f4a6ab450efb8793
-@ static:__unwindfunclet$??__Eg_renderInterface@?A@@YAXXZ$4 f4a6ab450efb8793
+@ static:__unwindfunclet$??__Eg_renderInterface@?A@@YAXXZ$0 932790423a38d1d4
+@ static:__unwindfunclet$??__Eg_renderInterface@?A@@YAXXZ$1 932790423a38d1d4
+@ static:__unwindfunclet$??__Eg_renderInterface@?A@@YAXXZ$2 932790423a38d1d4
+@ static:__unwindfunclet$??__Eg_renderInterface@?A@@YAXXZ$3 932790423a38d1d4
+@ static:__unwindfunclet$??__Eg_renderInterface@?A@@YAXXZ$4 932790423a38d1d4
+@ static:__unwindfunclet$??__Eg_renderInterface@?A@@YAXXZ$5 932790423a38d1d4
 @ static:__unwindfunclet$??__Eg_settings@cui@@YAXXZ$0 698401c813f71e37
 @ static:__unwindfunclet$??__Eg_settings@cui@@YAXXZ$1 698401c813f71e37
 @ static:__unwindfunclet$??__Eg_system@?A@@YAXXZ$0 29775fb9e8f27d1e
@@ -42022,8 +42159,10 @@
 @ static:__unwindfunclet$?Command@cui@@YA?AV?$function@$$A6AXAAVUIWindow@@@Z@std@@HH@Z$2 9a957a389a6471f4
 @ static:__unwindfunclet$?Commit@MacroReporter@?A@@QBE?AV?$function@$$A6AXAAVUIWindow@@@Z@std@@H@Z$0 5907391af65dbdc4
 @ static:__unwindfunclet$?Commit@MacroReporter@?A@@QBE?AV?$function@$$A6AXAAVUIWindow@@@Z@std@@H@Z$1 5907391af65dbdc4
-@ static:__unwindfunclet$?CompileGeometry@Renderer@?A@@UAEIV?$Span@$$CBUVertex@Rml@@@Rml@@V?$Span@$$CBH@4@@Z$0 8651a44baa9d27f8
-@ static:__unwindfunclet$?CompileGeometry@Renderer@?A@@UAEIV?$Span@$$CBUVertex@Rml@@@Rml@@V?$Span@$$CBH@4@@Z$1 8651a44baa9d27f8
+@ static:__unwindfunclet$?CompileGeometry@Renderer@?A@@UAEIV?$Span@$$CBUVertex@Rml@@@Rml@@V?$Span@$$CBH@4@@Z$0 e3613e05bc34ba1f
+@ static:__unwindfunclet$?CompileGeometry@Renderer@?A@@UAEIV?$Span@$$CBUVertex@Rml@@@Rml@@V?$Span@$$CBH@4@@Z$1 e3613e05bc34ba1f
+@ static:__unwindfunclet$?CompileGeometry@Renderer@?A@@UAEIV?$Span@$$CBUVertex@Rml@@@Rml@@V?$Span@$$CBH@4@@Z$2 e3613e05bc34ba1f
+@ static:__unwindfunclet$?CompileGeometry@Renderer@?A@@UAEIV?$Span@$$CBUVertex@Rml@@@Rml@@V?$Span@$$CBH@4@@Z$3 e3613e05bc34ba1f
 @ static:__unwindfunclet$?Confirm@Controls@cui@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$function@$$A6AXAAVUIWindow@@@Z@4@100@Z$0 bd5a925036f13e26
 @ static:__unwindfunclet$?Confirm@Controls@cui@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$function@$$A6AXAAVUIWindow@@@Z@4@100@Z$1 bd5a925036f13e26
 @ static:__unwindfunclet$?Confirm@Controls@cui@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$function@$$A6AXAAVUIWindow@@@Z@4@100@Z$2 bd5a925036f13e26
@@ -44656,8 +44795,12 @@
 @ static:__unwindfunclet$?RegisterSlots@?A@@YAXAAVDataModelConstructor@Rml@@@Z$7 3180be64e0c45b61
 @ static:__unwindfunclet$?RegisterSlots@?A@@YAXAAVDataModelConstructor@Rml@@@Z$8 3180be64e0c45b61
 @ static:__unwindfunclet$?RegisterSlots@?A@@YAXAAVDataModelConstructor@Rml@@@Z$9 3180be64e0c45b61
-@ static:__unwindfunclet$?ReleaseGeometry@Renderer@?A@@UAEXI@Z$0 6d98b9a185d3b577
-@ static:__unwindfunclet$?ReleaseGeometry@Renderer@?A@@UAEXI@Z$1 6d98b9a185d3b577
+@ static:__unwindfunclet$?ReleaseGeometry@Renderer@?A@@UAEXI@Z$0 cf71dad75700d7d3
+@ static:__unwindfunclet$?ReleaseGeometry@Renderer@?A@@UAEXI@Z$1 cf71dad75700d7d3
+@ static:__unwindfunclet$?ReleaseGeometry@Renderer@?A@@UAEXI@Z$2 cf71dad75700d7d3
+@ static:__unwindfunclet$?ReleaseGeometry@Renderer@?A@@UAEXI@Z$3 cf71dad75700d7d3
+@ static:__unwindfunclet$?ReleaseGeometry@Renderer@?A@@UAEXI@Z$4 cf71dad75700d7d3
+@ static:__unwindfunclet$?ReleaseGeometry@Renderer@?A@@UAEXI@Z$5 cf71dad75700d7d3
 @ static:__unwindfunclet$?ReleaseInDerived@?$UniqueRenderResource@VGeometry@Rml@@W4StableVectorIndex@2@$0PPPPPPPP@@Rml@@QAEXXZ$1 47df4728d36735b7
 @ static:__unwindfunclet$?ReleaseInDerived@?$UniqueRenderResource@VGeometry@Rml@@W4StableVectorIndex@2@$0PPPPPPPP@@Rml@@QAEXXZ$2 47df4728d36735b7
 @ static:__unwindfunclet$?Reload@?A@@YAXXZ$0 72548c3df04e5870
@@ -44674,6 +44817,9 @@
 @ static:__unwindfunclet$?ResourceSource@cui@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z$0 062c13f7f173781f
 @ static:__unwindfunclet$?Respond@Choices@?A@@QAEXH@Z$0 371e99c84ef3b2d3
 @ static:__unwindfunclet$?Respond@Choices@?A@@QAEXH@Z$1 371e99c84ef3b2d3
+@ static:__unwindfunclet$?Retire@Renderer@?A@@QAEXV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@Z$0 38c1bc67e5259d70
+@ static:__unwindfunclet$?Retire@Renderer@?A@@QAEXV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@Z$1 38c1bc67e5259d70
+@ static:__unwindfunclet$?Retire@Renderer@?A@@QAEXV?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@@Z$2 38c1bc67e5259d70
 @ static:__unwindfunclet$?Rich@Controls@cui@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z$2 8f9ee2c4a0e3ee3f
 @ static:__unwindfunclet$?Rich@Controls@cui@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z$3 8f9ee2c4a0e3ee3f
 @ static:__unwindfunclet$?RichText@cui@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD@Z$0 4bec675b6f348a8f
@@ -44928,6 +45074,14 @@
 @ static:__unwindfunclet$?Submit@GuildWindow@?A@@QAEXVDataModelHandle@Rml@@AAVCGameMode@@@Z$9 74015545c7f9994d
 @ static:__unwindfunclet$?Submit@MacroDetector@?A@@QBE?AV?$function@$$A6AXAAVUIWindow@@@Z@std@@XZ$0 5907391af65dbdc4
 @ static:__unwindfunclet$?Submit@MacroDetector@?A@@QBE?AV?$function@$$A6AXAAVUIWindow@@@Z@std@@XZ$1 5907391af65dbdc4
+@ static:__unwindfunclet$?SubmitCached@Renderer@?A@@QAEXAAUGeometry@2@V?$Vector2@M@Rml@@ABUTexture@2@@Z$1 a5bf6fa42f12e0d0
+@ static:__unwindfunclet$?SubmitCached@Renderer@?A@@QAEXAAUGeometry@2@V?$Vector2@M@Rml@@ABUTexture@2@@Z$2 a5bf6fa42f12e0d0
+@ static:__unwindfunclet$?SubmitCached@Renderer@?A@@QAEXAAUGeometry@2@V?$Vector2@M@Rml@@ABUTexture@2@@Z$3 a5bf6fa42f12e0d0
+@ static:__unwindfunclet$?SubmitCached@Renderer@?A@@QAEXAAUGeometry@2@V?$Vector2@M@Rml@@ABUTexture@2@@Z$4 a5bf6fa42f12e0d0
+@ static:__unwindfunclet$?SubmitCached@Renderer@?A@@QAEXAAUGeometry@2@V?$Vector2@M@Rml@@ABUTexture@2@@Z$5 a5bf6fa42f12e0d0
+@ static:__unwindfunclet$?SubmitCached@Renderer@?A@@QAEXAAUGeometry@2@V?$Vector2@M@Rml@@ABUTexture@2@@Z$6 a5bf6fa42f12e0d0
+@ static:__unwindfunclet$?SubmitCached@Renderer@?A@@QAEXAAUGeometry@2@V?$Vector2@M@Rml@@ABUTexture@2@@Z$7 a5bf6fa42f12e0d0
+@ static:__unwindfunclet$?SubmitCached@Renderer@?A@@QAEXAAUGeometry@2@V?$Vector2@M@Rml@@ABUTexture@2@@Z$8 a5bf6fa42f12e0d0
 @ static:__unwindfunclet$?Summary@Achievements@?A@@SAXAAVControls@cui@@@Z$1 69a2afa8adb39ce7
 @ static:__unwindfunclet$?Summary@Achievements@?A@@SAXAAVControls@cui@@@Z$10 69a2afa8adb39ce7
 @ static:__unwindfunclet$?Summary@Achievements@?A@@SAXAAVControls@cui@@@Z$11 69a2afa8adb39ce7
@@ -46151,6 +46305,8 @@
 @ static:__unwindfunclet$?rehashPowerOfTwo@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@QAEXI@Z$1 f2bc36168a728152
 @ static:__unwindfunclet$?rehashPowerOfTwo@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@QAEXI@Z$2 f2bc36168a728152
 @ static:__unwindfunclet$?rehashPowerOfTwo@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@QAEXI@Z$3 f2bc36168a728152
+@ static:__unwindfunclet$?reset@?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QAEXPAUConverted@?A@@@Z$0 722886ef97a4641d
+@ static:__unwindfunclet$?reset@?$unique_ptr@UConverted@?A@@U?$default_delete@UConverted@?A@@@std@@@std@@QAEXPAUConverted@?A@@@Z$1 722886ef97a4641d
 @ static:__unwindfunclet$?shiftUp@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@QAEXII@Z$0 2fcfea6776e80155
 @ static:__unwindfunclet$?shiftUp@?$Table@$00$0FA@W4FamilyId@Rml@@V?$unique_ptr@VVariableDefinition@Rml@@U?$default_delete@VVariableDefinition@Rml@@@std@@@std@@U?$hash@W4FamilyId@Rml@@X@robin_hood@@U?$equal_to@W4FamilyId@Rml@@@4@@detail@robin_hood@@QAEXII@Z$1 2fcfea6776e80155
 @ static:__unwindfunclet$?str@?$basic_ostringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QGBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ$0 c5117ecdb4d2796c
