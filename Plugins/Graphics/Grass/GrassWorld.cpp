@@ -1,9 +1,9 @@
 // The world blades. Each kept chunk (GrassMap.cpp) is a vertex buffer uploaded once and kept on the GPU until the
 // game side lets go of it; a frame draws the chunks in view, each its first blades (the ones its distance keeps), with
-// the world's depth tested and not written. The vertex shader places each blade from its root alone, with the screen
+// depth written by the cores and tested by the edges. The vertex shader places each blade from its root, with the screen
 // passes' hashes so the same spots grow the same blades: it projects the root with the game's own projection, reads
-// the picture under it (the copy taken before drawing: the ground's colour, fog and light included) and grows a
-// blade only on green ground; it thins blades with distance as the screen passes do, sways them with the shared wind,
+// the picture under it for colour, fog and light only. GrassMap selects green ground before upload. The shader
+// thins blades with distance as the screen passes do, sways them with the shared wind,
 // bends and presses them under the steps and puts flowers' heads on their tips. Direct3D 9 reads textures in
 // vertex shaders through RenderLayer 0.7.2's vertex samplers: the two samplers here come first so they get s0 and s1.
 #include "Grass.h"
@@ -39,7 +39,7 @@ uniform float4 Field;   // the camera's target (x, z), the tufts' reach, every t
 
 texture ColorTexture { Format = RGBA8; };
 texture StepsTexture { Format = RGBA8; };
-sampler SceneColor { Texture = ColorTexture; AddressU = CLAMP; AddressV = CLAMP; MinFilter = POINT; MagFilter = POINT; MipFilter = POINT; };
+sampler SceneColor { Texture = ColorTexture; AddressU = CLAMP; AddressV = CLAMP; MinFilter = LINEAR; MagFilter = LINEAR; MipFilter = POINT; };
 sampler StepsGrid { Texture = StepsTexture; AddressU = CLAMP; AddressV = CLAMP; MinFilter = POINT; MagFilter = POINT; MipFilter = POINT; };
 texture CardTexture { Format = RGBA8; };
 sampler Card { Texture = CardTexture; AddressU = CLAMP; AddressV = CLAMP; MinFilter = LINEAR; MagFilter = LINEAR; MipFilter = POINT; };
@@ -120,26 +120,20 @@ BladeOut VSBlade(float3 root : TEXCOORD0, float4 look : TEXCOORD1) {
   float coming = thinned * (1.0 - smoothstep(Field.z * 0.5, Field.z * 0.97, dist));
   if (card == 2) coming *= 1.0 - smoothstep(Field.w * 1.25, Field.w * 1.8, dist);  // the third card near only
   if (coming <= 0.01) return o;
-  // the ground round the root, as the picture shows it: five taps over a patch of the world 2.4 units across, so the
-  // tuft's colour and green test stay put as the camera moves (one pixel under the root changed every frame on the
-  // ground's noisy texture: the tufts swapped colour and came and went)
+  // Filter the projected patch continuously as the camera turns. Its colour must never control
+  // height or visibility: a shadow or a single brown texel would shrink the entire tuft.
   float3 rc = float3(0.0, 0.0, 0.0);
   [unroll] for (int n = 0; n < 5; ++n) {
     float2 off = n == 0 ? float2(0.0, 0.0) : n == 1 ? float2(1.2, 0.0) : n == 2 ? float2(-1.2, 0.0) : n == 3 ? float2(0.0, 1.2) : float2(0.0, -1.2);
     float3 tv = toView(root + float3(off.x, 0.0, off.y));
     float2 px = float2((Proj.z + Proj.x * tv.x / tv.z) * Decode.z, (Proj.w + Proj.y * tv.y / tv.z) * Decode.w);
-    rc += Fetch(SceneColor, clamp(floor(px), float2(0.0, 0.0), Pix.xy - 1.0), Pix.zw).rgb;
+    rc += tex2Dlod(SceneColor, float4(px * Pix.zw, 0.0, 0.0)).rgb;
   }
   rc *= 0.2;
-  // green and coloured (saturation at least 0.2: grey-green paving is not), as a share eased over a band so a root
-  // whose pixel crosses the test as the camera moves grows and shrinks a little instead of coming and going whole
-  float green = saturate(min(min((rc.g / max(rc.r, 1e-4) - 1.04) / 0.06, (rc.g / max(rc.b, 1e-4) - 1.15) / 0.1),
-                             min((rc.g - 0.12) / 0.04, ((rc.g - min(rc.r, rc.b)) / max(rc.g, 1e-4) - 0.2) / 0.06)));
-  if (green <= 0.0) return o;
   // the level wanted by the distance: the sparser tufts far off wider and a little taller, so the field still covers
   float need = dist <= Field.w ? 0.0 : min(log2(dist / Field.w), 2.0);
   float own = hash12(id + float2(card * 3.7, card * 1.3) + 2.9);
-  float h = green * look.g * Blade.x * 0.8 * (0.85 + 0.3 * own) * (1.0 + 0.35 * need);
+  float h = look.g * Blade.x * 0.8 * (0.85 + 0.3 * own) * (1.0 + 0.35 * need);
   float2 hold = float2(0.0, 0.0);
   if (Misc.y > 0.5) {
     float4 t = trampleAt(root.xz);

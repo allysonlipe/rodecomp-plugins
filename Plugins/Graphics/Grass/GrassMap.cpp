@@ -58,8 +58,8 @@ namespace grass {
               }
             mask.resize(kMaskSide * kMaskSide);
             bool any = false;
-            // Mostly green: a few mossy texels between paving stones are not grass ground. Where it is, the picture
-            // still decides per pixel (lightmaps and colours tint it), as the screen passes do.
+            // Decide placement in texture space, independent of the camera and lighting.
+            // A few mossy texels between paving stones are not grass ground.
             for (int i = 0; i < kMaskSide * kMaskSide; ++i) any |= (mask[i] = seen[i] > 0 && green[i] * 2 >= seen[i]) != 0;
             if (!any) mask.clear();
           }
