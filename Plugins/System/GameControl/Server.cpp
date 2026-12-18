@@ -71,22 +71,24 @@ namespace {
      "ready: GameControl runs a frame (any mode). login, char_select, game: that mode (game = a world loaded with the player in it). "
      "map: the world is loaded on `map` (and the player stands on `cell` [x, y] when given). still: in the world, the player's cell and the camera "
      "have not changed for `frames` frames (default 10), e.g. after a walk, warp, zoom or rotation. settled: still, and the map's fade-in and "
-     "its name banner are over (use before a screenshot after a warp). frames: `frames` frames drawn. "
+     "its name banner are over (use before a screenshot after a warp). stable: two screenshots `frames` frames apart (default 30), "
+     "FPS counter left out, hash the same; returns that hash (use after game_freeze_clock before comparing pixels). frames: `frames` frames drawn. "
      "window: `window` (an id from game_windows or a game_open_window name) is open; {\"id\": that, \"open\": false} waits until it is closed. Opened, "
      "it has also been drawn twice (with CustomUI, its replacement is shown). actors: `actors` {name, kind, count}: at least count (default 1) living actors in sight with "
      "that exact name and/or kind (player, monster, npc, pet, homunculus, mercenary, elemental), as game_actors lists them. "
      "On timeout the error says what was seen last.",
-     {{"until", "string", "ready, login, char_select, game, map, still, settled, frames, window or actors."},
+     {{"until", "string", "ready, login, char_select, game, map, still, settled, stable, frames, window or actors."},
       {"map", "string", "With map: map name, with or without .rsw.", true},
       {"cell", "array", "With map: [x, y], the cell the player must stand on.", true},
-      {"frames", "integer", "With still or settled: unchanged frames needed (default 10). With frames: frames to draw.", true},
+      {"frames", "integer", "With still or settled: unchanged frames needed (default 10). With stable: frames between the two shots (default 30). With frames: frames to draw.", true},
       {"window", nullptr, "With window: a window id or game_open_window name (inventory, skills...), or {\"id\": either, \"open\": false} to wait until closed.", true},
       {"actors", "object", "With actors: {\"name\": exact name, \"kind\": actor kind, \"count\": at least, default 1}.", true},
       {"timeout", "integer", "Seconds to wait, 1-60; default 30.", true}}},
-    {Tool::FreezeClock, "game_freeze_clock", "Freeze or resume the clock the game and graphics plugins animate with, so the world draws the same frame again and again. Resuming continues from the frozen moment without a jump. Input, network and this server keep running.",
+    {Tool::FreezeClock, "game_freeze_clock", "Freeze or resume the clock the game and graphics plugins animate with, so the world draws the same frame again and again. Frozen, effects and actors stop stepping and effects that draw at random repeat the same draw. The picture settles about 60 frames after freezing (the renderer's temporal passes: shadows, light diffusion, antialiasing): use game_wait {\"until\": \"stable\"} before comparing screenshots. Monsters the server moves keep moving. Resuming continues from the frozen moment without a jump. Input, network and this server keep running.",
      {{"frozen", "boolean", "true to freeze from the next frame on, false to resume."}}},
     {Tool::Screenshot, "game_screenshot", "Save the last drawn frame losslessly as a BMP through the renderer, and report its size, frame counter and a 64-bit FNV-1a hash of the pixel bytes.",
-     {{"path", "string", "File to write; default C:\\dumps\\gc_<frame>.bmp.", true}}},
+     {{"path", "string", "File to write; default C:\\dumps\\gc_<frame>.bmp.", true},
+      {"hide_fps", "boolean", "Leave DebugTools' FPS counter out of the shot, so two shots of the same picture hash the same.", true}}},
 
     {Tool::SendMsg, "game_send_msg", "Deliver any message the game itself uses and return the handler's result: a mode message (CGameMode/CLoginMode::SendMsg, MM_* ids), a window message (UIWindow::SendMsg on an open window, UM_* ids) or a player actor message (CPlayer::SendMsg, AM_* ids). Each a1..a4 is an integer, a string (passed as a pointer to text in the client's encoding) or an array of integers (pointer to int32s).",
      {{"target", "string", "mode, window or player."}, {"message", "signed", "Numeric message id."},
