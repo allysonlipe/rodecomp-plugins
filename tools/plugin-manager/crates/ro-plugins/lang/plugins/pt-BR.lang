@@ -1616,6 +1616,9 @@ ProcessPriority.TimerResolution.Default.description=Usa a configuração do jogo
 ProcessPriority.TimerResolution.1ms.label=1 ms
 ProcessPriority.TimerResolution.1ms.description=Solicita resolução de 1 ms enquanto o jogo estiver aberto.
 
+# ResourceNameCache
+ResourceNameCache.description=Encontra mais rápido os arquivos do jogo já carregados: o nome de arquivo que o jogo pede é lembrado junto com o arquivo encontrado, em vez de calcular o nome de novo a cada pedido. A sombra sob cada monstro e item no chão pede sua imagem a cada quadro, então multidões e pilhas de saque pedem milhares de vezes por segundo. Os mesmos arquivos são usados.
+
 # ResourcePrefetch
 ResourcePrefetch.description=Lê e descompacta o próximo mapa e os recursos recentes em segundo plano. Se um arquivo não estiver pronto a tempo, o jogo faz a leitura normal.
 ResourcePrefetch.MemoryMB.label=Memória para leitura antecipada (MB)

@@ -1616,6 +1616,9 @@ ProcessPriority.TimerResolution.Default.description=Whatever the game and Window
 ProcessPriority.TimerResolution.1ms.label=1 ms
 ProcessPriority.TimerResolution.1ms.description=Requests 1 ms timer resolution for the life of the game (timeBeginPeriod).
 
+# ResourceNameCache
+ResourceNameCache.description=Finds already loaded game files faster: the file name the game asks for is remembered with the file it found, instead of working the name out again on every request. The shadow under every monster and dropped item asks for its picture on every frame, so crowds and loot piles ask thousands of times per second. The same files are used.
+
 # ResourcePrefetch
 ResourcePrefetch.description=Reads and unpacks the files of the next map, and the monster, character and skill files last seen on it, from the game's archives in the background while the map changes, so the game finds them already in memory instead of waiting on the disk. Files are the same bytes the game would read; anything not ready in time is read the game's own way.
 ResourcePrefetch.MemoryMB.label=Memory for files read ahead (MB)
