@@ -305,7 +305,9 @@ technique GrassWorld {
             const size_t i = static_cast<size_t>(y * 2 + d / 2) * W + x * 2 + d % 2;
             sa += cover[i];
             sr += head[i] * cover[i];
-            sg += shade[i] * cover[i];
+            // Blade compositing already premultiplied shade by coverage. Weighting it again
+            // darkens thin edges, which also seed the colour of neighbouring empty texels.
+            sg += shade[i];
           }
           std::uint8_t* out = &rgba[(static_cast<size_t>(y) * kCardWidth + x) * 4];
           if (sa > 0.0f) {

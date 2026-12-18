@@ -5,7 +5,7 @@
 ?Load@ResourceMgr@@QAEPAVCRes@@PBD@Z 9d25fa04300034c9
 ?Remove@ResourceMgr@@QAEXPAVCRes@@@Z cfe14035460b1872
 ?Resolve@@YAPBDPBD@Z 0d3e4fb1b9fb0a4b
-# source 5ab55a44c5324799
+# source 5d8bdc39209cd40c
 @ ?<lambda_invoker_cdecl>@_Closure_wrapper__10@@CAXAAVCGameMode@@H@Z f375929db313c7a1
 @ ?<lambda_invoker_cdecl>@_Closure_wrapper__5@@CAHAAVCGameMode@@@Z efe0b715dfb57065
 @ ?<lambda_invoker_cdecl>@_Closure_wrapper__6@@CAXAAVCGameMode@@H@Z 778b4411511e8fc9
@@ -957,7 +957,7 @@
 @ ?GrassMapDown@grass@@YAHXZ 18194d654f200a20
 @ ?GrassMapUse@grass@@YAXPBVGroundGeometry@@M@Z 2a6fdaebcaf852ae
 @ ?Hash12@grass@@YAMMM@Z dcc7a8c9bac0c988
-@ ?InstallGrass@grass@@YA_NPBURoHostApi@@@Z c760d0bf9e75e5a1
+@ ?InstallGrass@grass@@YA_NPBURoHostApi@@@Z 76ae87e6e9314058
 @ ?KeptAt@grass@@YAMMM@Z 67b40c2eb8ee8b4f
 @ ?PrepareGrassEffect@grass@@YAXXZ 2017b37c2a811117
 @ ?PrepareGrassWorld@grass@@YAXXZ 2017b37c2a811117
@@ -1842,10 +1842,10 @@
 @ static:?GreenInView@?A@grass@@YA_NABUGrassFrame@2@ABVGroundGeometry@@@Z 26c3c5da93e34f99
 @ static:?InView@?A@grass@@YA_NABUGrassFrame@2@QBMAAM2@Z b705f35e7e37eab4
 @ static:?Invert@?A@grass@@YA_NPBMPAM@Z 84d61357adbe51ec
-@ static:?MakeCard@?A@grass@@YA?AV?$vector@EV?$allocator@E@std@@@std@@XZ 488778251f7eafed
+@ static:?MakeCard@?A@grass@@YA?AV?$vector@EV?$allocator@E@std@@@std@@XZ 8b1642e6a7260332
 @ static:?MaskOf@?A@grass@@YAABV?$vector@EV?$allocator@E@std@@@std@@PBVCTexture@@@Z f8deb45574dc090f
 @ static:?Notify@?A@@YGP6GHXZIPAUDelayLoadInfo@@@Z f31d600602b3b2d7
-@ static:?Prepare@?A@grass@@YA_NABURenderLayerFrame@@@Z f5c1502b23537ac0
+@ static:?Prepare@?A@grass@@YA_NABURenderLayerFrame@@@Z dc6a103cb60a16b3
 @ static:?Prepare@?A@grass@@YA_NABURenderLayerFrame@@I@Z ccbc26b917af9e77
 @ static:?Publish@?A@grass@@YAXPAX@Z 91f1fa8571d25b42
 @ static:?PublishWorld@?A@grass@@YAXAAUGrassFrame@2@ABVGroundGeometry@@ABUvector3d@@M@Z a7529355ba097905
