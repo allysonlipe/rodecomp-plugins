@@ -134,6 +134,8 @@ void RunWorldCallbacksDX12(const RendererDX12WorldContext& context);
 bool HasStageCallbacksDX12();
 void RunStageCallbacksDX12(const RendererDX12WorldContext& context, unsigned stage);
 bool HasDrawCallbacksDX12();
+// Whether a draw callback has work in the frame with this publish sequence (RendererDX12_SetDrawDemand).
+bool DrawsInDX12(unsigned sequence);
 bool PassNeededDX12(unsigned sequence, unsigned stage);
 // False when every draw callback has a filter and none wants this command: the callbacks are then not run.
 bool DrawWantedDX12(const void* command);

@@ -28,6 +28,8 @@ namespace {
   RendererDX12WorldCallback g_filteredWorld;
   RendererDX12StageCallback g_filteredStage;
   bool (*g_passWanted)(unsigned sequence, unsigned stage);
+  RendererDX12DrawCallback g_demandDraw;
+  bool (*g_drawWanted)(unsigned sequence);
 }
 
 bool RendererDX12_AddPublishCallback(RendererDX12PublishCallback callback, void* user) {
@@ -251,6 +253,19 @@ extern "C" __declspec(dllexport) void RendererDX12_SetLayerDemand(RendererDX12Wo
   g_filteredWorld = world;
   g_filteredStage = stage;
   g_passWanted = wanted;
+}
+
+// A layer's draw callback may say per frame whether it has anything to draw: a frame where it has nothing keeps the
+// renderer's fast paths. Other draw callbacks always count.
+extern "C" __declspec(dllexport) void RendererDX12_SetDrawDemand(RendererDX12DrawCallback callback, bool (*wanted)(unsigned)) {
+  g_demandDraw = callback;
+  g_drawWanted = wanted;
+}
+
+bool DrawsInDX12(unsigned sequence) {
+  for (const auto& entry : g_drawCallbacks)
+    if (entry.first != g_demandDraw || !g_drawWanted || g_drawWanted(sequence)) return true;
+  return false;
 }
 
 bool PassNeededDX12(unsigned sequence, unsigned stage) {

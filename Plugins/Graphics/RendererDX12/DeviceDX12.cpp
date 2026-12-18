@@ -774,7 +774,10 @@ HRESULT DeviceDX12::Initialize(HWND handle, UINT w, UINT h, const char* display,
 
 bool DeviceDX12::ThreadAllowed() const { return RenderThreadDX12(); }
 void DeviceDX12::Publish(unsigned sequence) { PublishFrameDX12(sequence); }
-bool DeviceDX12::HasDrawCallbacks() const { return HasDrawCallbacksDX12(); }
+// While a frame's queues are drawn, for that frame (its publishers already ran); elsewhere, whether any is registered.
+bool DeviceDX12::HasDrawCallbacks() const {
+  return HasDrawCallbacksDX12() && (!drawing.active || DrawsInDX12(drawing.sequence));
+}
 bool DeviceDX12::DrawWanted(const void* command) const { return DrawWantedDX12(command); }
 
 void DeviceDX12::Close() {
@@ -2513,7 +2516,7 @@ bool DeviceDX12::RunDrawCallbacks(const void* command) {
   const std::lock_guard<RenderLock> lock(m_lock);
   if (m_lost) return false;
   // With the render thread, only the queues of a frame: the published state callbacks read belongs to it.
-  if ((m_renderThread && !drawing.active) || !HasDrawCallbacksDX12() || m_target || !DrawWantedDX12(command)) {
+  if ((m_renderThread && !drawing.active) || !HasDrawCallbacks() || m_target || !DrawWantedDX12(command)) {
     return false;
   }
   // Still bound in the callback's list when the previous command was drawn by a callback and nothing since.
