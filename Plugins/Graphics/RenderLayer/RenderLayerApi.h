@@ -98,6 +98,10 @@ RENDERLAYER_API bool RenderLayer_AddReleaseCallback(RenderLayerReleaseCallback c
 RENDERLAYER_API void RenderLayer_RemoveReleaseCallback(RenderLayerReleaseCallback callback, void* user);
 RENDERLAYER_API bool RenderLayer_AddStageCallback(RenderLayerStageCallback callback, void* user);
 RENDERLAYER_API void RenderLayer_RemoveStageCallback(RenderLayerStageCallback callback, void* user);
+// (0.7.5) A stage callback that runs after every one added with RenderLayer_AddStageCallback, whatever the plugins'
+// load order: for a pass over the whole picture of the stage (antialiasing). RenderLayer_SetStageDemand applies to it
+// too, and it is removed with RenderLayer_RemoveStageCallback.
+RENDERLAYER_API bool RenderLayer_AddLateStageCallback(RenderLayerStageCallback callback, void* user);
 
 // (0.5.0) Frame publishing. The callbacks above may run on another thread than the game's, while the game already
 // builds the next frame (RendererDX12's RenderThread setting): they must only read state handed over by a publish

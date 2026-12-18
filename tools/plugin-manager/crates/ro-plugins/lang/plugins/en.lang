@@ -423,6 +423,11 @@ SkipLoading.ViewPointTable.description=ViewPointTable.txt is never read, so no m
 SkipLoading.MapInfo.label=Skip the map signs
 SkipLoading.MapInfo.description=system\\mapInfo_true.lub is never run, so no map name sign appears when entering a map.
 
+# Antialiasing
+Antialiasing.description=Smooths the jagged edges of every 3D model (buildings, trees, grass, boats, terrain), on renderers that support graphics effects. The interface and text stay sharp. On by default when enabled.
+Antialiasing.Antialiasing.label=Antialiasing (%)
+Antialiasing.Antialiasing.description=How strongly the edges of 3D models are smoothed; 100 is full smoothing, 0 keeps the game's sharp edges.
+
 # Auras
 Auras.description=Max level aura textures, the job / level ranges that show which aura, and the costume aura effects 1325-1346.
 Auras.AuraSprites.label=Dedicated aura textures

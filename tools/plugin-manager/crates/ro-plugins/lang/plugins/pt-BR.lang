@@ -423,6 +423,11 @@ SkipLoading.ViewPointTable.description=ViewPointTable.txt nunca é lido, então 
 SkipLoading.MapInfo.label=Pular as placas de mapa
 SkipLoading.MapInfo.description=system\\mapInfo_true.lub nunca é executado, então nenhuma placa com o nome do mapa aparece ao entrar em um mapa.
 
+# Antialiasing
+Antialiasing.description=Suaviza as bordas serrilhadas de todos os modelos 3D (construções, árvores, grama, barcos, terreno), nos renderizadores que suportam efeitos gráficos. A interface e o texto continuam nítidos. Ativado por padrão quando habilitado.
+Antialiasing.Antialiasing.label=Antisserrilhamento (%)
+Antialiasing.Antialiasing.description=Intensidade com que as bordas dos modelos 3D são suavizadas; 100 é a suavização total, 0 mantém as bordas nítidas do jogo.
+
 # Auras
 Auras.description=Texturas da aura de nível máximo, as faixas de classe / nível que mostram cada aura e os efeitos de aura de traje 1325-1346.
 Auras.AuraSprites.label=Texturas de aura dedicadas

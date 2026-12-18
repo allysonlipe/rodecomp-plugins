@@ -11,7 +11,7 @@ namespace {
   struct DrawEntry { Drawer handler; RenderLayerDrawFilter filter; RenderLayerWorldFilter canCache = nullptr; };
   std::vector<DrawEntry> g_draw;
   Registry<RenderLayerReleaseCallback> g_release;
-  Registry<RenderLayerStageCallback> g_stage;
+  Registry<RenderLayerStageCallback> g_stage, g_lateStage;
   std::vector<std::pair<RenderLayerStageCallback, RenderLayerDemand>> g_stageDemand;
   std::vector<std::pair<RenderLayerWorldCallback, RenderLayerDemand>> g_worldDemand;
 
@@ -71,7 +71,11 @@ void RenderLayer_RemoveDrawCallback(RenderLayerDrawCallback callback, void* user
 bool RenderLayer_AddReleaseCallback(RenderLayerReleaseCallback callback, void* user) { return Add(g_release, callback, user); }
 void RenderLayer_RemoveReleaseCallback(RenderLayerReleaseCallback callback, void* user) { Remove(g_release, callback, user); }
 bool RenderLayer_AddStageCallback(RenderLayerStageCallback callback, void* user) { return Add(g_stage, callback, user); }
-void RenderLayer_RemoveStageCallback(RenderLayerStageCallback callback, void* user) { Remove(g_stage, callback, user); }
+bool RenderLayer_AddLateStageCallback(RenderLayerStageCallback callback, void* user) { return Add(g_lateStage, callback, user); }
+void RenderLayer_RemoveStageCallback(RenderLayerStageCallback callback, void* user) {
+  Remove(g_stage, callback, user);
+  Remove(g_lateStage, callback, user);
+}
 
 bool RenderLayer_AddPublishCallback(RenderLayerPublishCallback callback, void* user) { return Add(g_publish, callback, user); }
 void RenderLayer_RemovePublishCallback(RenderLayerPublishCallback callback, void* user) { Remove(g_publish, callback, user); }
@@ -102,7 +106,8 @@ namespace renderlayer {
     if (stage == 2) {
       for (const auto& entry : g_world) if (Needed(g_worldDemand, entry.first, published, stage)) return true;
     } else {
-      for (const auto& entry : g_stage) if (Needed(g_stageDemand, entry.first, published, stage)) return true;
+      for (const auto* list : {&g_stage, &g_lateStage})
+        for (const auto& entry : *list) if (Needed(g_stageDemand, entry.first, published, stage)) return true;
     }
     return false;
   }
@@ -111,7 +116,7 @@ namespace renderlayer {
     for (const auto& e : g_draw) if (!e.canCache || !e.canCache(ground, textures, count)) return false;
     return true;
   }
-  bool HasStageCallbacks() { return !g_stage.empty(); }
+  bool HasStageCallbacks() { return !g_stage.empty() || !g_lateStage.empty(); }
   unsigned Publish() {
     g_publishing = g_nextPublish;
     g_inPublish = true;
@@ -151,12 +156,13 @@ namespace renderlayer {
   void RunStageCallbacks(const RenderLayerFrame& frame, RenderLayerStage stage) {
     g_lastDrawer = {};
     g_gpuWork = true;
-    for (const auto& entry : g_stage) {
-      if (!Needed(g_stageDemand, entry.first, frame.publishedIndex, stage)) continue;
-      if (!frame.backend->beginCallback(frame)) continue;
-      entry.first(frame, stage, entry.second);
-      frame.backend->endCallback(frame);
-    }
+    for (const auto* list : {&g_stage, &g_lateStage})
+      for (const auto& entry : *list) {
+        if (!Needed(g_stageDemand, entry.first, frame.publishedIndex, stage)) continue;
+        if (!frame.backend->beginCallback(frame)) continue;
+        entry.first(frame, stage, entry.second);
+        frame.backend->endCallback(frame);
+      }
   }
   bool RunDrawCallbacks(const RenderLayerDraw& draw) {
     // A continued run: nothing was drawn since the callback's last draw.

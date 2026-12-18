@@ -6,13 +6,13 @@
 ?Instance@ResourceMgr@@SAAAV1@XZ 5590d0e9fb60c3ec
 ?Load@ResourceMgr@@QAEPAVCRes@@PBD@Z 9d25fa04300034c9
 ?Remove@ResourceMgr@@QAEXPAVCRes@@@Z cfe14035460b1872
-# source 02698759ea13bd6d
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_5d1d78e1_3@@CAHAAVCGameMode@@@Z 0ec20e3b025296e9
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_5d1d78e1_4@@CAXAAVCGameMode@@H@Z 286d8f985d83a113
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_5d1d78e1_5@@CAHAAVCGameMode@@@Z 968d40f6c3ac1d31
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_5d1d78e1_6@@CAXAAVCGameMode@@H@Z dd0ed7ddfac4eef2
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_5d1d78e1_7@@CAHAAVCGameMode@@@Z 6eebe9a4cecf2891
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_5d1d78e1_8@@CAXAAVCGameMode@@H@Z 96457b821c200078
+# source 14d58f134477db1b
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper_1ead1099_3@@CAHAAVCGameMode@@@Z 0ec20e3b025296e9
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper_1ead1099_4@@CAXAAVCGameMode@@H@Z 286d8f985d83a113
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper_1ead1099_5@@CAHAAVCGameMode@@@Z 968d40f6c3ac1d31
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper_1ead1099_6@@CAXAAVCGameMode@@H@Z dd0ed7ddfac4eef2
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper_1ead1099_7@@CAHAAVCGameMode@@@Z 6eebe9a4cecf2891
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper_1ead1099_8@@CAXAAVCGameMode@@H@Z 96457b821c200078
 @ ??$?0$$QAPBURenderCommand@@$$Z$$V@?$pair@QBURenderCommand@@ULeafLook@trees@@@std@@QAE@Upiecewise_construct_t@1@V?$tuple@$$QAPBURenderCommand@@@1@V?$tuple@$$V@1@@Z 1fac0d00cc8d88b5
 @ ??$?0$$V@?$_Compressed_pair@V?$allocator@D@std@@V?$_String_val@U?$_Simple_types@D@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z 27115b73df51de7c
 @ ??$?0$$V@?$_Compressed_pair@V?$allocator@E@std@@V?$_Vector_val@U?$_Simple_types@E@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z f6455ede031ef759
@@ -384,12 +384,12 @@
 @ ??A?$deque@URenderCommand@@V?$allocator@URenderCommand@@@std@@@std@@QAEAAURenderCommand@@I@Z 08fbd47d41ab7992
 @ ??A?$unordered_map@PBURenderCommand@@ULeafLook@trees@@U?$hash@PBURenderCommand@@@std@@U?$equal_to@PBURenderCommand@@@5@V?$allocator@U?$pair@QBURenderCommand@@ULeafLook@trees@@@std@@@5@@std@@QAEAAULeafLook@trees@@$$QAPBURenderCommand@@@Z 350b2520f5955071
 @ ??A?$vector@IV?$allocator@I@std@@@std@@QAEAAII@Z 71b08dd227087a26
-@ ??B_Closure_wrapper_5d1d78e1_3@@QBEP6AHAAVCGameMode@@@ZXZ d400a4c402cd8b0d
-@ ??B_Closure_wrapper_5d1d78e1_4@@QBEP6AXAAVCGameMode@@H@ZXZ 678d1186015a1ed2
-@ ??B_Closure_wrapper_5d1d78e1_5@@QBEP6AHAAVCGameMode@@@ZXZ e092763a656e493f
-@ ??B_Closure_wrapper_5d1d78e1_6@@QBEP6AXAAVCGameMode@@H@ZXZ 11eaa0485289a423
-@ ??B_Closure_wrapper_5d1d78e1_7@@QBEP6AHAAVCGameMode@@@ZXZ 7ea654a4fb83191d
-@ ??B_Closure_wrapper_5d1d78e1_8@@QBEP6AXAAVCGameMode@@H@ZXZ 79b6f84c75af080a
+@ ??B_Closure_wrapper_1ead1099_3@@QBEP6AHAAVCGameMode@@@ZXZ 8c430026d152671f
+@ ??B_Closure_wrapper_1ead1099_4@@QBEP6AXAAVCGameMode@@H@ZXZ d242713c47094f7c
+@ ??B_Closure_wrapper_1ead1099_5@@QBEP6AHAAVCGameMode@@@ZXZ 6d03b543b3300ac8
+@ ??B_Closure_wrapper_1ead1099_6@@QBEP6AXAAVCGameMode@@H@ZXZ fe1e2c9fe78c68a1
+@ ??B_Closure_wrapper_1ead1099_7@@QBEP6AHAAVCGameMode@@@ZXZ e0c3d0cdc2b0f2bd
+@ ??B_Closure_wrapper_1ead1099_8@@QBEP6AXAAVCGameMode@@H@ZXZ a1ae76a51327d13c
 @ ??C?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@QBURenderCommand@@ULeafLook@trees@@@std@@@std@@@std@@@std@@QBEPBU?$pair@QBURenderCommand@@ULeafLook@trees@@@1@XZ f68ec794ce07e65c
 @ ??C?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@std@@@std@@@std@@@std@@QBEPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@1@XZ f68ec794ce07e65c
 @ ??D?$_Deque_unchecked_const_iterator@V?$_Deque_val@U?$_Deque_simple_types@URenderCommand@@@std@@@std@@@std@@QBEABURenderCommand@@XZ 9fc6e8d98e856b7e
@@ -709,16 +709,16 @@
 @ _sqrtf dd880696cdb4c048
 @ _swprintf_s 017f670c5eb16381
 @ _wmemcpy 5bcc5c06d718b520
-@ static:?<lambda_invoker_cdecl>@_Closure_wrapper_5d1d78e1_1@@CAHAAVCGameMode@@@Z 2db5cbf1dd11dcf9
-@ static:?<lambda_invoker_cdecl>@_Closure_wrapper_5d1d78e1_2@@CAXAAVCGameMode@@H@Z 3eb4c1e115d291dc
+@ static:?<lambda_invoker_cdecl>@_Closure_wrapper_1ead1099_1@@CAHAAVCGameMode@@@Z 2db5cbf1dd11dcf9
+@ static:?<lambda_invoker_cdecl>@_Closure_wrapper_1ead1099_2@@CAXAAVCGameMode@@H@Z 3eb4c1e115d291dc
 @ static:??$HookVirtual@$MP8C3dActorV1@@AEXPBM_N@Z1??_91@$BBM@AEP8ActorV1Hook@?A@trees@@AEX01@Z@ro@@YA_NPBURoHostApi@@P8ActorV1Hook@?A@trees@@AEXPBM_N@ZAAP8C3dActorV1@@AEX12@ZPBD@Z 011d342af88aed35
 @ static:??$HookVirtual@$MP8C3dActorV2@@AEXPBM_N@Z1??_91@$BBM@AEP8ActorV2Hook@?A@trees@@AEX01@Z@ro@@YA_NPBURoHostApi@@P8ActorV2Hook@?A@trees@@AEXPBM_N@ZAAP8C3dActorV2@@AEX12@ZPBD@Z 8f63b52ae54e0a60
 @ static:??$StartsWithAny@$02@?A@trees@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAY02QBD@Z c045cd7e194c27dd
 @ static:??$StartsWithAny@$05@?A@trees@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAY05QBD@Z 20cd9a5968385d35
 @ static:??$StartsWithAny@$0P@@?A@trees@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAY0P@QBD@Z d0c1972febf01032
-@ static:??$Toggle@$03@?A@trees@@YA?AUPanelControl@gamecontrol@@PB_W@Z 2cd9285102235993
-@ static:??$Toggle@$04@?A@trees@@YA?AUPanelControl@gamecontrol@@PB_W@Z 8a291151c0da41f3
-@ static:??$Toggle@$05@?A@trees@@YA?AUPanelControl@gamecontrol@@PB_W@Z 9b158eaba087cd50
+@ static:??$Toggle@$03@?A@trees@@YA?AUPanelControl@gamecontrol@@PB_W@Z e182718e59c99793
+@ static:??$Toggle@$04@?A@trees@@YA?AUPanelControl@gamecontrol@@PB_W@Z c84da0ac26e6cb74
+@ static:??$Toggle@$05@?A@trees@@YA?AUPanelControl@gamecontrol@@PB_W@Z d769e03bc9c8b2c1
 @ static:??0Building@?A@trees@@QAE@XZ 279400ca2ff46833
 @ static:??0FrameInputs@?A@trees@@QAE@XZ f8504424f59979f2
 @ static:??0Published@?A@trees@@QAE@XZ 9275710aac36ed8b
@@ -728,8 +728,8 @@
 @ static:??1Published@?A@trees@@QAE@XZ 5ba2b9932ba81bcd
 @ static:??1State@?A@trees@@QAE@XZ 72648c4a5ab66183
 @ static:??4State@?A@trees@@QAEAAU012@$$QAU012@@Z a1f804e63ecbc817
-@ static:??B_Closure_wrapper_5d1d78e1_1@@QBEP6AHAAVCGameMode@@@ZXZ f816726a18bf9ec7
-@ static:??B_Closure_wrapper_5d1d78e1_2@@QBEP6AXAAVCGameMode@@H@ZXZ 89e256f32c2c6009
+@ static:??B_Closure_wrapper_1ead1099_1@@QBEP6AHAAVCGameMode@@@ZXZ f816726a18bf9ec7
+@ static:??B_Closure_wrapper_1ead1099_2@@QBEP6AXAAVCGameMode@@H@ZXZ 89e256f32c2c6009
 @ static:??R<lambda_1>@?1???$Toggle@$03@?A@trees@@YA?AUPanelControl@gamecontrol@@PB_W@Z@QBE@AAVCGameMode@@@Z 065e6c31d74368cf
 @ static:??R<lambda_1>@?1???$Toggle@$04@?A@trees@@YA?AUPanelControl@gamecontrol@@PB_W@Z@QBE@AAVCGameMode@@@Z 41c81c035da78ff7
 @ static:??R<lambda_1>@?1???$Toggle@$05@?A@trees@@YA?AUPanelControl@gamecontrol@@PB_W@Z@QBE@AAVCGameMode@@@Z 736b01ede09d933a
