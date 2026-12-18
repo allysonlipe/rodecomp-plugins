@@ -1,5 +1,8 @@
 // GameControl dispatches inspection on the game thread. DrawFadeIn adds one
 // projected, depth-independent inspection mesh after the world, only when requested.
+// The Scene Inspector (3D models: hierarchy, inspector, boxes and axes) lives in ModelDebug.cpp and is drawn from
+// the same detour.
+#include "ModelDebug.h"
 #include "RoPlugin.h"
 #include "GameControlApi.h"
 #include "GraphicsCoreApi.h"
@@ -224,7 +227,13 @@ constexpr gamecontrol::ExtensionTool tools[]={
    {{"kind","string","models (default), effects, sounds or bounds",true},{"offset","integer","Start at this record",true},{"limit","integer","Page size up to 128",true}},Invoke},
   {"game_map_overlay","Show a projected terrain heatmap. Follow the player unless x,y supplied. Use game_screenshot to capture it.",
    {{"layer","string","off, height, slope, water, texture, collision, subdivision, sun or lightmap"},{"x","integer","Walk column",true},
-    {"y","integer","Walk row",true},{"radius","integer","Ground cells each way, 0-12",true}},Invoke}
+    {"y","integer","Walk row",true},{"radius","integer","Ground cells each way, 0-12",true}},Invoke},
+  {"game_map_hierarchy","List Scene Inspector rows without opening the window. Use each index with game_map_model.",
+   {{"offset","integer","First row, zero based",true},{"limit","integer","Rows per page, 1-128",true}},modeldebug::Invoke},
+  {"game_map_model","Scene Inspector for the map's 3D models: show the window, set box drawing, select a model by index or screen point; returns the selected model's transform, bounds, RSW placement, renderer state, nodes, meshes and textures.",
+   {{"show","boolean","Show or hide the Scene Inspector window",true},{"boxes","string","off, selected, nearby or all",true},
+    {"labels","boolean","Index labels over boxes",true},{"index","signed","Select the scene model at this index (-1 clears)",true},
+    {"x","signed","Select the model under this viewport pixel x (with y)",true},{"y","signed","Viewport pixel y",true}},modeldebug::Invoke}
 };
 
 constexpr const wchar_t* layerNames[] = {L"Off", L"Height", L"Slope", L"Water", L"Texture", L"Collision", L"Subdivision", L"Sun", L"Lightmap"};
@@ -246,9 +255,13 @@ const gamecontrol::PanelControl controls[] = {
    }},
   {L"Reset overlay", gamecontrol::ControlKind::Action, nullptr, 0, 0, nullptr,
    [](CGameMode&, int) { overlay = {}; }},
+  {L"Scene Inspector (3D models)", gamecontrol::ControlKind::Toggle, nullptr, 0, 1,
+   [](CGameMode&) { return int(modeldebug::Shown()); }, [](CGameMode&, int value) { modeldebug::Show(value != 0); }},
+  {L"Model boxes", gamecontrol::ControlKind::Choice, modeldebug::kBoxNames, 0, 3,
+   [](CGameMode&) { return modeldebug::Boxes(); }, [](CGameMode&, int value) { modeldebug::SetBoxes(value); }},
 };
 const gamecontrol::ExtensionPanel panel = {
-  L"MapDebug", L"Inspect terrain and lighting. Yellow marks the selected walk cell.", controls, unsigned(std::size(controls)),
+  L"MapDebug", L"Inspect terrain, lighting and 3D models. Yellow marks the selected walk cell.", controls, unsigned(std::size(controls)),
   [](CGameMode& game, wchar_t* text, unsigned size) {
     int x = overlay.x, y = overlay.y;
     if (overlay.follow) game.PlayerCell(&x, &y);
@@ -266,6 +279,7 @@ struct Hook : CMode {
     (this->*original)();
     auto* game=g_modeMgr.GetGameMode();
     if(!game || game!=static_cast<CMode*>(this) || !game->scene || !game->scene->ground || !game->scene->terrain || !game->camera) return;
+    modeldebug::Frame(*game);
     static bool held=false;
     const bool down=(GetAsyncKeyState(VK_F8)&GetAsyncKeyState(VK_CONTROL)&GetAsyncKeyState(VK_SHIFT)&0x8000)!=0;
     if(down && !held) {
@@ -348,7 +362,8 @@ struct Hook : CMode {
 };
 }
 RO_PLUGIN_EXPORT bool RoPlugin_Init(const RoHostApi* host) {
-  return ro::Hook(host,&CMode::DrawFadeIn,&Hook::Draw,original,kName) &&
+  return modeldebug::Install(host) &&
+         ro::Hook(host,&CMode::DrawFadeIn,&Hook::Draw,original,kName) &&
          gamecontrol::GameControl_RegisterTools(tools,static_cast<unsigned>(std::size(tools))) &&
          gamecontrol::GameControl_RegisterPanel(&panel);
 }
