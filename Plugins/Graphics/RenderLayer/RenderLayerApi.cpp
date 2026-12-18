@@ -14,6 +14,7 @@ namespace {
   Registry<RenderLayerStageCallback> g_stage, g_lateStage;
   std::vector<std::pair<RenderLayerStageCallback, RenderLayerDemand>> g_stageDemand;
   std::vector<std::pair<RenderLayerWorldCallback, RenderLayerDemand>> g_worldDemand;
+  std::vector<std::pair<RenderLayerDrawCallback, RenderLayerDemand>> g_drawDemand;
 
   template<class Fn>
   bool Needed(const std::vector<std::pair<Fn, RenderLayerDemand>>& filters, Fn fn, unsigned published, unsigned stage) {
@@ -48,6 +49,11 @@ void RenderLayer_SetStageDemand(RenderLayerStageCallback callback, RenderLayerDe
 void RenderLayer_SetWorldDemand(RenderLayerWorldCallback callback, RenderLayerDemand demand) {
   std::erase_if(g_worldDemand, [=](const auto& filter) { return filter.first == callback; });
   if (demand) g_worldDemand.emplace_back(callback, demand);
+}
+
+void RenderLayer_SetDrawDemand(RenderLayerDrawCallback callback, RenderLayerDemand demand) {
+  std::erase_if(g_drawDemand, [=](const auto& filter) { return filter.first == callback; });
+  if (demand) g_drawDemand.emplace_back(callback, demand);
 }
 
 bool RenderLayer_AddWorldCallback(RenderLayerWorldCallback callback, void* user) { return Add(g_world, callback, user); }
@@ -106,6 +112,10 @@ namespace renderlayer {
     return false;
   }
   bool HasDrawCallbacks() { return !g_draw.empty(); }
+  bool DrawsIn(unsigned published) {
+    for (const auto& entry : g_draw) if (Needed(g_drawDemand, entry.handler.first, published, 0)) return true;
+    return false;
+  }
   bool HasStageCallbacks() { return !g_stage.empty() || !g_lateStage.empty(); }
   unsigned Publish() {
     g_publishing = g_nextPublish;

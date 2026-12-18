@@ -508,6 +508,9 @@ namespace renderlayer {
     if (demand) demand(&WorldStage, &Stage, [](unsigned sequence, unsigned stage) {
       return NeedsPass(g_published[sequence % 4], stage);
     });
+    using DrawDemand = void (*)(RendererDX12DrawCallback, bool (*)(unsigned));
+    const auto drawDemand = reinterpret_cast<DrawDemand>(GetProcAddress(module, "RendererDX12_SetDrawDemand"));
+    if (drawDemand) drawDemand(&DrawStage, [](unsigned sequence) { return DrawsIn(g_published[sequence % 4]); });
     return true;
   }
 }

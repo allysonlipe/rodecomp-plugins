@@ -65,6 +65,8 @@ namespace renderlayer {
   bool HasWorldCallbacks();
   bool NeedsPass(unsigned published, unsigned stage);
   bool HasDrawCallbacks();
+  // Whether a draw callback has work in the frame of that publication slot (RenderLayer_SetDrawDemand).
+  bool DrawsIn(unsigned published);
   bool HasStageCallbacks();
   // Runs the publish callbacks on the game's thread; returns the index published.
   unsigned Publish();
