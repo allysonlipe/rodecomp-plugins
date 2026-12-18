@@ -196,6 +196,10 @@ namespace cui {
   void Controls::Field(const std::string& key, const std::string& label, const std::string& initial, int maxLength,
                        FieldType type, Action submit) {
     if (!label.empty()) Label(label);
+    if (type == FieldType::Multiline) {
+      body += "<textarea class='cc-field' id='" + EncodeRml(key) + "' maxlength='" + to_string(maxLength) + "'>" + EncodeRml(initial) + "</textarea>";
+      return;
+    }
     body += "<input class='cc-field' id=\"" + EncodeRml(key) + "\" type='";
     body += type == FieldType::Password ? "password'" : "text'";
     if (type == FieldType::Number) body += " data-event-change='ccNumber'";
@@ -320,10 +324,13 @@ namespace cui {
           Rml::ElementList fields;
           body->GetElementsByClassName(fields, "cc-field");
           for (auto* element : fields) {
-            auto* field = rmlui_dynamic_cast<Rml::ElementFormControlInput*>(element);
+            auto* field = rmlui_dynamic_cast<Rml::ElementFormControl*>(element);
             if (!field) continue;
             Edit edit{field->GetId(), field->GetValue(), field == doc->GetContext()->GetFocusElement(), 0, 0};
-            if (edit.focused) field->GetSelection(&edit.start, &edit.end, nullptr);
+            if (edit.focused) {
+              if (auto* input = rmlui_dynamic_cast<Rml::ElementFormControlInput*>(field)) input->GetSelection(&edit.start, &edit.end, nullptr);
+              if (auto* area = rmlui_dynamic_cast<Rml::ElementFormControlTextArea*>(field)) area->GetSelection(&edit.start, &edit.end, nullptr);
+            }
             edits.push_back(std::move(edit));
           }
         }
@@ -331,12 +338,13 @@ namespace cui {
         body->SetInnerRML(next.body);
         if (reset) body->SetScrollTop(0);
         for (auto& edit : edits) {
-          auto* field = rmlui_dynamic_cast<Rml::ElementFormControlInput*>(doc->GetElementById(edit.id));
+          auto* field = rmlui_dynamic_cast<Rml::ElementFormControl*>(doc->GetElementById(edit.id));
           if (!field) continue;
           field->SetValue(edit.text);
           if (edit.focused) {
             field->Focus();
-            field->SetSelectionRange(edit.start, edit.end);
+            if (auto* input = rmlui_dynamic_cast<Rml::ElementFormControlInput*>(field)) input->SetSelectionRange(edit.start, edit.end);
+            if (auto* area = rmlui_dynamic_cast<Rml::ElementFormControlTextArea*>(field)) area->SetSelectionRange(edit.start, edit.end);
           }
         }
       }

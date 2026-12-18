@@ -11,7 +11,7 @@ namespace cui {
   // A left click on one of the game window's controls (press then release at its centre, as ProcessMouse delivers
   // them): runs the control's own handler (CUIButton onClick, CUICheckBox onCheck, CUIRadioButton onSelect...).
   void Click(UIWindow& control);
-  enum class FieldType { Text, Number, Password };
+  enum class FieldType { Text, Number, Password, Multiline };
   class Controls {
   public:
     void Label(const std::string& text);
