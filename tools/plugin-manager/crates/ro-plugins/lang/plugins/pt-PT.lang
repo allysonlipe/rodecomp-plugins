@@ -1751,7 +1751,7 @@ LuaOverrides.LoadAfter.label=Ficheiros carregados depois
 LuaOverrides.LoadAfter.description=Original=Extra, ambos dentro de Lua Files\\ sem extensão: o ficheiro extra é carregado imediatamente depois do original. Um nome que comece por \\ é obtido da pasta data, p. ex. \\system\\OngoingQuestInfoList_True=\\system\\MyQuests para missões personalizadas.
 
 # MapDebug
-MapDebug.description=Inspeciona o terreno, as texturas, a água, a iluminação e os objetos com o GameControl. Prime Ctrl+Shift+F8 para alternar as camadas do mapa. Começam ocultas.
+MapDebug.description=Inspeciona o terreno, as texturas, a água, a iluminação e os objetos com o GameControl. Prime Ctrl+Shift+F8 para alternar as camadas do mapa. Prime Pause/Break e escolhe MapDebug > Scene Inspector: cada modelo 3D do mapa com a sua caixa delimitadora, posição, tamanho, nós e texturas; Alt+clique num modelo no jogo para o selecionar. Ambos começam ocultos.
 
 # RelaunchOnRestart
 RelaunchOnRestart.description=Quando uma alteração nas Game Settings exige reiniciar (resolução, modo de janela) e carrega em OK, o cliente volta a iniciar-se com os mesmos argumentos em vez de abrir o endereço web de reinício.
