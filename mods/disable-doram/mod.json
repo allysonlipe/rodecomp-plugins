@@ -1,0 +1,11 @@
+{
+  "id": "disable-doram",
+  "name": "Desabilitar Doram",
+  "version": "1.0.0",
+  "description": "Desabilita a opção de raça Doram na tela de criação de personagens.",
+  "compile": {
+    "replace_units": {
+      "Source/UI/Login/UINewMakeCharWnd.cpp": "src/UINewMakeCharWnd.cpp"
+    }
+  }
+}

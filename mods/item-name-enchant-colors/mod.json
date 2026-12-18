@@ -1,0 +1,13 @@
+{
+  "id": "item-name-enchant-colors",
+  "name": "Cores do nome do item por encantamentos",
+  "version": "1.1.0",
+  "description": "Colore o nome do item pela quantidade de encantamentos (options + cards além dos slots): 0 = padrão, 1 = azul, 2 = dourado, 3-4 = roxo. Também lista encantamentos de card slots no tooltip e deixa o texto das linhas branco.",
+  "compile": {
+    "replace_units": {
+      "Source/Contents/Items/ItemNaming.cpp": "src/ItemNaming.cpp",
+      "Source/UI/Acceptance/UIChooseSellBuyWnd.cpp": "src/UIChooseSellBuyWnd.cpp",
+      "Source/UI/Window/WindowOverlay.cpp": "src/WindowOverlay.cpp"
+    }
+  }
+}

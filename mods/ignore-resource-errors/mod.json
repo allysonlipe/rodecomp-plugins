@@ -1,0 +1,11 @@
+{
+  "id": "ignore-resource-errors",
+  "name": "Ignorar erros de recurso",
+  "version": "1.0.0",
+  "description": "Suprime popups de erro de recurso/erro genérico do cliente (ShowErrorDialog), registrando em debug em vez de exibir MessageBox (IgnoreRsrcErr, abrangente).",
+  "compile": {
+    "replace_units": {
+      "Source/Client/Application/ErrorDialog.cpp": "src/ErrorDialog.cpp"
+    }
+  }
+}

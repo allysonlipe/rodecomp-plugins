@@ -1,0 +1,13 @@
+{
+  "id": "fix-hateffect-depth",
+  "name": "Correção da profundidade/oclusão dos hateffects",
+  "version": "0.1.12",
+  "description": "Corrige a profundidade/oclusão de hateffects.",
+  "author": "codex",
+  "compile": {
+    "replace_units": {
+      "Source/Contents/Effects/Particles/EZ2STREffect.cpp": "src/EZ2STREffect.cpp",
+      "Source/Contents/Effects/Particles/Particle.cpp": "src/Particle.cpp"
+    }
+  }
+}

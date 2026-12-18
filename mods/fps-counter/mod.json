@@ -1,0 +1,17 @@
+{
+  "id": "fps-counter",
+  "name": "Contador de FPS",
+  "version": "0.2.0-speculative",
+  "description": "Adiciona um contador de FPS em overlay na tela (atualizado a cada ~0,5s), exibido em um dos cantos da tela.",
+  "config": {
+    "prompt_on_select": "position",
+    "defaults": {
+      "position": "top-left"
+    }
+  },
+  "compile": {
+    "replace_units": {
+      "Source/UI/Window/UIWindowMgr.cpp": "src/UIWindowMgr.cpp"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "restore-icon",
+  "name": "Restaurar ícone do executável",
+  "version": "1.0.0",
+  "description": "Restaura o ícone do cliente: embute o icon.ico como recurso do Windows no Ragexe.exe (ID 123/1) e permite que o ícone seja usado na janela principal, barra de título e barra de tarefas.",
+  "compile": {
+    "extra_link_inputs": [
+      "icon.res"
+    ]
+  }
+}

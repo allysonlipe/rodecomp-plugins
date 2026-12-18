@@ -1,0 +1,11 @@
+{
+  "id": "allow-multiple-instances",
+  "name": "Permitir múltiplas instâncias",
+  "version": "1.0.0",
+  "description": "Permite abrir mais de uma instância do cliente ao mesmo tempo.",
+  "compile": {
+    "replace_units": {
+      "Source/Client/Application/Launcher.cpp": "src/Launcher.cpp"
+    }
+  }
+}

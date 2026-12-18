@@ -1,0 +1,16 @@
+{
+  "id": "custom-icon",
+  "name": "Ícone personalizável do executável",
+  "version": "1.1.0",
+  "description": "Permite definir um ícone personalizado (.ico) para o cliente. Ao ativar o mod no manager, selecione o arquivo .ico; ele será copiado para o mod e, quando possível, o recurso (icon.res) será regenerado para embutir no Ragexe.exe.",
+  "config": {
+    "prompt_on_select": "icon",
+    "file_types": [".ico"],
+    "defaults": {}
+  },
+  "compile": {
+    "extra_link_inputs": [
+      "icon.res"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "read-data-folder-first",
+  "name": "Priorizar pasta data sobre GRF",
+  "version": "1.0.0",
+  "description": "Faz o cliente carregar arquivos soltos da pasta data (disco) com prioridade acima dos arquivos dentro das GRFs/arquivos. Útil para testes e customizações sem repack.",
+  "compile": {
+    "replace_units": {
+      "Source/Archive/PakRegistry.cpp": "src/PakRegistry.cpp"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "remove-premium-service",
+  "name": "Remover texto de serviço premium",
+  "version": "1.0.0",
+  "description": "Remove/desativa a exibição do texto de serviço premium aplicando o patch binário equivalente (quando o padrão estiver presente no executável).",
+  "binary_patches": [
+    "bin/0001_remove_premium_service.py"
+  ]
+}

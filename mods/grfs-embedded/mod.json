@@ -1,0 +1,11 @@
+{
+  "id": "grfs-embedded",
+  "name": "GRFs embutidos (lista fixa)",
+  "version": "1.0.0",
+  "description": "Carrega uma lista fixa de GRFs embutida no executável (substitui a leitura de DATA.INI).",
+  "compile": {
+    "replace_units": {
+      "Source/Client/Application/Launcher.cpp": "src/Launcher.cpp"
+    }
+  }
+}

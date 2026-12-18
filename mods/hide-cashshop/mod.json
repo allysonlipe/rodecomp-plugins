@@ -1,0 +1,11 @@
+{
+  "id": "hide-cashshop",
+  "name": "Ocultar Cash Shop",
+  "version": "1.0.0",
+  "description": "Desativa a abertura/uso da janela de Cash Shop: bloqueia criação/abertura da janela, desativa o atalho e oculta o ícone de acesso.",
+  "compile": {
+    "replace_units": {
+      "Source/UI/Window/UIWindowMgr.cpp": "src/UIWindowMgr.cpp"
+    }
+  }
+}

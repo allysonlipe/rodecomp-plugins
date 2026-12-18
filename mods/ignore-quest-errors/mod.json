@@ -1,0 +1,14 @@
+{
+  "id": "ignore-quest-errors",
+  "name": "Ignorar erros de quest",
+  "version": "1.0.0",
+  "description": "Suprime popups de erro de quest não encontrada (ex.: \"Not found Quest Info\"), registrando em debug em vez de exibir MessageBox/confirmação (IgnoreQuestErr).",
+  "compile": {
+    "replace_units": {
+      "Source/UI/Quest/UIOngoingQuestInfo.cpp": "src/UIOngoingQuestInfo.cpp",
+      "Source/UI/Quest/UIRecommendedQuestInfo.cpp": "src/UIRecommendedQuestInfo.cpp",
+      "Source/UI/Quest/UIRenewQuestUI.cpp": "src/UIRenewQuestUI.cpp",
+      "Source/UI/Quest/UIRenewQuestWnd.cpp": "src/UIRenewQuestWnd.cpp"
+    }
+  }
+}

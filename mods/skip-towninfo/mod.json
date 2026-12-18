@@ -1,0 +1,11 @@
+{
+  "id": "skip-towninfo",
+  "name": "Ignorar TownInfo.lub",
+  "version": "1.0.0",
+  "description": "Ignora o carregamento do script TownInfo.lub (CTownInfoMgr::LoadScript retorna sucesso sem carregar), evitando erros por arquivo ausente (SkipTownInfo).",
+  "compile": {
+    "replace_units": {
+      "Source/Contents/Map/TownInfoMgr.cpp": "src/TownInfoMgr.cpp"
+    }
+  }
+}

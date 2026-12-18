@@ -1,0 +1,11 @@
+{
+  "id": "equip-properties-tabs-wide",
+  "name": "Equip Properties - abas largas horizontais",
+  "version": "1.0.0",
+  "description": "Porte do patch EquipPropTextTabsWide2026 do WARP: rótulos das abas via MSI_EQUIPMENT_PROPERTIES_TAB0..7, abas de 70 px com texto horizontal e layout da lista deslocado 52 px.",
+  "compile": {
+    "replace_units": {
+      "Source/UI/Items/UIEquipmentPropertiesWnd.cpp": "src/UIEquipmentPropertiesWnd.cpp"
+    }
+  }
+}

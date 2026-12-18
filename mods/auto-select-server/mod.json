@@ -1,0 +1,12 @@
+{
+  "id": "auto-select-server",
+  "name": "Pular seleção de servidor",
+  "version": "0.1.0",
+  "description": "Seleciona o servidor automaticamente levando para a seleção de personagens quando existir apenas 1 servidor na lista.",
+  "author": "codex",
+  "compile": {
+    "replace_units": {
+      "Source/Client/Mode/LoginMode.cpp": "src/LoginMode.cpp"
+    }
+  }
+}

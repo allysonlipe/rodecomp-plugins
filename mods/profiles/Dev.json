@@ -1,0 +1,54 @@
+﻿{
+    "enabled":  [
+                    "allow-multiple-instances",
+                    "allow-space-in-guild-name",
+                    "auto-mute",
+                    "auto-select-server",
+                    "custom-window-title",
+                    "dynamic-login",
+                    "enable-44khz-audio",
+                    "enable-costume-auras",
+                    "enable-sysmenu",
+                    "fix-card-insertion",
+                    "fix-hateffect-depth",
+                    "fix-skill-window-fps",
+                    "fps-counter",
+                    "ignore-entryqueue-errors",
+                    "ignore-lua-errors",
+                    "ignore-palette-errors",
+                    "ignore-quest-errors",
+                    "ignore-resource-errors",
+                    "item-visual-fallback",
+                    "no-gm-sprite-visual",
+                    "no-gravity-images",
+                    "npc-dialog-lock",
+                    "read-data-folder-first",
+                    "remove-premium-service",
+                    "restore-icon",
+                    "screenshot-hq-png",
+                    "select-char-animations",
+                    "skill-aoe-cells",
+                    "zoom-max",
+                    "mapinfo-systemen",
+                    "status-labels-msgstring",
+                    "skill-hover-describe",
+                    "item-name-enchant-colors",
+                    "equip-properties-tabs-wide",
+                    "chat-no-repeat-limit",
+                    "quest-ui-bottom-fit"
+                ],
+    "options":  {
+                    "custom-icon":  {
+
+                                    },
+                    "custom-window-title":  {
+                                                "title":  "RoDecomp"
+                                            },
+                    "fps-counter":  {
+                                        "position":  "bottom-right"
+                                    },
+                    "skill-aoe-cells":  {
+                                            "color":  "blue"
+                                        }
+                }
+}

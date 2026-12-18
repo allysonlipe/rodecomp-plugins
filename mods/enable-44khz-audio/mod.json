@@ -1,0 +1,11 @@
+{
+  "id": "enable-44khz-audio",
+  "name": "Áudio em 44.1 kHz",
+  "version": "1.0.0",
+  "description": "Força a taxa de amostragem de áudio digital para 44.1 kHz.",
+  "compile": {
+    "replace_units": {
+      "Source/Contents/Sound/SoundMgr.cpp": "src/SoundMgr.cpp"
+    }
+  }
+}

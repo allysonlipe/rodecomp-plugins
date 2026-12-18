@@ -1,0 +1,9 @@
+{
+  "id": "no-gravity-images",
+  "name": "Remover imagens/ads da Gravity",
+  "version": "1.0.0",
+  "description": "Remove as imagens de propaganda (T_*.tga) e o logo da Gravity (T_R%d.tga / T_GameGrade.tga) neutralizando as referências de textura no executável, quando presentes.",
+  "binary_patches": [
+    "bin/0001_no_gravity_images.py"
+  ]
+}

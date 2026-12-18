@@ -1,0 +1,11 @@
+{
+  "id": "high-cam-angle",
+  "name": "Ângulo de câmera alto",
+  "version": "1.0.0",
+  "description": "Ajusta a inclinação da câmera para um ângulo mais alto (HighCamAngle), alterando o pitch padrão/faixas em InitializeCamera.",
+  "compile": {
+    "replace_units": {
+      "Source/Client/Mode/GameMode.cpp": "src/GameMode.cpp"
+    }
+  }
+}

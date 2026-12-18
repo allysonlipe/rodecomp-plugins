@@ -1,0 +1,11 @@
+{
+  "id": "auto-mute",
+  "name": "Silenciar música ao perder foco",
+  "version": "1.0.0",
+  "description": "Pausa o áudio da música do jogo quando a janela perde o foco e retoma quando volta a ficar ativa.",
+  "compile": {
+    "replace_units": {
+      "Source/Client/Application/ApplicationActivation.cpp": "src/ApplicationActivation.cpp"
+    }
+  }
+}

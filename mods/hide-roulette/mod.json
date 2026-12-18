@@ -1,0 +1,11 @@
+{
+  "id": "hide-roulette",
+  "name": "Ocultar Roleta da Sorte",
+  "version": "1.0.0",
+  "description": "Desativa a abertura/uso da Roleta da Sorte: bloqueia a criação/abertura da janela e oculta o botão de acesso.",
+  "compile": {
+    "replace_units": {
+      "Source/UI/Window/UIWindowMgr.cpp": "src/UIWindowMgr.cpp"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "normal-to-high-priority",
+  "name": "Prioridade: Normal para Alta",
+  "version": "1.0.0",
+  "description": "Define a prioridade do processo como Alta ao iniciar (equivalente ao ajuste Normal→Alta), aplicando SetPriorityClass(HIGH_PRIORITY_CLASS) no startup.",
+  "compile": {
+    "replace_units": {
+      "Source/Client/Application/Launcher.cpp": "src/Launcher.cpp",
+      "Source/Client/Application/ApplicationActivation.cpp": "src/ApplicationActivation.cpp"
+    }
+  }
+}

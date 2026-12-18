@@ -1,0 +1,11 @@
+{
+  "id": "enable-costume-auras",
+  "name": "Auras de costume",
+  "version": "0.1.8",
+  "description": "Implementa efeitos de aura visuais 1325-1335 (modelo anel/sparkle, variante 99) e 1336-1346 (modelo bolhas/choques estilo aura 160). É necessário possuir os arquivos de textura na GRF.",
+  "compile": {
+    "replace_units": {
+      "Source/Contents/Effects/Core/EffectLists.cpp": "src/EffectLists.cpp"
+    }
+  }
+}

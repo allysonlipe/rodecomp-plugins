@@ -1,0 +1,11 @@
+{
+  "id": "no-earthquake",
+  "name": "Sem tremor de tela (Earthquake)",
+  "version": "1.0.0",
+  "description": "Desabilita efeitos de tremor/quake da câmera (NoEarthQuake), ignorando mensagens de quake e configuração de amplitude.",
+  "compile": {
+    "replace_units": {
+      "Source/Client/Mode/GameMode.cpp": "src/GameMode.cpp"
+    }
+  }
+}

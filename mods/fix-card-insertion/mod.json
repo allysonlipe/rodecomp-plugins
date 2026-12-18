@@ -1,0 +1,11 @@
+{
+  "id": "fix-card-insertion",
+  "name": "Corrigir inserção de cartas em itens",
+  "version": "1.0.0",
+  "description": "Corrige a ordem dos campos no pacote CZ_REQ_ITEMCOMPOSITION (0x17C). O cliente recompilado enviava <equip index>.W <card index>.W, mas o rAthena espera <card index>.W <equip index>.W, fazendo a inserção falhar silenciosamente. Inverte os dois argumentos antes de montar o pacote. Somente cliente; sem pacote customizado.",
+  "compile": {
+    "replace_units": {
+      "Source/Client/Mode/GameMode.cpp": "src/GameMode.cpp"
+    }
+  }
+}

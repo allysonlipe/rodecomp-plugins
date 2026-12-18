@@ -1,0 +1,11 @@
+{
+  "id": "ignore-entryqueue-errors",
+  "name": "Ignorar erros de fila de entrada",
+  "version": "1.0.0",
+  "description": "Suprime popups de falha ao carregar dados de EntryQueue (xls/bex/chaves duplicadas), registrando em debug em vez de exibir MessageBox (IgnoreEntryQueueErr).",
+  "compile": {
+    "replace_units": {
+      "Source/Contents/Tables/TableMng.cpp": "src/TableMng.cpp"
+    }
+  }
+}

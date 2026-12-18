@@ -1,0 +1,13 @@
+{
+  "id": "quest-ui-bottom-fit",
+  "name": "Quest UI - botoes Fechar ajustados",
+  "version": "1.2.0",
+  "description": "Ajusta os botoes Fechar (58x20) da janela de quests e das janelas de detalhe (ongoing/recommended), reposicionando-os para caber sem corte. A janela principal ancora dinamicamente pela area de clip.",
+  "compile": {
+    "replace_units": {
+      "Source/UI/Quest/UIRenewQuestUI.cpp": "src/UIRenewQuestUI.cpp",
+      "Source/UI/Quest/UIOngoingQuestInfo.cpp": "src/UIOngoingQuestInfo.cpp",
+      "Source/UI/Quest/UIRecommendedQuestInfo.cpp": "src/UIRecommendedQuestInfo.cpp"
+    }
+  }
+}

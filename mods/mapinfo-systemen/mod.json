@@ -1,0 +1,11 @@
+{
+  "id": "mapinfo-systemen",
+  "name": "MapInfo do SystemEN",
+  "version": "1.0.0",
+  "description": "Carrega os nomes de mapa do SystemEN\\mapInfo.lub (tradução EN) em vez do System\\mapInfo_true.lub (coreano compilado). Equivale ao patch do WARP que redireciona System -> SystemEN.",
+  "compile": {
+    "replace_units": {
+      "Source/Contents/Map/MapInfoMgr.cpp": "src/MapInfoMgr.cpp"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "dynamic-login",
+  "name": "Login dinâmico",
+  "version": "0.1.1",
+  "description": "Permite usar um único executável para login normal e login automático via launcher usando o fluxo/pacote de login antigo (0x64). Login normal: iniciar o executável sem argumentos de login para exibir a janela de login. Login via launcher: iniciar o executável com credenciais no formato -t:<conta> <senha> [<sexo> <servidor>] (sexo e servidor são opcionais; se omitidos, o cliente usa padrões internos). Exemplos: Ragexe.exe -t:usuario senha | Ragexe.exe -t:usuario senha M Server.",
+  "compile": {
+    "replace_units": {
+      "Source/Client/Application/Launcher.cpp": "src/Launcher.cpp",
+      "Source/Client/Mode/LoginMode.cpp": "src/LoginMode.cpp"
+    }
+  }
+}

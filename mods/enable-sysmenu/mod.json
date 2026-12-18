@@ -1,0 +1,12 @@
+{
+  "id": "enable-sysmenu",
+  "name": "Habilitar menu de sistema da janela",
+  "version": "1.1.0",
+  "description": "Habilita os controles do menu de sistema na barra de título em modo janela: Minimizar, Maximizar/Redimensionar.",
+  "compile": {
+    "replace_units": {
+      "Source/Client/Application/Launcher.cpp": "src/Launcher.cpp",
+      "Source/Client/Application/ApplicationWindow.cpp": "src/ApplicationWindow.cpp"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "screenshot-hq-png",
+  "name": "Capturas de tela em PNG de alta qualidade",
+  "version": "1.0.0",
+  "description": "Salva as capturas de tela em PNG sem perda de compressão (em vez de JPG), usando o backbuffer completo na maior resolução renderizada. Opcionalmente amplia a imagem por um fator inteiro sem interpolação, evitando borrão. Configurável via screenshot_hq.ini na pasta do cliente.",
+  "config": {
+    "defaults": {}
+  },
+  "compile": {
+    "replace_units": {
+      "Source/Render/DX9/ScreenshotDX9.cpp": "src/ScreenshotDX9.cpp",
+      "Source/Client/Mode/ModeScreenshot.cpp": "src/ModeScreenshot.cpp"
+    }
+  }
+}

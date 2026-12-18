@@ -1,0 +1,11 @@
+{
+  "id": "select-char-animations",
+  "name": "Animações na seleção de personagens",
+  "version": "1.0.0",
+  "description": "Personagens aparecem sentados na tela de seleção. Ao escolher um personagem, ele levanta, executa uma vez a animação de ataque comum e permanece em combate ocioso, enquanto os demais voltam à pose sentada. Não cria arquivos no cliente.",
+  "compile": {
+    "replace_units": {
+      "Source/UI/Login/UINewSelectCharWnd.cpp": "src/UINewSelectCharWnd.cpp"
+    }
+  }
+}

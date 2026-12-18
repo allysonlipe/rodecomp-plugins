@@ -1,0 +1,29 @@
+{
+  "id": "skill-aoe-cells",
+  "name": "Prévia da área de efeito de habilidades",
+  "version": "2.0.0",
+  "description": "Marca no mapa as células reais da área de efeito da habilidade selecionada. Usa as unidades enviadas pelo servidor e, quando o servidor rAthena receptor do pacote 0x0B81 está instalado, recebe as células sorteadas antes dos impactos, inclusive em Chuva de Meteoros. Para o resto usa a tabela de formatos gerada por mods/skill-aoe-cells/tools/gen_shape_table.py. O liga-desliga fica em Configurações do Jogo > Gráficos; a cor é escolhida no gerenciador. Não cria arquivos no cliente.",
+  "config": {
+    "prompt_on_select": "color",
+    "defaults": {
+      "color": "red"
+    }
+  },
+  "compile": {
+    "extra_include_dirs": ["src"],
+    "add_units": [
+      {
+        "unit": "Source/Mods/SkillAoeCells/AoeShapeTracker.cpp",
+        "file": "src/AoeShapeTracker.cpp",
+        "shape_of": "Source/Client/Mode/GameModeHandlers.cpp"
+      }
+    ],
+    "replace_units": {
+      "Source/UI/GameSettings/GameSettingsUI.cpp": "src/GameSettingsUI.cpp",
+      "Source/Client/Mode/GameModeHandlers.cpp": "src/GameModeHandlers.cpp",
+      "Source/Client/Mode/GameModePackets.cpp": "src/GameModePackets.cpp",
+      "Source/Network/Packets/PacketLengths.cpp": "src/PacketLengths.cpp",
+      "Source/Contents/World/WorldModelView.cpp": "src/WorldModelView.cpp"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ignore-lua-errors",
+  "name": "Ignorar erros de Lua",
+  "version": "1.0.0",
+  "description": "Suprime popups de erro Lua em pontos principais (scripts/instâncias Lua e carregamentos de HatEffectInfo), registrando em debug em vez de exibir MessageBox (IgnoreLuaErr, parcial/source-level).",
+  "compile": {
+    "replace_units": {
+      "Source/Script/LuaScript.cpp": "src/LuaScript.cpp",
+      "Source/Script/LuaInstance.cpp": "src/LuaInstance.cpp",
+      "Source/Client/Session/Session.cpp": "src/Session.cpp"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "no-bgm-audio",
+  "name": "Desativar áudio BGM",
+  "version": "1.0.0",
+  "description": "Desativa o carregamento/reprodução de BGM neutralizando referências de 'mp3NameTable.txt' e 'bgm\\01.mp3' no executável, quando presentes.",
+  "binary_patches": [
+    "bin/0001_no_bgm_audio.py"
+  ]
+}

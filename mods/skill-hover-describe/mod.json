@@ -1,0 +1,11 @@
+{
+  "id": "skill-hover-describe",
+  "name": "Descrição de habilidade no hover",
+  "version": "1.0.0",
+  "description": "Ao passar o mouse sobre uma habilidade na janela de skills, abre/atualiza o painel de descrição (o mesmo do botão direito), reposicionado ao lado do cursor. Fecha ao sair da área de skills; o botão direito continua funcionando.",
+  "compile": {
+    "replace_units": {
+      "Source/UI/Skill/UINewSkillListWnd.cpp": "src/UINewSkillListWnd.cpp"
+    }
+  }
+}

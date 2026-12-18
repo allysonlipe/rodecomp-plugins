@@ -1,0 +1,11 @@
+{
+  "id": "use-mini-title",
+  "name": "Usar barra de título miniatura",
+  "version": "1.0.0",
+  "description": "Usa uma barra de título miniatura (tool window) para a janela principal do cliente, aplicando WS_EX_TOOLWINDOW no estilo estendido.",
+  "compile": {
+    "replace_units": {
+      "Source/Client/Application/Launcher.cpp": "src/Launcher.cpp"
+    }
+  }
+}

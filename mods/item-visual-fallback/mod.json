@@ -1,0 +1,13 @@
+{
+  "id": "item-visual-fallback",
+  "name": "Fallback de visuais de item ausentes",
+  "version": "1.0.0",
+  "description": "Quando sprite, animacao ou icone de um item nao existe no GRF, o cliente usa os placeholders oficiais (사과 / am_berserkpitcher) em vez de exibir popup, spamar 'Resource File Loading fail' no chat e desreferenciar um recurso nulo. Itens sem descricao tambem deixam de gerar o caminho (null).bmp.",
+  "compile": {
+    "replace_units": {
+      "Source/Resource/ResourceMgr.cpp": "src/ResourceMgr.cpp",
+      "Source/Contents/Items/ItemDescription.cpp": "src/ItemDescription.cpp",
+      "Source/UI/Shop/ItemDrawing.cpp": "src/ItemDrawing.cpp"
+    }
+  }
+}

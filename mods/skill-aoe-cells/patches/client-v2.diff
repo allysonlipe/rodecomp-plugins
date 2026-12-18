@@ -1,0 +1,631 @@
+diff --git a/mods/skill-aoe-cells/README.md b/mods/skill-aoe-cells/README.md
+index 11ee7c4..44bfd48 100644
+--- a/mods/skill-aoe-cells/README.md
++++ b/mods/skill-aoe-cells/README.md
+@@ -21,7 +21,7 @@ A prévia usa três camadas, em ordem de precisão:
+ 
+ Não há leitura ou escrita de disco em tempo de execução, nem chamada Lua por frame: a tabela é compilada dentro do exe e as células capturadas ficam em memória (no máximo 512, expirando após 15 segundos).
+ 
+-A cor é uma constante compilada no código do mod, configurada pelo gerenciador e persistida somente no perfil do gerenciador. O desenho é feito em `CView::Render()`, imediatamente após as marcações de célula nativas, com `GroundGeometry::DrawGrid()` — funciona em DX7 e DX9.
++A cor é uma constante compilada no código do mod, configurada pelo gerenciador e persistida somente no perfil do gerenciador. O desenho é feito em `CView::Render()`, imediatamente após as marcações de célula nativas: cada célula recebe um quad reduzido (16% de margem em cada lado) com a textura `grid.tga`, formando um contorno interno separado por célula — funciona em DX7 e DX9.
+ 
+ ### Sobre `gen_shape_table.py`
+ 
+@@ -37,9 +37,19 @@ python mods/skill-aoe-cells/tools/gen_shape_table.py
+ 
+ Depois recompile o cliente pelo gerenciador. Se o servidor estiver em modo pré-RE, edite a constante `SERVER_DB` no script para apontar para `db/pre-re/skill_db.yml` antes de rodar.
+ 
++## Prévia exata (v2)
++
++O cliente registra o pacote variável `0x0B81` (`ZC_SKILL_AOE_PREVIEW`). O servidor envia o `castId`, o dono, a skill, o nível, o raio da área de impacto (`Unit.Range`) e a lista de meteoritos com `(x, y, delay)`. O cliente guarda até 8 conjurações, com no máximo 255 impactos cada, e desenha a área completa (7×7 em Chuva de Meteoros) de cada meteorito 1200 ms **antes** da queda, mantendo-a visível até 1,5 s depois. O desenho acontece mesmo sem skill selecionada ou com o mouse fora do alvo, e usa o contorno interno de cada célula com a cor configurada no gerenciador.
++
++O patch do servidor está em `patches/rathena-v2.diff`. Ele é opcional: sem ele o mod permanece funcional com captura de skill units e tabela de formatos. A v2 também passa a capturar `ZC_SKILL_ENTRY3`, `ZC_SKILL_ENTRY4` e `ZC_SKILL_ENTRY5`, lê o nível correto em `ZC_SKILL_ENTRY5` (o byte de `level`, não o de `flags`) e descarta capturas antigas quando a skill selecionada muda.
++
++O hook cobre `WZ_METEOR`, `SU_CN_METEOR`/`SU_CN_METEOR2`, `NPC_RAINOFMETEOR`, `AG_VIOLENT_QUAKE`/`AG_VIOLENT_QUAKE_ATK` e `AG_ALL_BLOOM`/`AG_ALL_BLOOM_ATK`/`AG_ALL_BLOOM_ATK2`. `GN_CRAZYWEED_ATK` usa timers em vez de skill units e fica fora deste preview.
++
+ ## Limitações
+ 
+-- As células sorteadas por habilidades como Chuva de Meteoros só existem no servidor depois que a conjuração termina. Antes disso, a prévia mostra a região candidata (7×7 para Meteor Storm), não os impactos individuais. Um preview exato *antes* da conjuração exigiria um packet novo no servidor.
++- A prévia exata de habilidades aleatórias depende do patch do servidor em `patches/rathena-v2.diff`. Sem ele, continua valendo a limitação antiga: só a região candidata (7×7 em Chuva de Meteoros) aparece enquanto se aponta, e as células exatas aparecem quando o servidor cria as skill units.
++- Mesmo com o patch, o servidor só conhece o sorteio depois que `CZ_USE_SKILL` chega. A área de cada meteorito aparece 1200 ms antes da queda, sincronizada pelo `delay` enviado; não é possível mostrá-la enquanto o jogador ainda está apenas apontando sem mudar a regra de sorteio do servidor.
++- Habilidades com área que avança em uma direção (`map_foreachindir`, marcadas como `kBand` na tabela) desenham a área de forma acumulativa: a largura cresce do jogador até o alvo.
+ - A tabela cobre o DB **RE** deste checkout. Se o servidor estiver em modo pré-RE, rode o gerador apontando para `db/pre-re/skill_db.yml`.
+ - O filtro de linha de visão (`path_search`) e o bloqueio por parede do servidor não são reproduzidos; o plugin desenha a geometria nominal.
+ - A validação final do acerto é sempre do servidor; o plugin é apenas uma prévia visual.
+diff --git a/new/mods/skill-aoe-cells/SPLASH_AREAS.md b/mods/skill-aoe-cells/SPLASH_AREAS.md
+new file mode 100644
+index 0000000..338df45
+--- /dev/null
++++ b/mods/skill-aoe-cells/SPLASH_AREAS.md
+@@ -0,0 +1,76 @@
++# Áreas de efeito (SplashArea) — rAthena RE
++
++Confirmado diretamente de `db/re/skill_db.yml`.
++
++## Convenção
++
++- `Area` no DB é o **raio** da área quadrada.
++- Lado do quadrado = `2 * Area + 1`.
++- Exemplo: `Area: 3` → 7×7 células.
++
++## Distribuição
++
++| Raio (Area) | Lado | Qtd de skills |
++|---|---|---|
++| -1, 4, 5, 6, 7 | -1, 9, 11, 13, 15 | 1 |
++| -1, 3, 4, 5, 6 | -1, 7, 9, 11, 13 | 1 |
++| 0, 1, 2, 3 | 1, 3, 5, 7 | 1 |
++| 1 | 3 | 1 |
++| 1, 2 | 3, 5 | 21 |
++| 1, 2, 3 | 3, 5, 7 | 43 |
++| 1, 2, 3, 4 | 3, 5, 7, 9 | 10 |
++| 1, 2, 3, 4, 5 | 3, 5, 7, 9, 11 | 7 |
++| 2 | 5 | 4 |
++| 2, 4 | 5, 9 | 1 |
++| 2, 3 | 5, 7 | 37 |
++| 2, 12 | 5, 25 | 1 |
++| 2, 3, 4 | 5, 7, 9 | 22 |
++| 2, 3, 4, 5 | 5, 7, 9, 11 | 1 |
++| 2, 5, 8, 11, 14 | 5, 11, 17, 23, 29 | 20 |
++| 2, 3, 4, 5, 6 | 5, 7, 9, 11, 13 | 5 |
++| 3 | 7 | 6 |
++| 3, 16 | 7, 33 | 1 |
++| 3, 5 | 7, 11 | 1 |
++| 3, 4 | 7, 9 | 8 |
++| 3, 4, 5 | 7, 9, 11 | 6 |
++| 3, 7, 15 | 7, 15, 31 | 3 |
++| 3, 4, 5, 6 | 7, 9, 11, 13 | 2 |
++| 3, 5, 7, 11, 13 | 7, 11, 15, 23, 27 | 1 |
++| 3, 5, 7, 9, 11 | 7, 11, 15, 19, 23 | 1 |
++| 3, 4, 5, 6, 7 | 7, 9, 11, 13, 15 | 3 |
++| 4 | 9 | 1 |
++| 4, 5 | 9, 11 | 3 |
++| 4, 5, 6 | 9, 11, 13 | 2 |
++| 4, 5, 6, 7, 8 | 9, 11, 13, 15, 17 | 1 |
++| 5 | 11 | 1 |
++| 5, 6 | 11, 13 | 2 |
++| 5, 6, 7 | 11, 13, 15 | 7 |
++| 5, 8, 11, 13 | 11, 17, 23, 27 | 1 |
++| 5, 7, 9, 11, 13 | 11, 15, 19, 23, 27 | 3 |
++| 5, 6, 7, 8, 9 | 11, 13, 15, 17, 19 | 5 |
++| 6 | 13 | 1 |
++| 7, 15 | 15, 31 | 1 |
++| 7, 8, 9, 10, 11 | 15, 17, 19, 21, 23 | 8 |
++| 9, 10, 11, 12, 13 | 19, 21, 23, 25, 27 | 1 |
++
++## Skills com preview customizado
++
++| Skill | Id | SplashArea (raio) | Unit.Range | Área desenhada |
++|---|---|---|---|---|
++| WZ_METEOR | 83 | 3, 16 | 3 | 7, 33 células |
++| SU_CN_METEOR | 5028 | - | 3 | - células |
++| SU_CN_METEOR2 | 5042 | - | 3 | - células |
++| NPC_RAINOFMETEOR | 769 | 1, 2, 3, 4, 5 | 3 | 3, 5, 7, 9, 11 células |
++| AG_VIOLENT_QUAKE | 5218 | 3, 4 | L1=3, L2=3, L3=4, L4=4, L5=4 | 7, 9 células |
++| AG_VIOLENT_QUAKE_ATK | 5219 | - | 3 | h, e, r, d, a, d, o,  , d, o,  , p, a, i células |
++| AG_ALL_BLOOM | 5222 | 3, 4 | L1=3, L2=3, L3=4, L4=4, L5=4 | 7, 9 células |
++| AG_ALL_BLOOM_ATK | 5223 | - | 3 | h, e, r, d, a, d, o,  , d, o,  , p, a, i células |
++| AG_ALL_BLOOM_ATK2 | 5224 | - | L1=3, L2=3, L3=4, L4=4, L5=4 | h, e, r, d, a, d, o,  , d, o,  , p, a, i células |
++
++## Notas
++
++- O servidor envia `Unit.Range` da skill **pai** no packet `0x0B81`.
++- Chuva de Meteoros: `Unit.Range = 3` → cada impacto desenha 7×7.
++- Abalo Sísmico: `Unit.Range = 3` (níveis 1–2) ou `4` (níveis 3–5) → 7×7 ou 9×9.
++- `SplashArea` define onde as coordenadas são sorteadas; `Unit.Range` define o tamanho da área de dano de cada impacto.
++- `GN_CRAZYWEED_ATK` usa timers, não skill units, e fica fora do preview.
+diff --git a/mods/skill-aoe-cells/mod.json b/mods/skill-aoe-cells/mod.json
+index 7ac766b..8e37614 100644
+--- a/mods/skill-aoe-cells/mod.json
++++ b/mods/skill-aoe-cells/mod.json
+@@ -1,8 +1,8 @@
+ {
+   "id": "skill-aoe-cells",
+   "name": "Prévia da área de efeito de habilidades",
+-  "version": "1.2.0",
+-  "description": "Marca no mapa as células reais da área de efeito da habilidade selecionada. Usa as unidades enviadas pelo servidor quando existem e uma tabela de formatos do rAthena quando não. A tabela é gerada por mods/skill-aoe-cells/tools/gen_shape_table.py a partir de db/re/skill_db.yml e do código dos skills: rode 'python mods/skill-aoe-cells/tools/gen_shape_table.py' na raiz do projeto após atualizar o servidor, para registrar novos skills e formatos. O liga-desliga fica em Configurações do Jogo > Gráficos; a cor é escolhida no gerenciador. Não cria arquivos no cliente.",
++  "version": "2.0.0",
++  "description": "Marca no mapa as células reais da área de efeito da habilidade selecionada. Usa as unidades enviadas pelo servidor e, quando o servidor rAthena receptor do pacote 0x0B81 está instalado, recebe as células sorteadas antes dos impactos, inclusive em Chuva de Meteoros. Para o resto usa a tabela de formatos gerada por mods/skill-aoe-cells/tools/gen_shape_table.py. O liga-desliga fica em Configurações do Jogo > Gráficos; a cor é escolhida no gerenciador. Não cria arquivos no cliente.",
+   "config": {
+     "prompt_on_select": "color",
+     "defaults": {
+@@ -21,6 +21,8 @@
+     "replace_units": {
+       "Source/UI/GameSettings/GameSettingsUI.cpp": "src/GameSettingsUI.cpp",
+       "Source/Client/Mode/GameModeHandlers.cpp": "src/GameModeHandlers.cpp",
++      "Source/Client/Mode/GameModePackets.cpp": "src/GameModePackets.cpp",
++      "Source/Network/Packets/PacketLengths.cpp": "src/PacketLengths.cpp",
+       "Source/Contents/World/WorldModelView.cpp": "src/WorldModelView.cpp"
+     }
+   }
+diff --git a/mods/skill-aoe-cells/src/AoeShapeTracker.cpp b/mods/skill-aoe-cells/src/AoeShapeTracker.cpp
+index cab2273..adb59be 100644
+--- a/mods/skill-aoe-cells/src/AoeShapeTracker.cpp
++++ b/mods/skill-aoe-cells/src/AoeShapeTracker.cpp
+@@ -9,6 +9,7 @@
+ #include <windows.h>
+ 
+ #include <algorithm>
++#include <cstddef>
+ #include <cstdint>
+ 
+ namespace {
+@@ -20,18 +21,41 @@ struct GroundSkillRecord {
+   std::int16_t x;
+   std::int16_t y;
+   int type;
+-  signed char range;
++  signed char level;
+   unsigned char visible;
+-  unsigned char skillLevel;
++  unsigned char flags;
+ };
+ 
++struct PreviewPacketCell {
++  std::int16_t x;
++  std::int16_t y;
++  std::uint16_t delay;
++};
++
++struct PreviewPacket {
++  std::int16_t id;
++  std::int16_t length;
++  std::uint32_t castId;
++  std::uint32_t owner;
++  std::int16_t skillId;
++  std::uint16_t range;
++  unsigned char level;
++  unsigned char count;
++  std::int16_t centerX;
++  std::int16_t centerY;
++  PreviewPacketCell cells[1];
++};
++
++static_assert(offsetof(PreviewPacket, cells) == 22);
++static_assert(sizeof(PreviewPacket) == 28);
++static_assert(sizeof(PreviewPacketCell) == 6);
++
+ struct CapturedCell {
+   std::uint32_t owner;
+   int skillId;
+   int skillLevel;
+   std::int16_t column;
+   std::int16_t row;
+-  int range;
+   std::uint32_t tick;
+ };
+ 
+@@ -42,6 +66,32 @@ int g_capturedCount = 0;
+ int g_capturedSkill = -1;
+ int g_capturedLevel = -1;
+ 
++const int kMaxPreviews = 8;
++const int kMaxPreviewCells = 255;
++const std::uint32_t kImpactLead = 1200;
++const std::uint32_t kImpactLifetime = 1500;
++int g_previewSlot = 0;
++int g_lastSkillId = -1;
++int g_lastSkillLevel = -1;
++
++struct PreviewGroup {
++  std::uint32_t castId;
++  std::uint32_t owner;
++  int skillId;
++  int skillLevel;
++  int range;
++  std::int16_t centerX;
++  std::int16_t centerY;
++  int count;
++  int maxDelay;
++  std::uint32_t tick;
++  std::int16_t x[kMaxPreviewCells];
++  std::int16_t y[kMaxPreviewCells];
++  std::uint16_t delay[kMaxPreviewCells];
++};
++
++PreviewGroup g_previews[kMaxPreviews];
++
+ int Sign(int value) {
+   if (value > 0) {
+     return 1;
+@@ -184,23 +234,15 @@ void EmitBand(int centerX, int centerY, int playerX, int playerY, int radius, in
+   if (length > 0 && steps > length) {
+     steps = length;
+   }
+-  if (stepX == 0 || stepY == 0) {
+-    for (int step = 0; step <= steps; ++step) {
+-      for (int offset = -radius; offset <= radius; ++offset) {
+-        if (stepX != 0) {
+-          emit(context, playerX + stepX * step, playerY + offset);
+-        } else {
+-          emit(context, playerX + offset, playerY + stepY * step);
+-        }
+-      }
+-    }
++  if (steps == 0) {
++    EmitSquare(centerX, centerY, radius, context, emit);
+     return;
+   }
+   for (int step = 0; step <= steps; ++step) {
+-    for (int offset = -radius; offset <= radius; ++offset) {
+-      emit(context, playerX + stepX * step + offset, playerY + stepY * step);
+-      emit(context, playerX + stepX * step, playerY + stepY * step + offset);
+-    }
++    const int stepRadius = radius * step / steps;
++    const int x = playerX + stepX * step;
++    const int y = playerY + stepY * step;
++    EmitSquare(x, y, stepRadius, context, emit);
+   }
+ }
+ 
+@@ -217,31 +259,117 @@ void EmitLayout(int layoutId, int centerX, int centerY, void* context, SkillAoeC
+ }
+ 
+ namespace SkillAoeCells {
+-void CaptureGroundSkill(const unsigned char* record) {
+-  const GroundSkillRecord& packet = *reinterpret_cast<const GroundSkillRecord*>(record);
++void CaptureGroundSkillAt(std::uint32_t owner, std::int16_t x, std::int16_t y, int level) {
+   CGameMode* mode = g_modeMgr.GetGameMode();
+-  if (!mode || packet.owner != g_session.m_aid || mode->skillId <= 0) {
++  if (!mode || owner != g_session.m_aid || mode->skillId <= 0) {
+     return;
+   }
+-  if (g_capturedSkill != mode->skillId || g_capturedLevel != mode->skillUseLevel) {
++  if (level <= 0) {
++    level = mode->skillUseLevel;
++  }
++  if (g_capturedSkill != mode->skillId || g_capturedLevel != level) {
+     g_capturedCount = 0;
+     g_capturedSkill = mode->skillId;
+-    g_capturedLevel = mode->skillUseLevel;
++    g_capturedLevel = level;
+   }
+   if (g_capturedCount >= kMaxCapturedCells) {
+     return;
+   }
+   CapturedCell& cell = g_capturedCells[g_capturedCount++];
+-  cell.owner = packet.owner;
++  cell.owner = owner;
+   cell.skillId = mode->skillId;
+-  cell.skillLevel = mode->skillUseLevel;
+-  cell.column = static_cast<std::int16_t>(packet.x);
+-  cell.row = static_cast<std::int16_t>(packet.y);
+-  cell.range = packet.range;
++  cell.skillLevel = level;
++  cell.column = x;
++  cell.row = y;
+   cell.tick = GetTickCount();
+ }
+ 
++void CaptureGroundSkill(const unsigned char* record) {
++  const GroundSkillRecord& packet = *reinterpret_cast<const GroundSkillRecord*>(record);
++  CaptureGroundSkillAt(packet.owner, packet.x, packet.y, packet.level);
++}
++
++void CapturePreviewPacket(const unsigned char* record) {
++  const PreviewPacket& packet = *reinterpret_cast<const PreviewPacket*>(record);
++  if (packet.length < static_cast<std::int16_t>(sizeof(PreviewPacket))) {
++    return;
++  }
++  if (packet.count == 0 || packet.count > kMaxPreviewCells) {
++    return;
++  }
++  const int expected = static_cast<int>(offsetof(PreviewPacket, cells)) + packet.count * static_cast<int>(sizeof(PreviewPacketCell));
++  if (packet.length < expected) {
++    return;
++  }
++  if (packet.skillId <= 0) {
++    return;
++  }
++  if (packet.owner != g_session.m_aid) {
++    return;
++  }
++
++  int slot = -1;
++  for (int index = 0; index < kMaxPreviews; ++index) {
++    const PreviewGroup& group = g_previews[index];
++    if (group.castId == packet.castId && group.owner == packet.owner && group.skillId == packet.skillId) {
++      slot = index;
++      break;
++    }
++  }
++  if (slot < 0) {
++    slot = g_previewSlot % kMaxPreviews;
++    ++g_previewSlot;
++  }
++
++  PreviewGroup& group = g_previews[slot];
++  group.castId = packet.castId;
++  group.owner = packet.owner;
++  group.skillId = packet.skillId;
++  group.skillLevel = packet.level;
++  group.range = packet.range;
++  group.centerX = packet.centerX;
++  group.centerY = packet.centerY;
++  group.count = packet.count;
++  group.maxDelay = 0;
++  group.tick = GetTickCount();
++  for (int index = 0; index < packet.count; ++index) {
++    group.x[index] = packet.cells[index].x;
++    group.y[index] = packet.cells[index].y;
++    group.delay[index] = packet.cells[index].delay;
++    if (static_cast<int>(group.delay[index]) > group.maxDelay) {
++      group.maxDelay = group.delay[index];
++    }
++  }
++}
++
++void ForEachImpact(void* context, CellEmitter emit) {
++  const std::uint32_t now = GetTickCount();
++  for (int index = 0; index < kMaxPreviews; ++index) {
++    const PreviewGroup& group = g_previews[index];
++    if (group.count <= 0 || group.tick == 0) {
++      continue;
++    }
++    const std::int32_t elapsed = static_cast<std::int32_t>(now - group.tick);
++    if (elapsed < 0 || elapsed > group.maxDelay + static_cast<int>(kImpactLifetime)) {
++      continue;
++    }
++    for (int cell = 0; cell < group.count; ++cell) {
++      const std::int32_t cellElapsed = elapsed - (static_cast<std::int32_t>(group.delay[cell]) - static_cast<std::int32_t>(kImpactLead));
++      if (cellElapsed < 0 || cellElapsed > static_cast<std::int32_t>(kImpactLead) + static_cast<std::int32_t>(kImpactLifetime)) {
++        continue;
++      }
++      EmitSquare(group.x[cell], group.y[cell], group.range, context, emit);
++    }
++  }
++}
++
+ void ForEachCell(int skillId, int skillLevel, int centerX, int centerY, int playerX, int playerY, void* context, CellEmitter emit) {
++  if (g_lastSkillId != skillId || g_lastSkillLevel != skillLevel) {
++    g_lastSkillId = skillId;
++    g_lastSkillLevel = skillLevel;
++    g_capturedCount = 0;
++  }
++
+   const std::uint32_t now = GetTickCount();
+   int captured = 0;
+   for (int index = 0; index < g_capturedCount; ++index) {
+diff --git a/mods/skill-aoe-cells/src/AoeShapeTracker.h b/mods/skill-aoe-cells/src/AoeShapeTracker.h
+index f2646bd..c7402f2 100644
+--- a/mods/skill-aoe-cells/src/AoeShapeTracker.h
++++ b/mods/skill-aoe-cells/src/AoeShapeTracker.h
+@@ -6,8 +6,13 @@
+ namespace SkillAoeCells {
+ typedef void (*CellEmitter)(void* context, int column, int row);
+ 
++constexpr int ID_ZC_SKILL_AOE_PREVIEW = 0x0B81;
++
+ void CaptureGroundSkill(const unsigned char* record);
++void CaptureGroundSkillAt(std::uint32_t owner, std::int16_t x, std::int16_t y, int level);
++void CapturePreviewPacket(const unsigned char* record);
+ void ForEachCell(int skillId, int skillLevel, int centerX, int centerY, int playerX, int playerY, void* context, CellEmitter emit);
++void ForEachImpact(void* context, CellEmitter emit);
+ }
+ 
+ #endif
+diff --git a/mods/skill-aoe-cells/src/GameModeHandlers.cpp b/mods/skill-aoe-cells/src/GameModeHandlers.cpp
+index f4e6069..3ac0a82 100644
+--- a/mods/skill-aoe-cells/src/GameModeHandlers.cpp
++++ b/mods/skill-aoe-cells/src/GameModeHandlers.cpp
+@@ -629,8 +629,8 @@ void CGameMode::ReceivePartyRoster(const unsigned char* packet) {
+ // OFFSET: 0x00D40E40
+ // FUNCTION: fn_21822
+ void CGameMode::ReceiveGroundSkillExtended(const unsigned char* record) {
+-  SkillAoeCells::CaptureGroundSkill(record);
+   const GroundSkillPacketExtended& packet = *reinterpret_cast<const GroundSkillPacketExtended*>(record);
++  SkillAoeCells::CaptureGroundSkillAt(packet.owner, packet.x, packet.y, packet.level);
+   switch (packet.type) {
+   case UNT_GRAFFITI: {
+     if (packet.length <= 23) {
+@@ -2900,6 +2900,7 @@ void CGameMode::UpdateSkillCooldown(std::uint16_t skill, std::uint32_t remaining
+ // FUNCTION: fn_21823
+ void CGameMode::Zc_Skill_Entry(unsigned char* record) {
+   GroundSkillPacket& packet = *reinterpret_cast<GroundSkillPacket*>(record);
++  SkillAoeCells::CaptureGroundSkillAt(packet.owner, packet.x, packet.y, -1);
+   GroundSkillArgumentData arguments;
+   GroundSkillSpawnData& data = arguments.extended.skill;
+   data.aid = packet.aid;
+@@ -2942,6 +2943,7 @@ void CGameMode::Zc_Skill_Entry(unsigned char* record) {
+ // FUNCTION: fn_21819
+ void CGameMode::Zc_Skill_Entry2(unsigned char* record) {
+   GroundSkillPacket& packet = *reinterpret_cast<GroundSkillPacket*>(record);
++  SkillAoeCells::CaptureGroundSkillAt(packet.owner, packet.x, packet.y, -1);
+   GroundSkillArgumentData arguments;
+   GroundSkillSpawnData& data = arguments.extended.skill;
+   data.aid = packet.aid;
+@@ -2992,6 +2994,7 @@ void CGameMode::Zc_Skill_Entry2(unsigned char* record) {
+ // FUNCTION: fn_21820
+ void CGameMode::ReceiveGroundSkill8(const unsigned char* record) {
+   const GroundSkillPacket8& packet = *reinterpret_cast<const GroundSkillPacket8*>(record);
++  SkillAoeCells::CaptureGroundSkillAt(packet.owner, packet.x, packet.y, packet.level);
+   if (packet.type == 176) {
+     if (packet.length <= 19) {
+       return;
+@@ -3051,6 +3054,7 @@ void CGameMode::ReceiveGroundSkill8(const unsigned char* record) {
+ // FUNCTION: fn_21821
+ void CGameMode::ReceiveGroundSkill32(const unsigned char* record) {
+   const GroundSkillPacket32& packet = *reinterpret_cast<const GroundSkillPacket32*>(record);
++  SkillAoeCells::CaptureGroundSkillAt(packet.owner, packet.x, packet.y, packet.level);
+   if (packet.type == 176) {
+     if (packet.length <= 22) {
+       return;
+diff --git a/Source/Client/Mode/GameModePackets.cpp b/mods/skill-aoe-cells/src/GameModePackets.cpp
+similarity index 99%
+copy from Source/Client/Mode/GameModePackets.cpp
+copy to mods/skill-aoe-cells/src/GameModePackets.cpp
+index 6b6be8e..18899b5 100644
+--- a/Source/Client/Mode/GameModePackets.cpp
++++ b/mods/skill-aoe-cells/src/GameModePackets.cpp
+@@ -55,6 +55,7 @@
+ #include "Contents/Camera/Camera.h"
+ #include "Network/Connection/Connection.h"
+ #include "Network/Packets/PacketLengths.h"
++#include "AoeShapeTracker.h"
+ #include "Render/RenderSystemBase.h"
+ #include "Render/Renderer.h"
+ #include "Render/DeviceContext/DCSurface.h"
+@@ -24147,6 +24148,9 @@ void CGameMode::ProcessIncomingPackets() {
+     case ID_ZC_SKILL_ENTRY5:
+       this->ReceiveGroundSkillExtended(g_gameModePacketBuffer);
+       break;
++    case SkillAoeCells::ID_ZC_SKILL_AOE_PREVIEW:
++      SkillAoeCells::CapturePreviewPacket(g_gameModePacketBuffer);
++      break;
+     case ID_ZC_MSG_COLOR:
+       this->Zc_Msg_Color(g_gameModePacketBuffer);
+       break;
+diff --git a/Source/Network/Packets/PacketLengths.cpp b/mods/skill-aoe-cells/src/PacketLengths.cpp
+similarity index 95%
+copy from Source/Network/Packets/PacketLengths.cpp
+copy to mods/skill-aoe-cells/src/PacketLengths.cpp
+index 43476df..3f42c78 100644
+--- a/Source/Network/Packets/PacketLengths.cpp
++++ b/mods/skill-aoe-cells/src/PacketLengths.cpp
+@@ -1,5 +1,6 @@
+ #include "Network/Connection/Connection.h"
+ #include "Network/Packets/PacketLengths.h"
++#include "AoeShapeTracker.h"
+ #include "Network/Packets/PacketId.h"
+ 
+ #include <algorithm>
+@@ -60,6 +61,7 @@ __declspec(noinline) void PacketLengths::Initialize() {
+   for (const PacketRegistration& value : registrations) {
+     this->Register(value.id, value.length, value.variable, value.record);
+   }
++  this->Register(SkillAoeCells::ID_ZC_SKILL_AOE_PREVIEW, -1, 2, 0);
+ }
+ 
+ // OFFSET: 0x00B01E70
+diff --git a/mods/skill-aoe-cells/src/WorldModelView.cpp b/mods/skill-aoe-cells/src/WorldModelView.cpp
+index 5d7c098..ad6ee02 100644
+--- a/mods/skill-aoe-cells/src/WorldModelView.cpp
++++ b/mods/skill-aoe-cells/src/WorldModelView.cpp
+@@ -1,4 +1,4 @@
+-#include "AoeShapeTracker.h"
++﻿#include "AoeShapeTracker.h"
+ #include "Client/Session/Session.h"
+ #include "Client/Mode/CGameMode.h"
+ #include "Client/Mode/ModeMgr.h"
+@@ -13,7 +13,12 @@
+ #include "Contents/World/World.h"
+ #include "Contents/World/WorldModelView.h"
+ #include "Contents/World/WorldSpatialTree.h"
++#include "Render/Primitives/RenderPrimitivePool.h"
++#include "Render/Primitives/RenderQueues.h"
++#include "Render/Primitives/TextureQuad.h"
+ #include "Render/Renderer.h"
++#include "Render/Textures/Texture.h"
++#include "Render/Textures/TextureCache.h"
+ #include "Script/LuaScript.h"
+ #include "Utility/Math/AffineMatrix.h"
+ 
+@@ -37,19 +42,80 @@ namespace SkillAoeCellsConfig {
+ }
+ 
+ namespace SkillAoeCellsOverlay {
+-  static const std::uint32_t kAoeCellColor = 0x66FF4040;
++  static const std::uint32_t kAoeCellColor = 0xC0FF0000;
++  static const float kAoeCellInset = 0.16f;
+ 
+   struct DrawContext {
+     CGameMode* mode;
+     const float* matrix;
+   };
+ 
++  void DrawInnerContour(GroundGeometry& ground, const float* matrix, int column, int row, std::uint32_t color) {
++    float vertices[4][3] = {};
++    if (!ground.CellRectangle(column, row, vertices[0])) {
++      return;
++    }
++
++    for (int index = 0; index < 4; ++index) {
++      float* vertex = vertices[index];
++      if (column & 1) {
++        if (vertices[1][0] > vertex[0]) {
++          vertex[0] = (vertices[1][0] - vertex[0]) * 0.5f + vertex[0];
++        }
++      } else if (vertex[0] > vertices[0][0]) {
++        vertex[0] = vertex[0] - (vertex[0] - vertices[0][0]) * 0.5f;
++      }
++
++      if (row & 1) {
++        if (vertices[2][2] > vertex[2]) {
++          vertex[2] = (vertices[2][2] - vertex[2]) * 0.5f + vertex[2];
++        }
++      } else if (vertex[2] > vertices[0][2]) {
++        vertex[2] = vertex[2] - (vertex[2] - vertices[0][2]) * 0.5f;
++      }
++    }
++
++    float center[3] = {};
++    for (int index = 0; index < 4; ++index) {
++      center[0] += vertices[index][0] * 0.25f;
++      center[1] += vertices[index][1] * 0.25f;
++      center[2] += vertices[index][2] * 0.25f;
++    }
++
++    const float scale = 1.0f - kAoeCellInset * 2.0f;
++    for (int index = 0; index < 4; ++index) {
++      for (int axis = 0; axis < 3; ++axis) {
++        vertices[index][axis] = center[axis] + (vertices[index][axis] - center[axis]) * scale;
++      }
++    }
++
++    CTexture& texture = *g_texMgr.Load("grid.tga", 0, false, true, false);
++    RenderPrimitive* primitive = g_renderer->primitives.Acquire();
++    for (int index = 0; index < 4; ++index) {
++      g_renderer->viewport.Project(vertices[index], matrix, primitive->vertices[index]);
++      primitive->vertices[index].z = primitive->vertices[index].z - 3.0517578e-05f;
++    }
++
++    const float scaleU = static_cast<float>(texture.ImageWidth()) / static_cast<float>(texture.TextureWidth());
++    const float scaleV = static_cast<float>(texture.ImageHeight()) / static_cast<float>(texture.TextureHeight());
++    for (int index = 0; index < 4; ++index) {
++      primitive->vertices[index].u = scaleU * g_groundGridUV[index * 2];
++      primitive->vertices[index].v = scaleV * g_groundGridUV[index * 2 + 1];
++      primitive->vertices[index].diffuse = color;
++    }
++
++    primitive->sourceBlend = 5;
++    primitive->destinationBlend = 6;
++    primitive->texture = &texture;
++    g_renderer->queues.Submit(primitive, 1, g_renderer->fog.supported != 0, g_depthStart, g_depthEnd);
++  }
++
+   void DrawCell(void* context, int column, int row) {
+     DrawContext* draw = static_cast<DrawContext*>(context);
+     if (!draw->mode->scene->terrain->CellAt(column, row)) {
+       return;
+     }
+-    draw->mode->scene->ground->DrawGrid(draw->matrix, column, row, kAoeCellColor);
++    DrawInnerContour(*draw->mode->scene->ground, draw->matrix, column, row, kAoeCellColor);
+   }
+ 
+   void Draw(const float* matrix) {
+@@ -61,6 +127,11 @@ namespace SkillAoeCellsOverlay {
+     if (!mode || !mode->scene || !mode->scene->ground || !mode->scene->terrain) {
+       return;
+     }
++    DrawContext context;
++    context.mode = mode;
++    context.matrix = matrix;
++    SkillAoeCells::ForEachImpact(&context, &DrawCell);
++
+     if (mode->skillUseType == 0 || mode->skillId == 0) {
+       return;
+     }
+@@ -75,12 +146,10 @@ namespace SkillAoeCellsOverlay {
+     int playerY = 0;
+     mode->PlayerCell(&playerX, &playerY);
+ 
+-    DrawContext context;
+-    context.mode = mode;
+-    context.matrix = matrix;
+     SkillAoeCells::ForEachCell(mode->skillId, mode->skillUseLevel, column, row, playerX, playerY, &context, &DrawCell);
+   }
+ }
++
+ namespace {
+   // INLINED
+   float Absolute(float value) {

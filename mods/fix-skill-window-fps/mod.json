@@ -1,0 +1,11 @@
+{
+  "id": "fix-skill-window-fps",
+  "name": "Otimizar FPS do menu de habilidades",
+  "version": "2.0.0",
+  "description": "Otimiza a pintura da janela de habilidades com recursos pinados (Lock/Unlock), cache do Resolve, invalidação por skin/refresh e memoização de texto e dados derivados das skills.",
+  "compile": {
+    "replace_units": {
+      "Source/UI/Skill/UINewSkillListWnd.cpp": "src/UINewSkillListWnd.cpp"
+    }
+  }
+}

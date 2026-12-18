@@ -1,0 +1,12 @@
+{
+  "id": "idle-to-normal-priority",
+  "name": "Prioridade: Idle para Normal",
+  "version": "1.0.0",
+  "description": "Define a prioridade do processo como Normal ao iniciar (equivalente ao ajuste Idle→Normal), aplicando SetPriorityClass(NORMAL_PRIORITY_CLASS) no startup.",
+  "compile": {
+    "replace_units": {
+      "Source/Client/Application/Launcher.cpp": "src/Launcher.cpp",
+      "Source/Client/Application/ApplicationActivation.cpp": "src/ApplicationActivation.cpp"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "no-blindness",
+  "name": "Sem cegueira",
+  "version": "1.0.0",
+  "description": "Reduz/remove o efeito visual de cegueira (Deep Blind/EF_BLIND) nos handlers de status do jogador/objeto, evitando sobreposição de tela e efeito de cegueira (NoBlindness, parcial/source-level).",
+  "compile": {
+    "replace_units": {
+      "Source/Contents/Actors/GameObject.cpp": "src/GameObject.cpp",
+      "Source/Contents/Actors/Player.cpp": "src/Player.cpp"
+    }
+  }
+}

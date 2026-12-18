@@ -1,0 +1,12 @@
+{
+  "id": "npc-dialog-lock",
+  "name": "Alinhar e fixar diálogo de NPC",
+  "version": "0.1.3-speculative",
+  "description": "Mod especulativo: centraliza a caixa de diálogo de NPC (WID_SAYDIALOGWND), posiciona a caixa de seleção (WID_CHOOSEWND) logo abaixo com pequeno espaçamento e mantém as janelas alinhadas/fixas juntas durante movimentos.",
+  "compile": {
+    "replace_units": {
+      "Source/Client/Mode/GameModePackets.cpp": "src/GameModePackets.cpp",
+      "Source/UI/Window/UIFrameWnd.cpp": "src/UIFrameWnd.cpp"
+    }
+  }
+}

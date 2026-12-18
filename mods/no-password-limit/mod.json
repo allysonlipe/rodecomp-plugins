@@ -1,0 +1,11 @@
+{
+  "id": "no-password-limit",
+  "name": "Remover limite mínimo da senha (login)",
+  "version": "1.0.0",
+  "description": "Remove a validação de tamanho mínimo da senha na tela de login (NoPasswordLimit), mantendo a validação de ID/usuário. Pode conflitar com no-username-limit no mesmo arquivo se habilitados juntos.",
+  "compile": {
+    "replace_units": {
+      "Source/UI/Dialogs/UIMessageBox.cpp": "src/UIMessageBox.cpp"
+    }
+  }
+}

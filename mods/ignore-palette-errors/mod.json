@@ -1,0 +1,11 @@
+{
+  "id": "ignore-palette-errors",
+  "name": "Ignorar erros de paleta",
+  "version": "1.0.0",
+  "description": "Suprime o popup de erro ao falhar carregamento de paleta (.pal), registrando em debug em vez de exibir diálogo (IgnorePalErr).",
+  "compile": {
+    "replace_units": {
+      "Source/Resource/Bitmap/PaletteResource.cpp": "src/PaletteResource.cpp"
+    }
+  }
+}

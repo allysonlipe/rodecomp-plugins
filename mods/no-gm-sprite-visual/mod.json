@@ -1,0 +1,11 @@
+{
+  "id": "no-gm-sprite-visual",
+  "name": "Remover sprite de GM",
+  "version": "0.1.0",
+  "description": "Desabilita o sprite de GM, mantendo o efeito de nome amarelo.",
+  "compile": {
+    "replace_units": {
+      "Source/Contents/Actors/Player.cpp": "src/Player.cpp"
+    }
+  }
+}

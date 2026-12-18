@@ -1,0 +1,11 @@
+{
+  "id": "skip-signboard",
+  "name": "Ignorar SignBoard (lubs)",
+  "version": "1.0.0",
+  "description": "Ignora a criação/carregamento do sistema de SignBoard (lub/listas), evitando dependência e erros de arquivos de signboard ausentes (SkipSignBoard).",
+  "compile": {
+    "replace_units": {
+      "Source/Contents/SignBoard/SignBoard.cpp": "src/SignBoard.cpp"
+    }
+  }
+}

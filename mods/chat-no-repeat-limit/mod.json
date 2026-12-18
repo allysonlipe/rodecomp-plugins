@@ -1,0 +1,11 @@
+{
+  "id": "chat-no-repeat-limit",
+  "name": "Sem limite de mensagem repetida",
+  "version": "1.0.0",
+  "description": "Remove o bloqueio de enviar a mesma mensagem repetidas vezes (CGameMode::ShowRestrictedNotice).",
+  "compile": {
+    "replace_units": {
+      "Source/Client/Mode/GameMode.cpp": "src/GameMode.cpp"
+    }
+  }
+}

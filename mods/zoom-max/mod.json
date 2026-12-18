@@ -1,0 +1,11 @@
+{
+  "id": "zoom-max",
+  "name": "Zoom máximo",
+  "version": "1.0.0",
+  "description": "Aumenta o limite máximo de distância da câmera para um preset de zoom máximo (ZoomMax), alterando limites em InitializeCamera/ProcessMouseWheel.",
+  "compile": {
+    "replace_units": {
+      "Source/Client/Mode/GameMode.cpp": "src/GameMode.cpp"
+    }
+  }
+}

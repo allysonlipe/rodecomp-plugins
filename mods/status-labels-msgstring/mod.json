@@ -1,0 +1,13 @@
+{
+  "id": "status-labels-msgstring",
+  "name": "Rótulos da janela de atributos via msgstringtable",
+  "version": "1.1.0",
+  "description": "Desenha os rótulos da janela de atributos (Str/Agi/.../Status Point/Guild) e dos talentos (POD/STA/.../Pts de Talento) a partir do msgstringtable.csv, em negrito e azul. Estende a tabela de mensagens do exe com 13 nomes MSI novos (4698-4710) para os talentos.",
+  "compile": {
+    "replace_units": {
+      "Source/UI/Acceptance/UIChooseSellBuyWnd.cpp": "src/UIChooseSellBuyWnd.cpp",
+      "Source/Contents/Tables/MessageTable.cpp": "src/MessageTable.cpp",
+      "Source/UI/Menu/UIMenuIconWnd.cpp": "src/UIMenuIconWnd.cpp"
+    }
+  }
+}

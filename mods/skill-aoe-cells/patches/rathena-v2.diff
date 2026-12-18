@@ -1,0 +1,206 @@
+diff --git a/src/map/clif.cpp b/src/map/clif.cpp
+index 80bf3e4..96fcd1e 100644
+--- a/src/map/clif.cpp
++++ b/src/map/clif.cpp
+@@ -5528,6 +5528,43 @@ void clif_skill_unit_test(block_list *bl, int16 x, int16 y, int32 unit_id, int16
+ 	clif_send(buf, packet_len(0x09ca), bl, AREA);
+ }
+ 
++/// 0b81 <length>.W <cast id>.L <owner>.L <skill id>.W <range>.W <level>.B <count>.B <center x>.W <center y>.W { <x>.W <y>.W <delay>.W }[count]
++void clif_skill_area_preview(block_list* bl, uint16 skill_id, uint16 skill_lv, uint16 range, uint32 cast_id, uint32 owner, int16 center_x, int16 center_y, const s_skill_area_preview_cell* cells, int count) {
++	unsigned char buf[1564];
++	int pos = 0;
++	int index;
++	int delay;
++
++	nullpo_retv(bl);
++	if (cells == nullptr || count <= 0 || count > 255)
++		return;
++
++	WBUFW(buf, pos) = 0x0b81;                 pos += 2;
++	WBUFW(buf, pos) = 0;                      pos += 2;
++	WBUFL(buf, pos) = cast_id;                pos += 4;
++	WBUFL(buf, pos) = owner;                  pos += 4;
++	WBUFW(buf, pos) = skill_id;               pos += 2;
++	WBUFW(buf, pos) = range;                  pos += 2;
++	WBUFB(buf, pos) = (uint8)skill_lv;        pos += 1;
++	WBUFB(buf, pos) = (uint8)count;           pos += 1;
++	WBUFW(buf, pos) = center_x;               pos += 2;
++	WBUFW(buf, pos) = center_y;               pos += 2;
++
++	for (index = 0; index < count; ++index) {
++		WBUFW(buf, pos) = cells[index].x;     pos += 2;
++		WBUFW(buf, pos) = cells[index].y;     pos += 2;
++		delay = cells[index].delay;
++		if (delay < 0)
++			delay = 0;
++		else if (delay > 65535)
++			delay = 65535;
++		WBUFW(buf, pos) = (uint16)delay;      pos += 2;
++	}
++
++	WBUFW(buf, 2) = pos;
++	clif_send(buf, pos, bl, AREA);
++}
++
+ /// Server tells client to remove unit of id 'unit->id'
+ /// 0120 <id>.L (ZC_SKILL_DISAPPEAR)
+ static void clif_clearchar_skillunit( const skill_unit& unit, const map_session_data& sd ){
+diff --git a/src/map/clif.hpp b/src/map/clif.hpp
+index 92fe819..af91909 100644
+--- a/src/map/clif.hpp
++++ b/src/map/clif.hpp
+@@ -1041,6 +1041,14 @@ void clif_skillunit_update( block_list& bl);
+ 
+ void clif_skill_unit_test(block_list *bl, int16 x, int16 y, int32 unit_id, int16 range, int16 skill_lv);
+ 
++struct s_skill_area_preview_cell {
++	int16 x;
++	int16 y;
++	int32 delay;
++};
++
++void clif_skill_area_preview(block_list* bl, uint16 skill_id, uint16 skill_lv, uint16 range, uint32 cast_id, uint32 owner, int16 center_x, int16 center_y, const s_skill_area_preview_cell* cells, int count);
++
+ void clif_autospell( map_session_data& sd, uint16 skill_lv );
+ void clif_devotion( const block_list* src, const map_session_data* tsd );
+ void clif_spiritball( const block_list* bl, const block_list* target = nullptr, enum send_target send_target = AREA );
+diff --git a/src/map/clif_packetdb.hpp b/src/map/clif_packetdb.hpp
+index fde78a5..ddc9153 100644
+--- a/src/map/clif_packetdb.hpp
++++ b/src/map/clif_packetdb.hpp
+@@ -1656,6 +1656,7 @@
+ // 2013-07-31cRagexe
+ #if PACKETVER >= 20130731
+ 	packet(0x09ca,23); // ZC_SKILL_ENTRY5
++	packet(0x0b81,-1); // ZC_SKILL_AOE_PREVIEW (custom)
+ #endif
+ 
+ // 2013-08-07Ragexe
+diff --git a/src/map/skill.cpp b/src/map/skill.cpp
+index 9d880ab..25c873a 100644
+--- a/src/map/skill.cpp
++++ b/src/map/skill.cpp
+@@ -5500,6 +5500,94 @@ static int32 skill_count_wos(block_list *bl,va_list ap) {
+ 	return 0;
+ }
+ 
++#define MAX_SKILL_AREA_PREVIEW_CELLS 255
++
++struct s_skill_area_preview_state {
++	bool active;
++	uint16 skill_id;
++	uint16 skill_lv;
++	uint16 range;
++	uint32 cast_id;
++	uint32 owner;
++	int16 center_x;
++	int16 center_y;
++	int count;
++	s_skill_area_preview_cell cells[MAX_SKILL_AREA_PREVIEW_CELLS];
++};
++
++static s_skill_area_preview_state skill_area_preview_state = {};
++
++static bool skill_area_preview_is_parent(uint16 skill_id) {
++	switch (skill_id) {
++	case WZ_METEOR:
++	case SU_CN_METEOR:
++	case SU_CN_METEOR2:
++	case NPC_RAINOFMETEOR:
++	case AG_VIOLENT_QUAKE:
++	case AG_ALL_BLOOM:
++		return true;
++	default:
++		return false;
++	}
++}
++
++static bool skill_area_preview_matches(uint16 parent, uint16 child) {
++	if (parent == child)
++		return true;
++
++	switch (parent) {
++	case SU_CN_METEOR:
++		return child == SU_CN_METEOR2;
++	case AG_VIOLENT_QUAKE:
++		return child == AG_VIOLENT_QUAKE_ATK;
++	case AG_ALL_BLOOM:
++		return child == AG_ALL_BLOOM_ATK || child == AG_ALL_BLOOM_ATK2;
++	default:
++		return false;
++	}
++}
++
++static void skill_area_preview_begin(block_list* bl, uint16 skill_id, uint16 skill_lv, uint32 cast_id, int16 x, int16 y) {
++	if (skill_area_preview_state.active || bl == nullptr || !skill_area_preview_is_parent(skill_id))
++		return;
++
++	skill_area_preview_state.active = true;
++	skill_area_preview_state.skill_id = skill_id;
++	skill_area_preview_state.skill_lv = skill_lv;
++	skill_area_preview_state.range = skill_get_unit_range(skill_id, skill_lv);
++	skill_area_preview_state.cast_id = cast_id;
++	skill_area_preview_state.owner = bl->id;
++	skill_area_preview_state.center_x = x;
++	skill_area_preview_state.center_y = y;
++	skill_area_preview_state.count = 0;
++}
++
++static void skill_area_preview_add(uint16 skill_id, int16 x, int16 y, int32 delay) {
++	s_skill_area_preview_state& state = skill_area_preview_state;
++
++	if (!state.active || delay < 0 || !skill_area_preview_matches(state.skill_id, skill_id))
++		return;
++	if (state.count >= MAX_SKILL_AREA_PREVIEW_CELLS)
++		return;
++
++	s_skill_area_preview_cell& cell = state.cells[state.count++];
++	cell.x = x;
++	cell.y = y;
++	cell.delay = delay;
++}
++
++static void skill_area_preview_end(block_list* bl) {
++	s_skill_area_preview_state& state = skill_area_preview_state;
++
++	if (!state.active)
++		return;
++	state.active = false;
++	if (bl == nullptr || state.count <= 0)
++		return;
++
++	clif_skill_area_preview(bl, state.skill_id, state.skill_lv, state.range, state.cast_id, state.owner, state.center_x, state.center_y, state.cells, state.count);
++}
++
+ /*==========================================
+  *
+  *------------------------------------------*/
+@@ -5544,13 +5632,18 @@ int32 skill_castend_pos2(block_list* src, int32 x, int32 y, uint16 skill_id, uin
+ 				clif_skill_poseffect( *src, skill_id, skill_lv, x, y, tick );
+ 	}
+ 
++	skill_area_preview_begin(src, skill_id, skill_lv, (uint32)tick, x, y);
++
+ 	if (std::shared_ptr<s_skill_db> skill = skill_db.find(skill_id); skill != nullptr && skill->impl != nullptr) {
+ 		skill->impl->castendPos2(src, x, y, skill_lv, tick, flag);
+ 	}else{
+ 		ShowWarning("skill_castend_pos2: Unknown skill used:%d\n",skill_id);
++		skill_area_preview_end(src);
+ 		return 1;
+ 	}
+ 
++	skill_area_preview_end(src);
++
+ 	if( sc && sc->getSCE(SC_CURSEDCIRCLE_ATKER) ) //Should only remove after the skill has been casted.
+ 		status_change_end(src,SC_CURSEDCIRCLE_ATKER);
+ 
+@@ -5869,6 +5962,8 @@ std::shared_ptr<s_skill_unit_group> skill_unitsetting(block_list *src, uint16 sk
+ 
+ 	nullpo_retr(nullptr, src);
+ 
++	skill_area_preview_add(skill_id, x, y, flag);
++
+ 	std::shared_ptr<s_skill_db> skill = skill_db.find(skill_id);
+ 
+ 	mapdata = map_getmapdata(src->m);

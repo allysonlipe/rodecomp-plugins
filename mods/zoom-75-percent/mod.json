@@ -1,0 +1,11 @@
+{
+  "id": "zoom-75-percent",
+  "name": "Zoom 75%",
+  "version": "1.0.0",
+  "description": "Aumenta/ajusta o limite máximo de distância da câmera para um preset de zoom (Zoom75Percent), alterando limites em InitializeCamera/ProcessMouseWheel.",
+  "compile": {
+    "replace_units": {
+      "Source/Client/Mode/GameMode.cpp": "src/GameMode.cpp"
+    }
+  }
+}

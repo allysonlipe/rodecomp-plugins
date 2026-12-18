@@ -1,0 +1,11 @@
+{
+  "id": "no-login-limits",
+  "name": "Remover limites mínimos de usuário e senha (login)",
+  "version": "1.0.0",
+  "description": "Versão unificada de no-username-limit e no-password-limit: remove as validações de tamanho mínimo de ID/usuário e senha na tela de login (UILoginWnd::SendMsg, ID_LOGIN). Útil para evitar o conflito entre os mods separados ao habilitar ambos.",
+  "compile": {
+    "replace_units": {
+      "Source/UI/Dialogs/UIMessageBox.cpp": "src/UIMessageBox.cpp"
+    }
+  }
+}

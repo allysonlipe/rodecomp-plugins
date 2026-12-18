@@ -1,0 +1,12 @@
+{
+  "id": "no-charname-limit",
+  "name": "Remover limite mínimo do nome do personagem",
+  "version": "1.0.0",
+  "description": "Remove o requisito mínimo de 4 caracteres para nomes de personagem na criação e na mudança de nome (NoCharnameLimit).",
+  "compile": {
+    "replace_units": {
+      "Source/UI/Login/UINewMakeCharWnd.cpp": "src/UINewMakeCharWnd.cpp",
+      "Source/UI/Login/UIChangeNameWnd.cpp": "src/UIChangeNameWnd.cpp"
+    }
+  }
+}

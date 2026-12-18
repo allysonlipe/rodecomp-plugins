@@ -1,0 +1,11 @@
+{
+  "id": "allow-space-in-guild-name",
+  "name": "Permitir espaço no nome da guilda",
+  "version": "1.0.0",
+  "description": "Permite espaços em nomes de guilda ao criar guilda.",
+  "compile": {
+    "replace_units": {
+      "Source/Client/Mode/GameMode.cpp": "src/GameMode.cpp"
+    }
+  }
+}
