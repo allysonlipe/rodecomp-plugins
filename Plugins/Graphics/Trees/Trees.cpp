@@ -291,6 +291,9 @@ namespace trees {
       return !looks.empty() && looks.count(static_cast<const RenderCommand*>(RenderLayer_OriginalCommand(command)));
     }
 
+    // A frame without leaves: IsLeaves accepts nothing in it.
+    bool HasLeaves(unsigned published, unsigned) { return !g_published[published & 1].looks.empty(); }
+
     bool Draw(const RenderLayerDraw& draw, void*) {
       const Published& in = g_published[draw.frame->publishedIndex & 1];
       const auto found = in.looks.find(static_cast<const RenderCommand*>(RenderLayer_OriginalCommand(draw.command)));
@@ -315,6 +318,7 @@ namespace trees {
         !ro::HookVirtual<&C3dActorV2::Draw>(host, &ActorV2Hook::DrawDetour, g_drawV2, kName))
       return false;
     if (!RenderLayer_AddDrawCallback(&Draw, nullptr, &IsLeaves)) return false;
+    RenderLayer_SetDrawDemand(&Draw, &HasLeaves);
     if (!g_settings.Looks()) return true;
     PrepareLeafEffect();
     return RenderLayer_AddPublishCallback(&Publish, nullptr) && RenderLayer_AddReleaseCallback(&Release, nullptr);
