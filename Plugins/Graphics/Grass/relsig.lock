@@ -6,14 +6,14 @@
 ?Remove@ResourceMgr@@QAEXPAVCRes@@@Z cfe14035460b1872
 ?Resolve@@YAPBDPBD@Z 0d3e4fb1b9fb0a4b
 # source 4b5d97920674d2f3
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_a9690a97_10@@CAXAAVCGameMode@@H@Z f375929db313c7a1
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_a9690a97_11@@CAHAAVCGameMode@@@Z 3ed2024a93848457
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_a9690a97_12@@CAXAAVCGameMode@@H@Z 20a360a919c4199c
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_a9690a97_5@@CAHAAVCGameMode@@@Z efe0b715dfb57065
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_a9690a97_6@@CAXAAVCGameMode@@H@Z 778b4411511e8fc9
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_a9690a97_7@@CAHAAVCGameMode@@@Z 300d960d838c11a6
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_a9690a97_8@@CAXAAVCGameMode@@H@Z 897394178edfb608
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_a9690a97_9@@CAHAAVCGameMode@@@Z 2d2c2287fc29a34b
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper__10@@CAXAAVCGameMode@@H@Z f375929db313c7a1
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper__11@@CAHAAVCGameMode@@@Z 3ed2024a93848457
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper__12@@CAXAAVCGameMode@@H@Z 20a360a919c4199c
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper__5@@CAHAAVCGameMode@@@Z efe0b715dfb57065
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper__6@@CAXAAVCGameMode@@H@Z 778b4411511e8fc9
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper__7@@CAHAAVCGameMode@@@Z 300d960d838c11a6
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper__8@@CAXAAVCGameMode@@H@Z 897394178edfb608
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper__9@@CAHAAVCGameMode@@@Z 2d2c2287fc29a34b
 @ ??$?0$$V@?$_Compressed_pair@V?$allocator@D@std@@V?$_String_val@U?$_Simple_types@D@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z 27115b73df51de7c
 @ ??$?0$$V@?$_Compressed_pair@V?$allocator@E@std@@V?$_Vector_val@U?$_Simple_types@E@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z f6455ede031ef759
 @ ??$?0$$V@?$_Compressed_pair@V?$allocator@I@std@@V?$_Vector_val@U?$_Simple_types@I@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z f6455ede031ef759
@@ -1489,12 +1489,12 @@
 @ _sqrtf dd880696cdb4c048
 @ _swprintf_s 017f670c5eb16381
 @ _wmemcpy 5bcc5c06d718b520
-@ static:?<lambda_invoker_cdecl>@_Closure_wrapper_a9690a97_13@@CAXAAVCGameMode@@PA_WI@Z 93d5b2a516a9382b
-@ static:?<lambda_invoker_cdecl>@_Closure_wrapper_a9690a97_1@@CAHAAVCGameMode@@@Z 0d511a8a6747c809
-@ static:?<lambda_invoker_cdecl>@_Closure_wrapper_a9690a97_2@@CAXAAVCGameMode@@H@Z 9ee70e514ab3cd26
-@ static:?<lambda_invoker_cdecl>@_Closure_wrapper_a9690a97_3@@CAHAAVCGameMode@@@Z 4af3340513f4626c
-@ static:?<lambda_invoker_cdecl>@_Closure_wrapper_a9690a97_4@@CAXAAVCGameMode@@H@Z 02b6f22cf555ec86
-@ static:?<lambda_invoker_cdecl>@_Closure_wrapper_c211d5d3_1@@CA_NII@Z 732500d069d59abe
+@ static:?<lambda_invoker_cdecl>@_Closure_wrapper__13@@CAXAAVCGameMode@@PA_WI@Z 93d5b2a516a9382b
+@ static:?<lambda_invoker_cdecl>@_Closure_wrapper__1@@CAHAAVCGameMode@@@Z 0d511a8a6747c809
+@ static:?<lambda_invoker_cdecl>@_Closure_wrapper__1@@CA_NII@Z 732500d069d59abe
+@ static:?<lambda_invoker_cdecl>@_Closure_wrapper__2@@CAXAAVCGameMode@@H@Z 9ee70e514ab3cd26
+@ static:?<lambda_invoker_cdecl>@_Closure_wrapper__3@@CAHAAVCGameMode@@@Z 4af3340513f4626c
+@ static:?<lambda_invoker_cdecl>@_Closure_wrapper__4@@CAXAAVCGameMode@@H@Z 02b6f22cf555ec86
 @ static:??$<move>@AAU?$pair@V?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@QBXUWalker@Tracker@?A@grass@@@std@@@std@@@std@@@std@@_N@std@@@@YA$$QAU?$pair@V?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@QBXUWalker@Tracker@?A@grass@@@std@@@std@@@std@@@std@@_N@std@@AAU01@@Z 93e56a5b52f24625
 @ static:??$?0$$V@?$_Compressed_pair@V?$allocator@UBlade@?1??GrassMapBuild@grass@@YA?AV?$shared_ptr@$$CBUGrassChunk@grass@@@std@@HH_KM@Z@@std@@V?$_Vector_val@U?$_Simple_types@UBlade@?1??GrassMapBuild@grass@@YA?AV?$shared_ptr@$$CBUGrassChunk@grass@@@std@@HH_KM@Z@@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z f6455ede031ef759
 @ static:??$?0$$V@?$_Compressed_pair@V?$allocator@UFoot@?A@grass@@@std@@V?$_Vector_val@U?$_Simple_types@UFoot@?A@grass@@@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z f6455ede031ef759
@@ -1754,7 +1754,7 @@
 @ static:??8?$_Deque_unchecked_const_iterator@V?$_Deque_val@U?$_Deque_simple_types@UStep@?A@grass@@@std@@@std@@@std@@QBE_NABV01@@Z 086f96e3d09afec1
 @ static:??8?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@QBXUWalker@Tracker@?A@grass@@@std@@@std@@@std@@@std@@QBE_NABV01@@Z 0a7cdf859787700b
 @ static:??8?$_List_unchecked_const_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@QBXUWalker@Tracker@?A@grass@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QBE_NABV01@@Z 0a7cdf859787700b
-@ static:??B_Closure_wrapper_c211d5d3_1@@QBEP6A_NII@ZXZ c52ed6508ed94f6a
+@ static:??B_Closure_wrapper__1@@QBEP6A_NII@ZXZ c52ed6508ed94f6a
 @ static:??C?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@QBXUWalker@Tracker@?A@grass@@@std@@@std@@@std@@@std@@QBEPAU?$pair@QBXUWalker@Tracker@?A@grass@@@1@XZ f68ec794ce07e65c
 @ static:??D?$_Deque_unchecked_const_iterator@V?$_Deque_val@U?$_Deque_simple_types@UStep@?A@grass@@@std@@@std@@@std@@QBEABUStep@?A@grass@@XZ 9fc6e8d98e856b7e
 @ static:??D?$_Deque_unchecked_iterator@V?$_Deque_val@U?$_Deque_simple_types@UStep@?A@grass@@@std@@@std@@@std@@QBEAAUStep@?A@grass@@XZ 9fc6e8d98e856b7e

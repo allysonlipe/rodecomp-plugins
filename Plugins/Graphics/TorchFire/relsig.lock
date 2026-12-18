@@ -17,14 +17,14 @@
 ?ScaleByMaster@CEffectPrim@@QBEXAAM@Z 602dc0c9ad0d55c0
 ?ScaleDistance@CRenderer@@QBEMM@Z 9022ab13d91e79e0
 # source 8d39225a2873d14a
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_979f6d9b_10@@CAHAAVCGameMode@@@Z 6510bd9579a24252
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_979f6d9b_11@@CAXAAVCGameMode@@H@Z 8cc806f6a0e68ae3
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_979f6d9b_4@@CAHAAVCGameMode@@@Z 256eaa733e5813a2
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_979f6d9b_5@@CAXAAVCGameMode@@H@Z c1526bafcc977b08
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_979f6d9b_6@@CAHAAVCGameMode@@@Z 2b6ce1ea12e42dad
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_979f6d9b_7@@CAXAAVCGameMode@@H@Z d116e20456b57190
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_979f6d9b_8@@CAHAAVCGameMode@@@Z c0435bcdc56f41ef
-@ ?<lambda_invoker_cdecl>@_Closure_wrapper_979f6d9b_9@@CAXAAVCGameMode@@H@Z 8689a39657991abb
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper__10@@CAHAAVCGameMode@@@Z 6510bd9579a24252
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper__11@@CAXAAVCGameMode@@H@Z 8cc806f6a0e68ae3
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper__4@@CAHAAVCGameMode@@@Z 256eaa733e5813a2
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper__5@@CAXAAVCGameMode@@H@Z c1526bafcc977b08
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper__6@@CAHAAVCGameMode@@@Z 2b6ce1ea12e42dad
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper__7@@CAXAAVCGameMode@@H@Z d116e20456b57190
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper__8@@CAHAAVCGameMode@@@Z c0435bcdc56f41ef
+@ ?<lambda_invoker_cdecl>@_Closure_wrapper__9@@CAXAAVCGameMode@@H@Z 8689a39657991abb
 @ ??$?0$$V@?$_Compressed_pair@V?$allocator@D@std@@V?$_String_val@U?$_Simple_types@D@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z 27115b73df51de7c
 @ ??$?0$$V@?$_Compressed_pair@V?$allocator@E@std@@V?$_Vector_val@U?$_Simple_types@E@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z f6455ede031ef759
 @ ??$?0$$V@?$_Compressed_pair@V?$allocator@H@std@@V?$_Vector_val@U?$_Simple_types@H@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z f6455ede031ef759
@@ -975,10 +975,10 @@
 @ _hypotf 2cc8a02e7846c395
 @ _swprintf_s 017f670c5eb16381
 @ _wmemcpy 5bcc5c06d718b520
-@ static:?<lambda_invoker_cdecl>@_Closure_wrapper_979f6d9b_12@@CAXAAVCGameMode@@PA_WI@Z 0267462e07db28d4
-@ static:?<lambda_invoker_cdecl>@_Closure_wrapper_979f6d9b_1@@CAHAAVCGameMode@@@Z 4ccdaa704aba02d5
-@ static:?<lambda_invoker_cdecl>@_Closure_wrapper_979f6d9b_2@@CAXAAVCGameMode@@H@Z abdf2fefaf29fd06
-@ static:?<lambda_invoker_cdecl>@_Closure_wrapper_979f6d9b_3@@CAXAAVCGameMode@@H@Z 8710f7c2cf71ab0f
+@ static:?<lambda_invoker_cdecl>@_Closure_wrapper__12@@CAXAAVCGameMode@@PA_WI@Z 0267462e07db28d4
+@ static:?<lambda_invoker_cdecl>@_Closure_wrapper__1@@CAHAAVCGameMode@@@Z 4ccdaa704aba02d5
+@ static:?<lambda_invoker_cdecl>@_Closure_wrapper__2@@CAXAAVCGameMode@@H@Z abdf2fefaf29fd06
+@ static:?<lambda_invoker_cdecl>@_Closure_wrapper__3@@CAXAAVCGameMode@@H@Z 8710f7c2cf71ab0f
 @ static:??$?0$$V@?$_Compressed_pair@V?$allocator@UFireVertex@?A@torchfire@@@std@@V?$_Vector_val@U?$_Simple_types@UFireVertex@?A@torchfire@@@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z f6455ede031ef759
 @ static:??$?0$$V@?$_Compressed_pair@V?$allocator@ULightVertex@?A@torchfire@@@std@@V?$_Vector_val@U?$_Simple_types@ULightVertex@?A@torchfire@@@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z f6455ede031ef759
 @ static:??$?0$$V@?$_Compressed_pair@V?$allocator@UTorch@?A@torchfire@@@std@@V?$_Vector_val@U?$_Simple_types@UTorch@?A@torchfire@@@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z f6455ede031ef759

@@ -38,8 +38,16 @@ CLASS_STATIC = 3
 ID_KEY = "relsig-id"
 # A decorated name passed as a string to ro::HookNamed / host->Resolve / GetProcAddress.
 DECORATED_LITERAL = re.compile(r'"(\?[^"\s]*@[^"\s]*)"')
-# MSVC names an anonymous namespace ?A0x<hash of the file path>@; the hash differs per checkout, so it is dropped.
-ANONYMOUS_NAMESPACE = re.compile(r"\?A0x[0-9a-f]{8}@")
+# MSVC names an anonymous namespace ?A0x<hash of the file path>@ and a captureless lambda's function-pointer wrapper
+# _Closure_wrapper_<the same kind of hash>_<n>; the hash differs per checkout, so it is dropped from both.
+ANONYMOUS_NAMESPACE = re.compile(r"\?A0x[0-9a-f]{8}@|(?<=_Closure_wrapper_)[0-9a-f]{8}(?=_)")
+
+
+ANONYMOUS_NAMESPACE_BYTES = re.compile(ANONYMOUS_NAMESPACE.pattern.encode("latin1"))
+
+
+def Unanonymous(name: str) -> str:
+    return ANONYMOUS_NAMESPACE.sub(lambda m: "?A@" if m.group().startswith("?") else "", name)
 
 
 class Obj:
@@ -107,7 +115,9 @@ class Obj:
             # Shared .data/.bss/.rdata: nearest named symbol at or below, so other globals moving don't matter.
             best = max(((at, label) for at, label in self._named_in(secnum) if at <= target), default=None)
             return f"{best[1]}+{target - best[0]:x}" if best else f"{section_name}+{target:x}"
-        return f"{section_name}#{hashlib.sha1(self._body(secnum)).hexdigest()[:12]}+{target:x}"
+        # Anonymous COMDAT data by its contents; a type_info name in it carries the same per-checkout hashes.
+        body = ANONYMOUS_NAMESPACE_BYTES.sub(lambda m: b"?A@" if m.group().startswith(b"?") else b"", self._body(secnum))
+        return f"{section_name}#{hashlib.sha1(body).hexdigest()[:12]}+{target:x}"
 
     def relsigs(self, statics=False):
         """linker symbol -> relsig of every external function that owns a code section; with `statics`, also of every
@@ -119,7 +129,7 @@ class Obj:
                 continue
             if cls == CLASS_STATIC and name.startswith("$"):
                 continue
-            key = name if cls == CLASS_EXTERNAL else f"static:{ANONYMOUS_NAMESPACE.sub('?A@', name)}"
+            key = Unanonymous(name) if cls == CLASS_EXTERNAL else f"static:{Unanonymous(name)}"
             _, size, rawptr, relptr, nrel, chars = self.sections[secnum - 1]
             if not chars & IMAGE_SCN_CNT_CODE:
                 continue
@@ -136,7 +146,7 @@ class Obj:
                     label = f"self+{target_value + addend:x}"
                 else:
                     label = self._label(symi, addend)
-                digest.update(f"|{va:x}:{typ}:{ANONYMOUS_NAMESPACE.sub('?A@', label)}".encode("latin1"))
+                digest.update(f"|{va:x}:{typ}:{Unanonymous(label)}".encode("latin1"))
             out[key] = digest.hexdigest()[:16]
         return out
 

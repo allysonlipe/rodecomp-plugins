@@ -1750,7 +1750,7 @@
 @ _ceilf 3f7ca043c092eda6
 @ _wmemcpy 5bcc5c06d718b520
 @ _wmemset 1d9180b527567bab
-@ static:?<lambda_invoker_cdecl>@_Closure_wrapper_a9ca253c_1@@CA_NII@Z 266532ebc509e141
+@ static:?<lambda_invoker_cdecl>@_Closure_wrapper__1@@CA_NII@Z 266532ebc509e141
 @ static:??$?0$$V@?$_Compressed_pair@V?$allocator@UUpload@?A@renderlayer@@@std@@V?$_Vector_val@U?$_Simple_types@UUpload@?A@renderlayer@@@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z f6455ede031ef759
 @ static:??$?0AAPAU?$_List_node@U?$pair@$$CBUKey@?A@@UEntry@2@@std@@PAX@std@@_N$0A@@?$pair@PAU?$_List_node@U?$pair@$$CBUKey@?A@@UEntry@2@@std@@PAX@std@@_N@std@@QAE@AAPAU?$_List_node@U?$pair@$$CBUKey@?A@@UEntry@2@@std@@PAX@1@$$QA_N@Z 2421e4d885bb61de
 @ static:??$?0AAPAUDevice@?A@renderlayer@@@?$_Compressed_pair@U?$default_delete@UDevice@?A@renderlayer@@@std@@PAUDevice@?A@renderlayer@@$00@std@@QAE@U_Zero_then_variadic_args_t@1@AAPAUDevice@?A@renderlayer@@@Z affa44c6a98090e0
@@ -2080,7 +2080,7 @@
 @ static:??A?$unordered_map@UKey@?A@@UEntry@2@UKeyHash@2@U?$equal_to@UKey@?A@@@std@@V?$allocator@U?$pair@$$CBUKey@?A@@UEntry@2@@std@@@6@@std@@QAEAAUEntry@?A@@ABUKey@3@@Z 808dade4804d3aba
 @ static:??A?$vector@USlot@?A@renderlayer@@V?$allocator@USlot@?A@renderlayer@@@std@@@std@@QAEAAUSlot@?A@renderlayer@@I@Z 79dfe4848131cc4d
 @ static:??B?$unique_ptr@UDevice@?A@renderlayer@@U?$default_delete@UDevice@?A@renderlayer@@@std@@@std@@QBE_NXZ 17824ffe55df1eb7
-@ static:??B_Closure_wrapper_a9ca253c_1@@QBEP6A_NII@ZXZ 582cc364b50a9cb7
+@ static:??B_Closure_wrapper__1@@QBEP6A_NII@ZXZ 582cc364b50a9cb7
 @ static:??C?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUKey@?A@@UEntry@2@@std@@@std@@@std@@@std@@QBEPAU?$pair@$$CBUKey@?A@@UEntry@2@@1@XZ f68ec794ce07e65c
 @ static:??C?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@U?$pair@PAUID3D12GraphicsCommandList@@V?$unique_ptr@UList@?A@renderlayer@@U?$default_delete@UList@?A@renderlayer@@@std@@@std@@@std@@@std@@@std@@@std@@QBEPAU?$pair@PAUID3D12GraphicsCommandList@@V?$unique_ptr@UList@?A@renderlayer@@U?$default_delete@UList@?A@renderlayer@@@std@@@std@@@1@XZ afd9af5832996bc9
 @ static:??C?$unique_ptr@UDevice@?A@renderlayer@@U?$default_delete@UDevice@?A@renderlayer@@@std@@@std@@QBEPAUDevice@?A@renderlayer@@XZ afd9af5832996bc9
