@@ -891,6 +891,39 @@ Trees.Seasons.description=The crowns follow each region's climate by your comput
 Trees.Blossom.label=Blossom in spring
 Trees.Blossom.description=In spring some of the crowns bloom whole, white to pink, by the land: Payon, Alberta and Amatsu in March and April, Prontera, Geffen and Juno in April and May, Rachel in May. Needs Seasons by the land.
 
+# VideoRecorder
+VideoRecorder.description=Records the game window, interface included, to MP4 videos. Start and stop it from the in-game control panel or with a key of your choice. Nothing is recorded until you start it. With the DirectX 12, Vulkan or OpenGL renderer the game runs slower while recording.
+VideoRecorder.Codec.label=Video format
+VideoRecorder.Codec.H264.label=H.264
+VideoRecorder.Codec.H264.description=Plays everywhere: phones, browsers, video sites and editors.
+VideoRecorder.Codec.HEVC.label=HEVC (H.265)
+VideoRecorder.Codec.HEVC.description=About half the file size at the same quality. Needs a graphics card or Windows extension that encodes HEVC; without one, H.264 is used.
+VideoRecorder.Quality.label=Quality
+VideoRecorder.Quality.Best.label=Best
+VideoRecorder.Quality.Best.description=Indistinguishable from the game even on still frames, the largest files.
+VideoRecorder.Quality.High.label=High
+VideoRecorder.Quality.High.description=No visible difference while playing, much smaller files.
+VideoRecorder.Quality.Compact.label=Compact
+VideoRecorder.Quality.Compact.description=Small files; fine text and busy scenes can look slightly soft.
+VideoRecorder.Encoder.label=Encoder
+VideoRecorder.Encoder.Auto.label=Automatic
+VideoRecorder.Encoder.Auto.description=The graphics card's video encoder when it has one, otherwise the processor.
+VideoRecorder.Encoder.Hardware.label=Graphics card
+VideoRecorder.Encoder.Hardware.description=Only the graphics card's video encoder; recording fails without one.
+VideoRecorder.Encoder.Software.label=Processor
+VideoRecorder.Encoder.Software.description=Encodes on the processor: smaller files at the same quality, but it can slow the game down.
+VideoRecorder.MaxFps.label=Maximum frames per second
+VideoRecorder.MaxFps.description=Frames above this rate are not recorded. The video plays at the game's real speed whatever its frame rate.
+VideoRecorder.Folder.label=Video folder
+VideoRecorder.Folder.description=Where videos are saved, as RO_<date>_<time>.mp4; relative to the client folder.
+VideoRecorder.Hotkey.label=Start/stop key
+VideoRecorder.Hotkey.None.label=None
+VideoRecorder.Hotkey.None.description=Start and stop recording from the control panel only.
+VideoRecorder.Hotkey.ScrollLock.label=Scroll Lock
+VideoRecorder.Hotkey.ScrollLock.description=Scroll Lock starts and stops recording.
+VideoRecorder.Hotkey.CtrlShiftF9.label=Ctrl+Shift+F9
+VideoRecorder.Hotkey.CtrlShiftF9.description=Ctrl+Shift+F9 starts and stops recording.
+
 # WeatherEffects
 WeatherEffects.description=Choose a weather preset, including rain and snow that stop at roofs, trees and water. Off by default.
 WeatherEffects.Weather.label=Weather and time of day

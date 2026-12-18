@@ -891,6 +891,39 @@ Trees.Seasons.description=As copas seguem o clima de cada região pelo calendár
 Trees.Blossom.label=Floração na primavera
 Trees.Blossom.description=Na primavera algumas copas florescem por inteiro, do branco ao rosa, conforme a região: Payon, Alberta e Amatsu em março e abril, Prontera, Geffen e Juno em abril e maio, Rachel em maio. Requer Estações por região.
 
+# VideoRecorder
+VideoRecorder.description=Grava a janela do jogo, com a interface, em vídeos MP4. Inicie e pare a partir do painel de controlo do jogo ou com uma tecla à sua escolha. Nada é gravado até iniciar. Com o renderizador DirectX 12, Vulkan ou OpenGL o jogo fica mais lento durante a gravação.
+VideoRecorder.Codec.label=Formato de vídeo
+VideoRecorder.Codec.H264.label=H.264
+VideoRecorder.Codec.H264.description=Reproduz em todo o lado: telemóveis, navegadores, sites de vídeo e editores.
+VideoRecorder.Codec.HEVC.label=HEVC (H.265)
+VideoRecorder.Codec.HEVC.description=Ficheiros com cerca de metade do tamanho com a mesma qualidade. Precisa de uma placa gráfica ou extensão do Windows que codifique HEVC; sem isso, usa H.264.
+VideoRecorder.Quality.label=Qualidade
+VideoRecorder.Quality.Best.label=Máxima
+VideoRecorder.Quality.Best.description=Idêntica ao jogo mesmo em imagens paradas; os maiores ficheiros.
+VideoRecorder.Quality.High.label=Alta
+VideoRecorder.Quality.High.description=Sem diferença visível a jogar, ficheiros muito mais pequenos.
+VideoRecorder.Quality.Compact.label=Compacta
+VideoRecorder.Quality.Compact.description=Ficheiros pequenos; texto fino e cenas movimentadas podem ficar um pouco suaves.
+VideoRecorder.Encoder.label=Codificador
+VideoRecorder.Encoder.Auto.label=Automático
+VideoRecorder.Encoder.Auto.description=O codificador de vídeo da placa gráfica quando tem um; caso contrário, o processador.
+VideoRecorder.Encoder.Hardware.label=Placa gráfica
+VideoRecorder.Encoder.Hardware.description=Só o codificador de vídeo da placa gráfica; sem ele a gravação falha.
+VideoRecorder.Encoder.Software.label=Processador
+VideoRecorder.Encoder.Software.description=Codifica no processador: ficheiros mais pequenos com a mesma qualidade, mas pode tornar o jogo mais lento.
+VideoRecorder.MaxFps.label=Máximo de imagens por segundo
+VideoRecorder.MaxFps.description=As imagens acima deste ritmo não são gravadas. O vídeo reproduz à velocidade real do jogo, seja qual for o ritmo de imagens.
+VideoRecorder.Folder.label=Pasta de vídeos
+VideoRecorder.Folder.description=Onde os vídeos são guardados, como RO_<data>_<hora>.mp4; relativa à pasta do cliente.
+VideoRecorder.Hotkey.label=Tecla de iniciar/parar
+VideoRecorder.Hotkey.None.label=Nenhuma
+VideoRecorder.Hotkey.None.description=Inicie e pare a gravação apenas a partir do painel de controlo.
+VideoRecorder.Hotkey.ScrollLock.label=Scroll Lock
+VideoRecorder.Hotkey.ScrollLock.description=Scroll Lock inicia e para a gravação.
+VideoRecorder.Hotkey.CtrlShiftF9.label=Ctrl+Shift+F9
+VideoRecorder.Hotkey.CtrlShiftF9.description=Ctrl+Shift+F9 inicia e para a gravação.
+
 # WeatherEffects
 WeatherEffects.description=Escolha o clima, incluindo chuva e neve que param nos telhados, nas árvores e na água. Desativado por predefinição.
 WeatherEffects.Weather.label=Clima e hora do dia
