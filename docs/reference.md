@@ -314,6 +314,46 @@ the CLI stays in English (scripts read its output).
 - **A new language:** a `lang/<code>.lang` with every key of `en.lang` and a `lang/plugins/<code>.lang`, then a
   `Lang` variant in `i18n.rs` (its code, its own name, its files and the locales that map to it).
 
+## GameControl extensions
+
+Enable GameControl only on a test client. Enter a map, press Pause/Break, and select a plugin. The panel edits
+live values. **Save settings** persists them on plugins that support saving. **Explore** opens the plugin's
+structured data and operations. A separate plugin window is never required to read data through MCP.
+
+GameControl 2 replaces `game_panels`, `game_panel_set` and plugin-specific tool registrations. Reconnect MCP
+after upgrading. Upgrade MapDebug to 3 and VideoRecorder to 2 with it. Core gameplay tools are unchanged.
+Use `game_extensions {}` to find loaded plugin IDs and `game_describe {"extension":"MapDebug"}` to discover
+property names, actions, datasets, fields and parameter types. Use the returned IDs, not translated labels.
+
+```text
+game_invoke {"extension":"MapDebug","action":"open_explorer","arguments":{"page":"models"}}
+game_get    {"extension":"MapDebug","path":"explorer"}
+game_get    {"extension":"CustomUI"}
+game_set    {"extension":"CustomUI","values":{"size":110,"opacity":90},"save":false}
+game_query  {"extension":"MapDebug","dataset":"models","filter":{"file":{"contains":"palm"}},"fields":["index","name","file"],"sort":"index","offset":0,"limit":25}
+game_get    {"extension":"MapDebug","path":"models/142"}
+game_invoke {"extension":"MapDebug","action":"select_model","arguments":{"index":142}}
+game_invoke {"extension":"VideoRecorder","action":"start","arguments":{"x":320,"y":180,"width":1280,"height":720}}
+game_wait   {"until":"property","extension":"VideoRecorder","path":"status.frames","operator":">=","value":60}
+game_invoke {"extension":"VideoRecorder","action":"stop"}
+game_wait   {"until":"property","extension":"VideoRecorder","path":"status.state","equals":"idle"}
+game_query  {"extension":"PerfMonitor","dataset":"flamegraph","arguments":{"seconds":10},"sort":"samples","descending":true}
+```
+
+Queries return `items`, `offset` and the filtered `total`. Pages default to 50 rows (maximum 256). Use `search`
+for free text or combine field comparisons in `filter`. Live datasets can change between calls. Use `game_set`
+with `values:{}` and `save:true` to persist current settings without editing them. Batch inputs are validated
+before applying controls; plugin side effects are not transactions. Wait on a scalar property or status path,
+not a dataset, to avoid rebuilding a table each frame.
+
+For plugin authors: the V1 panel getter remains the single declaration for generated property editors and
+simple actions. Existing panels are exposed automatically. For structured status, actions with arguments or
+datasets, export `GameControl_GetExtensionV2` from the plugin (see `Plugins/System/GameControl/ExtensionApi.h`).
+Use stable local IDs, not MCP tool names. Descriptors must live for the process lifetime. Callbacks run on the
+game thread; return UTF-8 JSON, never pointers to game objects or C++ containers. Dataset callbacks return an
+array of named records; GameControl handles filtering, ordering, projection and paging. An optional `index`
+parameter can return one detailed record for `game_get`. Avoid blocking calls, especially in status callbacks.
+
 ## Writing a plugin
 
 1. Create `Plugins/<Category>/<Name>/plugin.toml` and one or more `.cpp` files. Include `RoPlugin.h` and any `rodecomp/Source`

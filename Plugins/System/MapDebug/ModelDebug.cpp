@@ -48,7 +48,8 @@ constexpr float kNearby = 150.0f;  // world units (30 walk cells) around the pla
 
 const RoHostApi* g_host;
 bool g_shown;
-int g_boxes = 2;
+int g_boxes = 1;
+constexpr std::string_view boxIds[] = {"off", "selected", "nearby", "all"};
 bool g_labels = true;
 const C3dActor* g_selected;
 const C3dActor* g_hovered;
@@ -151,8 +152,7 @@ void AddNode(Section& section, const C3dNode& node, int depth, std::set<const CT
   for (const auto* child : node.children) if (child) AddNode(section, *child, depth + 1, textures);
 }
 
-void Inspect(CGameMode& game, const C3dActor& actor, int index) {
-  auto& s = g_snap;
+void Inspect(CGameMode& game, const C3dActor& actor, int index, Snapshot& s) {
   s.sections.clear();
   const auto* record = Record(actor);
   s.title = record ? Wide(record->name, sizeof(record->name)) : L"";
@@ -169,9 +169,11 @@ void Inspect(CGameMode& game, const C3dActor& actor, int index) {
   const int column = int(actor.position.x) / terrain.cellSize + terrain.width / 2;
   const int row = int(actor.position.z) / terrain.cellSize + terrain.height / 2;
   transform.fields.push_back({Kind::Text, L"Walk cell", Format(L"%d, %d", column, row)});
-  const auto& eye = game.camera->frame.eye;
-  const float dx = actor.position.x - eye.x, dy = actor.position.y - eye.y, dz = actor.position.z - eye.z;
-  transform.fields.push_back({Kind::Text, L"Camera distance", Format(L"%.1f", std::sqrt(dx * dx + dy * dy + dz * dz))});
+  if (game.camera) {
+    const auto& eye = game.camera->frame.eye;
+    const float dx = actor.position.x - eye.x, dy = actor.position.y - eye.y, dz = actor.position.z - eye.z;
+    transform.fields.push_back({Kind::Text, L"Camera distance", Format(L"%.1f", std::sqrt(dx * dx + dy * dy + dz * dz))});
+  }
   s.sections.push_back(std::move(transform));
 
   Section bounds{L"Bounds (world)"};
@@ -662,7 +664,7 @@ void Rebuild(CGameMode& game) {
   s.map = Wide(game.MapName());
   s.selectedRow = -1;
   for (int i = 0; i < int(s.rows.size()); ++i) if (s.rows[i].actor == g_selected) s.selectedRow = i;
-  if (s.selectedRow >= 0) Inspect(game, *g_selected, s.rows[s.selectedRow].index);
+  if (s.selectedRow >= 0) Inspect(game, *g_selected, s.rows[s.selectedRow].index, s);
 }
 }  // namespace
 
@@ -682,7 +684,10 @@ void Show(bool shown) {
 int Boxes() { return g_boxes; }
 void SetBoxes(int boxes) { g_boxes = std::clamp(boxes, 0, 3); }
 
-void Frame(CGameMode& game) {
+bool Labels() { return g_labels; }
+void SetLabels(bool labels) { g_labels = labels; }
+
+static void SyncScene(CGameMode& game) {
   if (g_map != game.mapName) {
     g_map = game.mapName;
     g_selected = g_hovered = nullptr;
@@ -691,10 +696,16 @@ void Frame(CGameMode& game) {
   }
   const auto& models = game.scene->models;
   if (g_selected && std::find(models.begin(), models.end(), g_selected) == models.end()) g_selected = nullptr;
-  if (!g_shown && !g_selected) return;
+  if (g_hovered && std::find(models.begin(), models.end(), g_hovered) == models.end()) g_hovered = nullptr;
+}
+
+void Frame(CGameMode& game) {
+  SyncScene(game);
+  const auto& models = game.scene->models;
+  g_hovered = nullptr;
+  if (!g_shown && !g_selected && g_boxes < 2) return;
 
   // Alt: hover highlight; Alt+click: select.
-  g_hovered = nullptr;
   const bool alt = (GetAsyncKeyState(VK_MENU) & 0x8000) != 0;
   float cx, cy;
   if (g_shown && alt && GameFocused() && CursorInViewport(cx, cy)) {
@@ -711,7 +722,7 @@ void Frame(CGameMode& game) {
 
   // Gizmos.
   g_quads = 0;
-  if (g_shown && g_boxes >= 2) {
+  if (g_boxes >= 2) {
     float px = 0, pz = 0;
     int column, row;
     game.PlayerCell(&column, &row);
@@ -728,9 +739,9 @@ void Frame(CGameMode& game) {
   const auto indexOf = [&](const C3dActor* m) { return int(std::find(models.begin(), models.end(), m) - models.begin()); };
   if (g_hovered && g_hovered != g_selected) {
     Box(game, *g_hovered, 2.0f, 0xFFFFFFFFu);
-    LabelAbove(game, *g_hovered, indexOf(g_hovered), 0xE0505050u);
+    if (g_labels) LabelAbove(game, *g_hovered, indexOf(g_hovered), 0xE0505050u);
   }
-  if (g_selected && (g_shown ? g_boxes >= 1 : true)) {
+  if (g_selected && g_boxes >= 1) {
     Box(game, *g_selected, 2.5f, 0xFFFF9800u);
     Axes(game, *g_selected);
     if (g_labels) LabelAbove(game, *g_selected, indexOf(g_selected), 0xF0C06000u);
@@ -753,77 +764,105 @@ void Frame(CGameMode& game) {
   }
 }
 
-const char* Invoke(CGameMode& game, const char* name, const char* arguments, bool* success) {
-  static std::string reply;
-  reply.clear();
-  try {
-    if (!game.scene || !game.scene->terrain || !game.camera) throw std::runtime_error("Map unavailable.");
-    const J args = J::parse(arguments);
-    if (g_map != game.mapName) Frame(game);
-    const auto& models = game.scene->models;
-    if (std::string_view(name) == "game_map_hierarchy") {
-      Rebuild(game);
-      const auto offset = args.get_value_or<uint64_t>("offset", 0);
-      const auto limit = args.get_value_or<uint64_t>("limit", 64);
-      if (!limit || limit > 128) throw std::invalid_argument("limit must be 1-128.");
-      J rows(jsoncons::json_array_arg);
-      for (auto i = offset; i < g_snap.rows.size() && i - offset < limit; ++i) {
-        const auto& row = g_snap.rows[size_t(i)];
-        rows.push_back(J(obj, {{"index", row.index}, {"name", Utf8(row.name)}, {"file", Utf8(row.file)},
-                               {"selected", row.actor == g_selected}, {"hovered", row.actor == g_hovered}}));
-      }
-      J(obj, {{"map", Utf8(g_snap.map)}, {"total", g_snap.rows.size()}, {"rsm1", g_snap.v1}, {"rsm2", g_snap.v2},
-              {"offset", offset}, {"items", std::move(rows)}}).dump(reply);
-      *success = true;
-      return reply.c_str();
+static void NodeTextures(const C3dNode& node, std::set<const CTexture*>& textures) {
+  for (const auto* texture : node.textures) if (texture) textures.insert(texture);
+  for (const auto* child : node.children) if (child) NodeTextures(*child, textures);
+}
+
+void CollectTextures(CGameMode& game, std::set<const CTexture*>& textures) {
+  for (const auto* actor : game.scene->models) {
+    if (const auto* v2 = dynamic_cast<const C3dActorV2*>(actor)) {
+      for (const auto* root : v2->roots) if (root) NodeTextures(*root, textures);
+    } else if (const auto* v1 = dynamic_cast<const C3dActorV1*>(actor); v1 && v1->root) {
+      NodeTextures(*v1->root, textures);
     }
-    if (args.contains("show")) Show(args.at("show").as<bool>());
+  }
+}
+
+static J Model(CGameMode& game, int index, bool detail) {
+  const auto* actor = game.scene->models[index];
+  const auto* record = Record(*actor);
+  const auto& p = actor->position;
+  std::wstring name = record ? Wide(record->name, sizeof(record->name)) : L"";
+  const auto file = record ? Wide(record->model, sizeof(record->model)) : L"";
+  if (name.empty()) name = file.empty() ? L"(unnamed)" : BaseName(file);
+  J result(obj, {{"index", index}, {"name", Utf8(name)}, {"file", Utf8(file)},
+                 {"position", J(jsoncons::json_array_arg, {p.x, p.y, p.z})}, {"x", p.x}, {"y", p.y}, {"z", p.z},
+                 {"version", IsV2(*actor) ? 2 : 1}, {"selected", actor == g_selected}, {"hovered", actor == g_hovered}});
+  if (!detail) return result;
+  Snapshot snapshot{};
+  Inspect(game, *actor, index, snapshot);
+  J sections(obj);
+  for (const auto& s : snapshot.sections) {
+    J fields(jsoncons::json_array_arg);
+    for (const auto& f : s.fields) {
+      J item(obj, {{"label", Utf8(f.label)}});
+      if (f.kind == Kind::Vec) item.insert_or_assign("xyz", J(jsoncons::json_array_arg, {f.v[0], f.v[1], f.v[2]}));
+      else item.insert_or_assign("value", Utf8(f.text));
+      if (f.depth) item.insert_or_assign("depth", f.depth);
+      fields.push_back(std::move(item));
+    }
+    sections.insert_or_assign(Utf8(s.title), std::move(fields));
+  }
+  result.insert_or_assign("title", Utf8(snapshot.title));
+  result.insert_or_assign("subtitle", Utf8(snapshot.subtitle));
+  result.insert_or_assign("sections", std::move(sections));
+  return result;
+}
+
+J Query(CGameMode& game, std::string_view id, const J& args) {
+  SyncScene(game);
+  const auto& models = game.scene->models;
+  const auto checked = [&](uint64_t index) {
+    if (index >= models.size() || !models[size_t(index)]) throw std::invalid_argument("index is outside the scene's models.");
+    return int(index);
+  };
+  if (id == "models") {
+    if (args.contains("index")) return Model(game, checked(args.at("index").as<uint64_t>()), true);
+    J rows(jsoncons::json_array_arg);
+    rows.reserve(models.size());
+    for (int i = 0; i < int(models.size()); ++i) if (models[i]) rows.push_back(Model(game, i, false));
+    return rows;
+  }
+  if (id == "select_model") {
+    const auto index = args.at("index").as<int64_t>();
+    Select(index == -1 ? nullptr : models[checked(index)]);
+    g_inspectorScroll = 0;
+  } else if (id == "pick_model") {
+    if (!game.camera || !g_renderer) throw std::runtime_error("Viewport unavailable.");
+    const float x = args.at("x").as<float>(), y = args.at("y").as<float>();
+    if (x >= g_renderer->viewport.width || y >= g_renderer->viewport.height) throw std::invalid_argument("Outside viewport.");
+    const auto* picked = Pick(game, x, y);
+    if (!picked) throw std::invalid_argument("No model under that screen point.");
+    Select(picked);
+    g_inspectorScroll = 0;
+  } else if (id == "gizmos") {
+    int boxes = g_boxes;
     if (args.contains("boxes")) {
       const auto value = args.at("boxes").as<std::string>();
-      int mode = -1;
-      for (int i = 0; i < 4; ++i) if (Utf8(kBoxNames[i]) == value || (value == "off" && i == 0) || (value == "selected" && i == 1) ||
-                                     (value == "nearby" && i == 2) || (value == "all" && i == 3)) mode = i;
-      if (mode < 0) throw std::invalid_argument("boxes must be off, selected, nearby or all.");
-      g_boxes = mode;
+      const auto it = std::find(std::begin(boxIds), std::end(boxIds), value);
+      if (it == std::end(boxIds)) throw std::invalid_argument("boxes must be off, selected, nearby or all.");
+      boxes = int(it - boxIds);
     }
-    if (args.contains("labels")) g_labels = args.at("labels").as<bool>();
-    if (args.contains("index")) {
-      const auto index = args.at("index").as<int64_t>();
-      if (index < 0) g_selected = nullptr;
-      else if (index >= int64_t(models.size()) || !models[size_t(index)]) throw std::invalid_argument("index is outside the scene's models.");
-      else g_selected = models[size_t(index)];
+    if (args.contains("show")) {
+      const bool show = args.at("show").as<bool>();
+      Show(show);
+      if (show && !Shown()) throw std::runtime_error("Cannot open Scene Inspector.");
     }
-    if (args.contains("x") || args.contains("y")) {
-      const float x = args.at("x").as<float>(), y = args.at("y").as<float>();
-      g_selected = Pick(game, x, y);
-      if (!g_selected) throw std::invalid_argument("No model under that screen point.");
-    }
-    J result(obj, {{"shown", g_shown}, {"boxes", Utf8(kBoxNames[g_boxes])}, {"labels", g_labels}, {"models", models.size()}});
-    if (g_selected) {
-      const int index = int(std::find(models.begin(), models.end(), g_selected) - models.begin());
-      Inspect(game, *g_selected, index);
-      J sections(obj);
-      for (const auto& s : g_snap.sections) {
-        J fields(jsoncons::json_array_arg);
-        for (const auto& f : s.fields) {
-          J item(obj, {{"label", Utf8(f.label)}});
-          if (f.kind == Kind::Vec) item.insert_or_assign("xyz", J(jsoncons::json_array_arg, {f.v[0], f.v[1], f.v[2]}));
-          else item.insert_or_assign("value", Utf8(f.text));
-          if (f.depth) item.insert_or_assign("depth", f.depth);
-          fields.push_back(std::move(item));
-        }
-        sections.insert_or_assign(Utf8(s.title), std::move(fields));
-      }
-      result.insert_or_assign("selected", J(obj, {{"index", index}, {"title", Utf8(g_snap.title)}, {"subtitle", Utf8(g_snap.subtitle)},
-                                                  {"sections", std::move(sections)}}));
-    }
-    if (g_window) InvalidateRect(g_window, nullptr, FALSE);
-    result.dump(reply);
-    *success = true;
-  } catch (const std::exception& e) {
-    reply = e.what();
-    *success = false;
+    SetBoxes(boxes);
+    SetLabels(args.get_value_or<bool>("labels", g_labels));
   }
-  return reply.c_str();
+  J result(obj, {{"shown", g_shown}, {"boxes", boxIds[g_boxes].data()}, {"labels", g_labels}, {"models", models.size()}});
+  if (g_selected) {
+    const int index = int(std::find(models.begin(), models.end(), g_selected) - models.begin());
+    result.insert_or_assign("selected", Model(game, index, id != "status"));
+  } else result.insert_or_assign("selected", J::null());
+  if (id == "status") {
+    int v1 = 0, v2 = 0;
+    for (const auto* actor : models) if (actor) ++(IsV2(*actor) ? v2 : v1);
+    result.insert_or_assign("rsm1", v1);
+    result.insert_or_assign("rsm2", v2);
+  }
+  return result;
 }
 }  // namespace modeldebug

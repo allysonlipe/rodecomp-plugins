@@ -58,6 +58,8 @@ namespace perf {
   // Makes `hz` the rate the sampler runs at, and returns to after a SetSampleRate with seconds. A rate asked for a
   // while keeps running until its end. Any thread.
   void SetConfiguredSampleRate(int hz);
+  // Main-thread samples recorded since startup, including those no longer in the ring.
+  std::uint64_t MainSamples();
   // Main-thread samples taken over the last whole second.
   int AchievedSampleRate();
   // Whether the sampler waits on a high-resolution timer; without one it can't go much above the system tick (64 Hz

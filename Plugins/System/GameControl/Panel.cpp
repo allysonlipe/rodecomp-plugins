@@ -2,13 +2,15 @@
 // as the game polls it outside WindowProc). An owned,
 // non-activating palette leaves focus in the game. Only UpdatePanel calls plugins.
 #include "Control.h"
-#include "GameControlApi.h"
+#include "Registry.h"
+#include "Explorer.h"
 #include "RoPlugin.h"
 #include "Client/Application/ApplicationWindow.h"
 #include "Client/Mode/CGameMode.h"
 #include <algorithm>
 #include <array>
 #include <set>
+#include <deque>
 #include <string>
 #include <vector>
 
@@ -26,8 +28,7 @@ Event logRing[capacity];
 unsigned head, used, revision;
 std::vector<const ExtensionPanel*> panels;
 // Index-aligned with panels: plugin name and optional settings export.
-struct Owner { std::string plugin; PanelSettings settings; std::string category; };
-std::vector<Owner> owners;
+std::vector<Provider> owners;
 decltype(&WindowProc) nextProc;
 HWND palette;
 const RoHostApi* hostApi;
@@ -57,7 +58,7 @@ std::wstring status;
 std::wstring notice;
 ULONGLONG noticeUntil;
 
-enum class Action { None, Hide, Page, Pause, Errors, Copy, Clear, Control, Save, Fold };
+enum class Action { None, Hide, Page, Pause, Errors, Copy, Clear, Control, Save, Fold, Explore };
 std::set<std::string> folded; // categories collapsed in the sidebar, for this session
 struct Button { RECT box; Action action; int id, value; bool slider=false; };
 std::vector<Button> buttons;
@@ -290,6 +291,7 @@ void Extension(HDC dc) {
   int right=contentR;
   if (owners[page].settings) right=HeadButton(dc,right,L"Save settings",0xE74E,Action::Save,0,Look::Secondary);
   if (restore>=0) right=HeadButton(dc,right,L"Restore",0xE777,Action::Control,restore,Look::Ghost);
+  right=HeadButton(dc,right,L"Explore",0xE721,Action::Explore,0,Look::Primary);
   Heading(dc,p.title,p.description,right);
   if (!ready || values.size()!=p.count) {
     Glyph(dc,{contentL,bodyTop+20,contentR,bodyTop+70},0xE909,faint,icons);
@@ -379,6 +381,7 @@ void Paint(HDC dc) {
   if (page<0) Activity(dc); else Extension(dc);
 }
 void Hide() {
+  CloseExplorer();
   if(dragging>=0) ReleaseCapture();
   dragging=-1;
   visible=false;
@@ -391,6 +394,7 @@ void Activate(Button button) {
   case Action::Page: page=button.id; offset=0; values.clear(); refresh=0; break;
   case Action::Control: if(page>=0) pending.push_back({&panels[page]->controls[button.id],button.value}); break;
   case Action::Save: saveRequested=true; break;
+  case Action::Explore: if(page>=0) OpenExplorer(palette,owners[page].plugin); break;
   case Action::Fold: {
     const std::string& category=owners[button.id].category;
     if (!folded.erase(category)) folded.insert(category);
@@ -495,6 +499,20 @@ void DiscoverPanels() {
         HMODULE module=GetModuleHandleA((name+".dll").c_str());
         auto get=module?reinterpret_cast<GetPanel>(GetProcAddress(module,kPanelExport)):nullptr;
         const auto* panel=get?get():nullptr;
+        const auto registered=[&](const ExtensionPanel* p) {
+          HMODULE dll=nullptr;
+          return GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS|GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                                    reinterpret_cast<LPCWSTR>(p),&dll) && dll==module;
+        };
+        if (!panel && !get && module && GetProcAddress(module,"GameControl_GetExtensionV2") &&
+            std::none_of(panels.begin(),panels.end(),registered)) {
+          // Providers with only actions or datasets still get a sidebar entry and an Explore button.
+          static std::deque<std::pair<std::wstring,ExtensionPanel>> entries;
+          auto& entry=entries.emplace_back();
+          entry.first.assign(name.begin(),name.end());
+          entry.second={entry.first.c_str(),L"Explore actions and data",nullptr,0,nullptr};
+          panel=&entry.second;
+        }
         if(panel && !GameControl_RegisterPanel(panel)) hostApi->Log("%s: invalid panel from %s",kName,name.c_str());
         else if(panel) owners.back()={name,reinterpret_cast<PanelSettings>(GetProcAddress(module,kSettingsExport))};
       }
@@ -518,6 +536,16 @@ void DiscoverPanels() {
       owner.plugin.assign(file.begin(),file.end());
     }
     owner.category=PluginCategory(owner.plugin);
+    owner.panel=panels[i];
+    owner.bindings=Bind(owner);
+    owner.version=hostApi->PluginVersion(owner.plugin.c_str());
+    if(!owner.version) owner.version="";
+    module=GetModuleHandleA((owner.plugin+".dll").c_str());
+    if(module) {
+      auto get=reinterpret_cast<GetExtensionV2>(GetProcAddress(module,"GameControl_GetExtensionV2"));
+      if(get) owner.api=get();
+      owner.settings=reinterpret_cast<PanelSettings>(GetProcAddress(module,kSettingsExport));
+    }
   }
   order.resize(panels.size());
   for(int i=0;i<int(order.size());++i) order[i]=i;
@@ -576,7 +604,7 @@ void LogAction(const char* tool,bool failed,ULONGLONG elapsed) {
   ReleaseSRWLockExclusive(&logLock);
 }
 extern "C" GAMECONTROL_API bool GameControl_RegisterPanel(const ExtensionPanel* p) {
-  if(!p || !p->title || !p->description || !p->controls || !p->count) return false;
+  if(!p || !p->title || !p->description || (p->count && !p->controls)) return false;
   for(auto existing:panels) if(!wcscmp(existing->title,p->title)) return false;
   for(unsigned i=0;i<p->count;++i) {
     const auto& c=p->controls[i];
@@ -602,80 +630,14 @@ std::string Save(unsigned index) {
   owner.settings(true);
   return std::to_string(values.size())+(values.size()==1?" setting saved":" settings saved");
 }
-std::string Utf8(const wchar_t* text) {
-  const int size=WideCharToMultiByte(CP_UTF8,0,text,-1,nullptr,0,nullptr,nullptr);
-  std::string result(size>0?size-1:0,'\0');
-  if(size>1) WideCharToMultiByte(CP_UTF8,0,text,-1,result.data(),size,nullptr,nullptr);
-  return result;
 }
-Json Describe(const ExtensionPanel& p,CGameMode& game) {
-  constexpr const char* kinds[]={"choice","toggle","range","action","time"};
-  Json controls(jsoncons::json_array_arg);
-  for(unsigned i=0;i<p.count;++i) {
-    const auto& c=p.controls[i];
-    Json control(jsoncons::json_object_arg,{{"index",i},{"label",Utf8(c.label)},{"kind",kinds[int(c.kind)]}});
-    if(c.kind==ControlKind::Choice) {
-      Json choices(jsoncons::json_array_arg);
-      for(int j=0;j<=c.maximum;++j) choices.push_back(Utf8(c.choices[j]));
-      control.insert_or_assign("choices",std::move(choices));
-    } else if(c.kind!=ControlKind::Action) {
-      control.insert_or_assign("minimum",c.minimum);
-      control.insert_or_assign("maximum",c.maximum);
-    }
-    if(c.read) control.insert_or_assign("value",c.read(game));
-    controls.push_back(std::move(control));
-  }
-  wchar_t text[256]={};
-  if(p.status) p.status(game,text,static_cast<unsigned>(std::size(text)));
-  const auto index=std::find(panels.begin(),panels.end(),&p)-panels.begin();
-  return Json(jsoncons::json_object_arg,{{"title",Utf8(p.title)},{"description",Utf8(p.description)},
-                                         {"status",Utf8(text)},{"saveable",owners[index].settings!=nullptr},
-                                         {"controls",std::move(controls)}});
-}
-}
-Json RunPanels(Tool tool,const Json& args,CGameMode& game) {
+const std::vector<Provider>& Providers() {
   DiscoverPanels();
-  const ExtensionPanel* panel=nullptr;
-  if(args.contains("panel")) {
-    const auto title=args.at("panel").as_string();
-    for(auto p:panels) if(Utf8(p->title)==title) panel=p;
-    if(!panel) throw std::invalid_argument("Unknown panel; see game_panels.");
-  }
-  if(tool==Tool::Panels) {
-    if(panel) return Describe(*panel,game);
-    Json list(jsoncons::json_array_arg);
-    for(auto p:panels) list.push_back(Describe(*p,game));
-    return list;
-  }
-  const auto& selector=args.at("control");
-  const PanelControl* control=nullptr;
-  if(selector.is_uint64()) {
-    if(selector.as<uint64_t>()<panel->count) control=&panel->controls[selector.as<unsigned>()];
-  } else if(selector.is_string()) {
-    for(unsigned i=0;i<panel->count;++i) if(Utf8(panel->controls[i].label)==selector.as_string()) control=&panel->controls[i];
-  }
-  if(!control) throw std::invalid_argument("Unknown control; give its index or exact label from game_panels.");
-  int value=0;
-  if(control->kind!=ControlKind::Action) {
-    if(!args.contains("value")) throw std::invalid_argument("Missing argument: value");
-    const auto& v=args.at("value");
-    if(v.is_bool()) value=v.as<bool>();
-    else if(v.is_int64() && v.as<int64_t>()>=INT_MIN && v.as<int64_t>()<=INT_MAX) value=v.as<int>();
-    else if(v.is_string() && control->kind==ControlKind::Choice) {
-      value=-1;
-      for(int j=0;j<=control->maximum;++j) if(Utf8(control->choices[j])==v.as_string()) value=j;
-    } else throw std::invalid_argument("value must be an integer, a boolean or a choice name.");
-    if(value<control->minimum || value>control->maximum)
-      throw std::invalid_argument("value must be from "+std::to_string(control->minimum)+" to "+std::to_string(control->maximum)+'.');
-  }
-  control->apply(game,value);
-  refresh=0;
-  Json result=Describe(*panel,game);
-  if(args.get_value_or<bool>("save",false))
-    result.insert_or_assign("saved",Save(unsigned(std::find(panels.begin(),panels.end(),panel)-panels.begin())));
-  return result;
+  return owners;
 }
+std::string SaveProvider(const Provider& provider) { return Save(unsigned(&provider-owners.data())); }
 void UpdatePanel(CGameMode* game,ULONGLONG now) {
+  UpdateExplorer(game);
   if(!visible && pending.empty()) return;
   if(game) for(const auto& change:pending) change.control->apply(*game,change.value);
   if(!pending.empty()) {pending.clear();refresh=0;}

@@ -1,6 +1,5 @@
 #include "Control.h"
 #include "GameControlApi.h"
-#include <atomic>
 #include "RoPlugin.h"
 
 #include <winsock2.h>
@@ -12,13 +11,13 @@ namespace gamecontrol {
 namespace {
   SOCKET g_listener = INVALID_SOCKET;
   int g_port;
-  constexpr char kVersion[] = "1.12.0";
+  constexpr char kVersion[] = "2.0.0";
 
   struct ToolInfo {
     Tool tool;
     const char* name;
     const char* description;
-    Parameter parameters[7];
+    Parameter parameters[12];
   };
 
   constexpr ToolInfo kTools[] = {
@@ -77,7 +76,12 @@ namespace {
      "it has also been drawn twice (with CustomUI, its replacement is shown). actors: `actors` {name, kind, count}: at least count (default 1) living actors in sight with "
      "that exact name and/or kind (player, monster, npc, pet, homunculus, mercenary, elemental), as game_actors lists them. "
      "On timeout the error says what was seen last.",
-     {{"until", "string", "ready, login, char_select, game, map, still, settled, stable, frames, window or actors."},
+     {{"until", "string", "ready, login, char_select, game, map, still, settled, stable, frames, window, actors or property."},
+      {"extension","string","With property: plugin id from game_extensions",true},
+      {"path","string","With property: property id or status.field",true},
+      {"equals",nullptr,"With property: exact value (instead of operator and value)",true},
+      {"operator","string","With property: ==, !=, >, >=, < or <=",true},
+      {"value",nullptr,"With property: comparison value",true},
       {"map", "string", "With map: map name, with or without .rsw.", true},
       {"cell", "array", "With map: [x, y], the cell the player must stand on.", true},
       {"frames", "integer", "With still or settled: unchanged frames needed (default 10). With stable: frames between the two shots (default 30). With frames: frames to draw.", true},
@@ -192,18 +196,20 @@ namespace {
      {{"login", "boolean", "Log it in and return its game_state.", true}, {"user", "string", "Login user; default the last game_login's.", true},
       {"password", "string", "Login password; default the last game_login's.", true}, {"slot", "integer", "Character slot; default the last game_login's.", true}}},
     {Tool::Instances, "game_instances", "List the running clients from the instances registry (<client>\\instances\\<pid>.json), marking this one with self.", {}},
-    {Tool::Panels, "game_panels", "List the live-preview panels plugins offer (the Pause/Break panel's tabs): each control's index, label, kind, range, choices and current value, and the panel's status line. Use game_screenshot to see the effect.",
-     {{"panel", "string", "Only this panel title.", true}}},
-    {Tool::PanelSet, "game_panel_set", "Change one panel control, applied immediately on the game thread, and return the panel as game_panels does. Choice takes an index or choice name, Toggle 0/1 or a boolean, Range an integer in range, Time minutes 0-1439; Action ignores value.",
-     {{"panel", "string", "Panel title from game_panels."}, {"control", nullptr, "Control index or exact label."},
-      {"value", nullptr, "New value; omitted for Action.", true},
-      {"save", "boolean", "Also keep the panel's current values in its plugin settings (panels marked saveable).", true}}},
+    {Tool::Extensions,"game_extensions","Discover live extensions and their capabilities. Use game_describe for schema.",{}},
+    {Tool::Describe,"game_describe","Describe an extension's properties, actions, datasets and parameters.",{{"extension","string","Plugin id"}}},
+    {Tool::Get,"game_get","Read current properties and structured status, or a single path.",
+     {{"extension","string","Plugin id"},{"path","string","Property id, status.field or dataset/index[/field]",true}}},
+    {Tool::Set,"game_set","Validate then apply a batch of properties. Use save:true to persist on supported extensions.",
+     {{"extension","string","Plugin id"},{"values","object","Property IDs to new values"},{"save","boolean","Save current settings",true}}},
+    {Tool::Invoke,"game_invoke","Run an action from game_describe and return its result.",
+     {{"extension","string","Plugin id"},{"action","string","Action id"},{"arguments","object","Named action parameters",true}}},
+    {Tool::Query,"game_query","Filter, sort and page a dataset. Filters combine with AND.",
+     {{"extension","string","Plugin id"},{"dataset","string","Dataset id"},{"arguments","object","Dataset parameters",true},
+      {"filter","object","Field to exact value or {contains: text}, {gt: n}, {gte: n}, {lt: n}, {lte: n}, {ne: value}",true},
+      {"search","string","Substring across fields",true},{"fields","array","Columns to return",true},{"sort","string","Column name",true},
+      {"descending","boolean","Reverse sort",true},{"offset","integer","Zero-based start",true},{"limit","integer","Rows 1-256, default 50",true}}},
   };
-
-  // Plugin initialisation has one writer. Publish a batch only once its
-  // descriptors are complete; the server may already be accepting requests.
-  const ExtensionTool* extensions[128];
-  std::atomic<unsigned> published{0};
 
   Json ToolList() {
     Json tools(jsoncons::json_array_arg);
@@ -227,8 +233,6 @@ namespace {
       tools.push_back(std::move(entry));
     };
     for (const auto& tool : kTools) append(tool);
-    const unsigned count = published.load();
-    for (unsigned i = 0; i < count; ++i) append(*extensions[i]);
     return tools;
   }
 
@@ -240,20 +244,9 @@ namespace {
     try {
       const auto name = parameters.get_value_or<std::string>("name", "");
       const auto* tool = std::find_if(std::begin(kTools), std::end(kTools), [&](const ToolInfo& info) { return name == info.name; });
-      const Parameter* params = nullptr;
-      unsigned index = 0;
-      if (tool != std::end(kTools)) params = tool->parameters;
-      else {
-        const unsigned count = published.load();
-        for (; index < count; ++index) if (name == extensions[index]->name) {
-          params = extensions[index]->parameters;
-          break;
-        }
-        if (!params) throw std::invalid_argument("Unknown game tool.");
-      }
-      // Only a registered, process-lifetime name. Never retain caller text,
-      // argument values, responses or exception strings in the activity log.
-      action = tool != std::end(kTools) ? tool->name : extensions[index]->name;
+      if (tool == std::end(kTools)) throw std::invalid_argument("Unknown game tool.");
+      const Parameter* params = tool->parameters;
+      action = tool->name;
       const Json empty(jsoncons::json_object_arg);
       const Json& arguments = parameters.contains("arguments") ? parameters.at("arguments") : empty;
       if (!arguments.is_object()) throw std::invalid_argument("Tool arguments must be an object.");
@@ -279,8 +272,7 @@ namespace {
             (type == "boolean" && !value.is_bool()) || (type == "array" && !value.is_array()) ||
             (type == "object" && !value.is_object())) throw std::invalid_argument(std::string("Invalid argument: ") + parameter.name);
       }
-      if (tool != std::end(kTools)) Call(tool->tool, arguments).dump(text);
-      else Call(Tool::Extension, Json(jsoncons::json_object_arg, {{"index", index}, {"args", arguments}})).dump(text);
+      Call(tool->tool, arguments).dump(text);
     } catch (const std::exception& error) {
       text = error.what();
       failed = true;
@@ -489,32 +481,6 @@ namespace {
       closesocket(socket);
     }
   }
-}
-
-extern "C" GAMECONTROL_API bool GameControl_RegisterTools(const ExtensionTool* tools, unsigned count) {
-  const unsigned base = published.load();
-  if (!tools || !count || count > std::size(extensions) - base) return false;
-  for (unsigned i = 0; i < count; ++i) {
-    const auto& tool = tools[i];
-    if (!tool.name || !tool.description || !tool.invoke || std::string_view(tool.name).substr(0,5) != "game_") return false;
-    const std::string_view name = tool.name;
-    for (const auto& builtin : kTools) if (name == builtin.name) return false;
-    for (unsigned j = 0; j < base+i; ++j) if (name == extensions[j]->name) return false;
-    extensions[base+i] = &tool;
-  }
-  published.store(base+count);
-  return true;
-}
-
-Json RunExtension(CGameMode& game, const Json& request) {
-  const auto& tool = *extensions[request.at("index").as<unsigned>()];
-  std::string args;
-  request.at("args").dump(args);
-  bool success = false;
-  const char* response = tool.invoke(game, tool.name, args.c_str(), &success);
-  if (!response) throw std::runtime_error("Extension did not return a response.");
-  if (!success) throw std::runtime_error(response);
-  return Json::parse(response);
 }
 
 int ServerPort() {

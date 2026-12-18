@@ -177,28 +177,35 @@ namespace {
           store.searchEdit->SetText(query.c_str());
           Command(query.empty() ? ID_OPEN_ITEM_STORE_FIND : ID_FIND)(w);
         };
-        c.Field("query", "Item name", ToUtf8(store.searchEdit->Text()), store.searchEdit->maximum, FieldType::Text, find);
+        // Search on one line: the field takes the width, Find sits at its end.
+        c.Raw("<div class='st-search'>");
+        c.Field("query", "", ToUtf8(store.searchEdit->Text()), store.searchEdit->maximum, FieldType::Text, find);
         c.Button("Find", find);
-        c.BeginRow();
+        c.Raw("</div>");
+        // The category tabs wrap onto a second line instead of running off the window.
+        c.Raw("<div class='st-tabs'>");
         for (int i = 0; i < 8; ++i) c.Tab(categories[i], store.m_sortMode == i, Message(UM_TAB, i));
-        c.EndRow();
-        c.BeginRow();
+        c.Raw("</div><div class='st-sort'><span class='st-sort-label'>Sort</span>");
         const int order = g_session.m_itemAscendingOrder ? 1 : g_session.m_itemDescendingOrder ? 2 : 0;
-        for (int i = 0; i < 3; ++i) c.Tab(i == 0 ? "Default" : i == 1 ? "Ascending" : "Descending", order == i, [i](UIWindow& window) {
+        for (int i = 0; i < 3; ++i) c.Tab(i == 0 ? "Default" : i == 1 ? "A-Z" : "Z-A", order == i, [i](UIWindow& window) {
           auto& w = static_cast<UIItemStoreWnd&>(window);
           w.sortCombo->Select(i);
           w.SendMsg(w.sortCombo, UM_COMBOBOX_SELECTED, i, 0, 0, 0);
         });
-        c.EndRow();
-        c.BeginRow();
-        c.Label("Separate windows");
-        for (int i = 0; i < 8; ++i) if (store.tabs[i]) {
-          c.Tab(categories[i], store.m_tabWindows[i] && store.m_tabWindows[i]->geometry.visible, [i](UIWindow& window) {
-            auto& w = static_cast<UIItemStoreWnd&>(window);
-            w.SetTabChecked(i, !(w.m_tabWindows[i] && w.m_tabWindows[i]->geometry.visible));
-          });
+        c.Raw("</div>");
+        // Rarely used: opening a category in its own window. Kept, but out of the main path (progressive disclosure).
+        bool any = false;
+        for (int i = 0; i < 8; ++i) any = any || store.tabs[i];
+        if (any) {
+          c.Raw("<div class='st-split'><span class='st-sort-label'>Own window</span>");
+          for (int i = 0; i < 8; ++i) if (store.tabs[i]) {
+            c.Check(categories[i], store.m_tabWindows[i] && store.m_tabWindows[i]->geometry.visible, [i](UIWindow& window) {
+              auto& w = static_cast<UIItemStoreWnd&>(window);
+              w.SetTabChecked(i, !(w.m_tabWindows[i] && w.m_tabWindows[i]->geometry.visible));
+            });
+          }
+          c.Raw("</div>");
         }
-        c.EndRow();
       } else if (cart) {
         c.Progress("Slots", g_session.cartCount, g_session.cartMaxCount);
         c.Progress("Weight", g_session.cartWeight, g_session.cartMaxWeight);
@@ -206,15 +213,18 @@ namespace {
         auto& w = static_cast<UIItemStoreFindWnd&>(window);
         c.Label(ToUtf8(w.searchText.c_str())); c.Rich(RichText(w.statusText.c_str()));
       } else c.Rich(RichText(static_cast<UIItemStoreSubWnd&>(window).footerText.c_str()));
+      // The items first, the window's Close last (the title bar has one too).
+      const auto& items = static_cast<UIItemBaseWnd&>(window).items;
+      c.Raw("<div class='st-items'>");
+      if (items.empty()) c.Raw("<div class='st-empty'>No items here. Drag items from your inventory.</div>");
+      for (const auto& item : items) c.Item(item, {}, cart ? DRAG_ITEM_MERCHANT_INVENTORY : DRAG_ITEM_STORAGE);
+      c.Raw("</div>");
+      c.BeginActions();
       if (cart || Id() == WID_ITEMSTOREWND || Id() == WID_ITEMSTOREFINDWND) c.Button("Close", Command(ID_CLOSE));
       else c.Button("Close", [](UIWindow& window) {
         if (auto* store = g_windowMgr.itemStoreWnd) store->SetTabChecked(static_cast<UIItemStoreSubWnd&>(window).tabIndex, false);
       });
-      const auto& items = static_cast<UIItemBaseWnd&>(window).items;
-      if (items.empty()) c.Label("No items");
-      c.BeginRow();
-      for (const auto& item : items) c.Item(item, {}, cart ? DRAG_ITEM_MERCHANT_INVENTORY : DRAG_ITEM_STORAGE);
-      c.EndRow();
+      c.EndActions();
     }
   };
 }
@@ -222,6 +232,17 @@ namespace {
 namespace cui {
   std::string TradeSheet() {
     return R"RCSS(
+/* Storage and cart: a search line, wrapping tabs, then the items. */
+.st-search { display: flex; flex-direction: row; align-items: center; margin-bottom: 6dp; }
+.st-search .cc-field { flex: 1 1 0dp; min-width: 0; margin: 0 6dp 0 0; }
+.st-search .cc-button { flex: 0 0 auto; margin: 0; }
+.st-tabs, .st-sort, .st-split { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; margin-bottom: 4dp; }
+.st-tabs .cui-tab, .st-sort .cui-tab { flex: 0 0 auto; }
+.st-sort-label { flex: 0 0 auto; margin-right: 6dp; color: #MUTED; font-size: 12dp; }
+.st-split .cc-check { flex: 0 0 auto; }
+.st-items { display: block; min-height: 120dp; max-height: 40vh; overflow-y: auto; margin-top: 4dp; padding: 4dp;
+  border-radius: 6dp; background-color: #TRACK; }
+.st-empty { display: block; padding: 40dp 8dp; text-align: center; color: #MUTED; }
 .cui-trade .trade-cols { display: flex; flex-direction: row; }
 .cui-trade .trade-col { display: flex; flex-direction: column; flex: 1 1 0dp; min-width: 0dp; margin: 0 4dp;
   padding: 8dp; border-radius: 6dp; background-color: #TRACK; border: 1dp #BORDER; }

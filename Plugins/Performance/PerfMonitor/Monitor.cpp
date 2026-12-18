@@ -50,6 +50,7 @@ namespace perf {
     std::vector<Thread> g_threads;
     std::vector<std::uint32_t> g_samples[2];
     int g_generation;
+    std::uint64_t g_mainSamples;
     ProcessStats g_process;
     TcpStats g_tcp;
 
@@ -265,6 +266,7 @@ namespace perf {
         words.push_back(static_cast<std::uint32_t>(capture.time >> 32));
         words.insert(words.end(), capture.frames, capture.frames + capture.count);
       }
+      g_mainSamples += main;
       ReleaseSRWLockExclusive(&g_lock);
       return main;
     }
@@ -627,6 +629,13 @@ namespace perf {
     if (g_rateUntil.load(std::memory_order_acquire) == 0) {
       SetSampleRate(hz, 0);
     }
+  }
+
+  std::uint64_t MainSamples() {
+    AcquireSRWLockShared(&g_lock);
+    const auto count = g_mainSamples;
+    ReleaseSRWLockShared(&g_lock);
+    return count;
   }
 
   int AchievedSampleRate() {

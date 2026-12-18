@@ -12,15 +12,15 @@
 //   presented through CRenderer::LockBackBuffer (PluginRenderer::LockBackBuffer, the renderer's own ReadScene).
 //   RendererCore offers no asynchronous readback yet, so that read waits for the frame on the GPU.
 // - Hotkey: polled in the same CMode::TakeScreenshot detour, only while the game window has the focus.
-// - GameControl: a panel (GameControl_GetPanelV1) and the tools game_video_start / game_video_stop, registered
-//   through GameControl.dll's GameControl_RegisterTools when that plugin is loaded (no dependency).
+// - GameControl discovers the panel and recording operations through optional exports (no dependency).
 // - ShutdownManagers (hooked): a recording still running when the game closes is finished, so the file plays.
 #include "RoPlugin.h"
 
 #include "Capture.h"
 #include "Encoder.h"
 #include "Selector.h"
-#include "../../System/GameControl/GameControlApi.h"
+#include "../../System/GameControl/ExtensionApi.h"
+#include <jsoncons/json.hpp>
 
 #include "Client/Application/ApplicationWindow.h"
 #include "Client/Application/Launcher.h"
@@ -144,7 +144,9 @@ namespace recorder {
       g_keyHeld = down;
     }
 
-    // ---- GameControl tools -------------------------------------------------------------------------------------
+    // ---- GameControl extension ---------------------------------------------------------------------------------
+
+    using Json = jsoncons::ojson;
 
     std::string Utf8(const std::wstring& text) {
       std::string out(text.size() * 3 + 1, '\0');
@@ -154,111 +156,154 @@ namespace recorder {
       return out;
     }
 
-    std::string JsonString(const std::string& text) {
-      std::string out = "\"";
-      for (const char c : text) {
-        if (c == '"' || c == '\\') out += '\\', out += c;
-        else if (static_cast<unsigned char>(c) < 0x20) {
-          char escaped[8];
-          std::snprintf(escaped, sizeof(escaped), "\\u%04x", c);
-          out += escaped;
-        } else out += c;
-      }
-      return out + "\"";
+    Json AreaInfo(const Area& a) {
+      return Json(jsoncons::json_object_arg, {{"full", a.Full()}, {"x", a.x}, {"y", a.y},
+        {"width", a.Full() && g_renderer ? int(g_renderer->viewport.width) : a.width},
+        {"height", a.Full() && g_renderer ? int(g_renderer->viewport.height) : a.height}});
     }
 
-    const char* InvokeTool(CGameMode&, const char* name, const char* arguments, bool* success) {
+    const char* RecorderStatus(CGameMode&) {
+      static std::string reply;
+      constexpr const char* states[] = {"idle", "recording", "saving", "failed"};
+      Status s;
+      Read(s);
+      Json result(jsoncons::json_object_arg, {{"state", states[static_cast<int>(s.state)]},
+        {"recording", s.state == State::Recording}, {"path", Utf8(s.path)}, {"frames", s.frames},
+        {"dropped", s.dropped}, {"seconds", s.seconds}, {"bytes", s.bytes}, {"error", Utf8(s.error)},
+        {"start_error", Utf8(g_lastError)}, {"area", AreaInfo(g_config.area)}, {"selecting", Selecting()},
+        {"codec", kCodecs[static_cast<int>(g_config.codec)]}, {"quality", kQualities[static_cast<int>(g_config.quality)]},
+        {"encoder", kEncoders[static_cast<int>(g_config.encoder)]}, {"max_fps", g_config.maxFps},
+        {"folder", Utf8(g_config.folder)}, {"hotkey", kHotkeys[static_cast<int>(g_hotkey)]}});
+      if (s.frames) {
+        result["actual_codec"] = s.hevc ? "HEVC" : "H264";
+        result["hardware"] = s.hardware;
+      }
+      if (s.area.width) {
+        auto clip = AreaInfo(s.area);
+        clip["full"] = s.full;
+        result["clip_area"] = std::move(clip);
+      }
+      reply.clear();
+      result.dump(reply);
+      return reply.c_str();
+    }
+
+    const char* Invoke(CGameMode&, const char* id, const char* arguments, bool* success) {
       static std::string reply;
       Status status;
-      const bool areaTool = std::strcmp(name, "game_video_area") == 0;
-      if (areaTool || std::strcmp(name, "game_video_start") == 0) {
-        const auto args = jsoncons::ojson::parse(arguments);
-        if (areaTool && args.empty()) {
-          const auto& a = g_config.area;
-          char result[192];
-          std::snprintf(result, sizeof(result), "{\"full\":%s,\"x\":%d,\"y\":%d,\"width\":%d,\"height\":%d,\"selecting\":%s}",
-                        a.Full() ? "true" : "false", a.x, a.y, a.Full() ? int(g_renderer->viewport.width) : a.width,
-                        a.Full() ? int(g_renderer->viewport.height) : a.height, Selecting() ? "true" : "false");
-          reply = result;
+      *success = false;
+      reply.clear();
+      if (std::strcmp(id, "stop") == 0) {
+        const bool was = Recording();
+        StopRecording();
+        Read(status);
+        Json(jsoncons::json_object_arg, {{"was_recording", was}, {"path", Utf8(status.path)}, {"frames", status.frames},
+          {"dropped", status.dropped}, {"seconds", status.seconds}, {"bytes", status.bytes}}).dump(reply);
+      } else {
+        const bool setArea = std::strcmp(id, "set_area") == 0;
+        const auto args = Json::parse(arguments);
+        if (setArea && args.empty()) {
+          auto area = AreaInfo(g_config.area);
+          area["selecting"] = Selecting();
+          area.dump(reply);
           *success = true;
           return reply.c_str();
         }
         if (Recording()) {
           Read(status);
           reply = "Already recording to " + Utf8(status.path) + ".";
-          *success = false;
           return reply.c_str();
         }
-        Config config = g_config;
-        if (areaTool && args.size() == 1 && args.get_value_or<bool>("full", false)) {
-          config.area = {};
+        Area area = g_config.area;
+        if (setArea && args.size() == 1 && args.get_value_or<bool>("full", false)) {
+          area = {};
         } else if (!args.empty()) {
           auto pixel = [&](const char* key) {
             if (!args.contains(key)) return -1;
             const auto v = args.at(key).as<std::uint64_t>();
             return v <= INT_MAX ? static_cast<int>(v) : -1;
           };
-          config.area = {pixel("x"), pixel("y"), pixel("width"), pixel("height")};
-          if (args.size() != 4 || !g_renderer || !config.area.Fits(g_renderer->viewport.width, g_renderer->viewport.height)) {
-            *success = false;
+          area = {pixel("x"), pixel("y"), pixel("width"), pixel("height")};
+          if (args.size() != 4 || !g_renderer || !area.Fits(g_renderer->viewport.width, g_renderer->viewport.height)) {
             return "Supply x,y,width,height inside the window; dimensions must be even and at least 64.";
           }
         }
-        if (areaTool) {
+        if (setArea) {
           CancelSelection();
-          g_config.area = config.area;
+          g_config.area = area;
           g_lastError.clear();
           *success = true;
           return "{\"applied\":true}";
         }
+        Config config = g_config;
+        config.area = area;
         if (!StartRecording(config)) {
           reply = Utf8(g_lastError) + ".";
-          *success = false;
           return reply.c_str();
         }
         Read(status);
-        reply = "{\"recording\":true,\"path\":" + JsonString(Utf8(status.path)) + "}";
-      } else {
-        const bool was = Recording();
-        StopRecording();
-        Read(status);
-        char numbers[160];
-        std::snprintf(numbers, sizeof(numbers), ",\"frames\":%u,\"dropped\":%u,\"seconds\":%.2f,\"bytes\":%llu}", status.frames,
-                      status.dropped, status.seconds, status.bytes);
-        reply = std::string("{\"was_recording\":") + (was ? "true" : "false") + ",\"path\":" + JsonString(Utf8(status.path)) + numbers;
+        Json(jsoncons::json_object_arg, {{"recording", true}, {"path", Utf8(status.path)}}).dump(reply);
       }
       *success = true;
       return reply.c_str();
     }
 
-    const gamecontrol::ExtensionTool kTools[] = {
-      {"game_video_start", "Record MP4 using the panel area, or supply all four pixel coordinates for this clip only.",
-       {{"x", "integer", "Left edge from game origin", true}, {"y", "integer", "Top edge from game origin", true},
-        {"width", "integer", "Even width, at least 64", true}, {"height", "integer", "Even height, at least 64", true}}, InvokeTool},
-      {"game_video_area", "Read the panel crop, set all four values or reset with full:true. Persist with game_panel_set save:true.",
-       {{"x", "integer", "Left edge", true}, {"y", "integer", "Top edge", true}, {"width", "integer", "Even width", true},
-        {"height", "integer", "Even height", true}, {"full", "boolean", "Reset to full screen", true}}, InvokeTool},
-      {"game_video_stop",
-       "Stop the recording. The file is finished in the background: frames, dropped frames, seconds and bytes so far are returned.",
-       {}, InvokeTool},
-    };
-
-    void RegisterTools() {
-      static bool tried = false;
-      if (tried) return;
-      tried = true;
-      const HMODULE control = GetModuleHandleA("GameControl.dll");
-      using Register = bool (*)(const gamecontrol::ExtensionTool*, unsigned);
-      const auto registerTools = control ? reinterpret_cast<Register>(GetProcAddress(control, "GameControl_RegisterTools")) : nullptr;
-      if (registerTools && !registerTools(kTools, static_cast<unsigned>(std::size(kTools)))) {
-        g_host->Log("%s: GameControl refused the recording tools", kName);
+    const char* Recordings(CGameMode&, const char*, const char*, bool* success) {
+      static std::string reply;
+      *success = false;
+      std::wstring folder = g_config.folder;
+      while (!folder.empty() && (folder.back() == L'\\' || folder.back() == L'/')) folder.pop_back();
+      folder += L'\\';
+      WIN32_FIND_DATAW file;
+      const HANDLE search = FindFirstFileW((folder + L"RO_*.mp4").c_str(), &file);
+      if (search == INVALID_HANDLE_VALUE) {
+        const DWORD error = GetLastError();
+        if (error != ERROR_FILE_NOT_FOUND && error != ERROR_PATH_NOT_FOUND) return "Cannot open the recording folder.";
+        *success = true;
+        return "[]";
       }
+      Status status;
+      Read(status);
+      reply = "[";
+      do {
+        if (file.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) continue;
+        const std::wstring path = folder + file.cFileName;
+        const bool active = (status.state == State::Recording || status.state == State::Saving) && path == status.path;
+        const auto bytes = (std::uint64_t(file.nFileSizeHigh) << 32) | file.nFileSizeLow;
+        const auto& time = file.ftLastWriteTime;
+        const auto ticks = (std::uint64_t(time.dwHighDateTime) << 32) | time.dwLowDateTime;
+        if (reply.size() > 1) reply += ',';
+        Json(jsoncons::json_object_arg, {{"name", Utf8(file.cFileName)}, {"path", Utf8(path)}, {"bytes", bytes},
+          {"modified_ms", static_cast<std::int64_t>(ticks / 10000) - 11644473600000LL}, {"active", active}}).dump(reply);
+      } while (FindNextFileW(search, &file));
+      const DWORD end = GetLastError();
+      FindClose(search);
+      if (end != ERROR_NO_MORE_FILES) return "Cannot finish reading the recording folder.";
+      reply += ']';
+      *success = true;
+      return reply.c_str();
     }
+
+    const gamecontrol::Operation kActions[] = {
+      {"start", "Record MP4 using the panel area, or supply all four pixel coordinates for this clip only.",
+       {{"x", "integer", "Left edge from game origin", true}, {"y", "integer", "Top edge from game origin", true},
+        {"width", "integer", "Even width, at least 64", true}, {"height", "integer", "Even height, at least 64", true}}, Invoke, nullptr},
+      {"set_area", "Read the panel crop with no arguments, set all four values or reset with full:true.",
+       {{"x", "integer", "Left edge", true}, {"y", "integer", "Top edge", true}, {"width", "integer", "Even width, at least 64", true},
+        {"height", "integer", "Even height, at least 64", true}, {"full", "boolean", "Reset to full screen", true}}, Invoke, nullptr},
+      {"stop", "Stop recording. The file finishes in the background; returns frames, dropped frames, seconds and bytes so far.",
+       {}, Invoke, nullptr},
+    };
+    const gamecontrol::Operation kDatasets[] = {
+      {"recordings", "RO_*.mp4 in the video folder. modified_ms is Unix time; active includes saving.",
+       {}, Recordings, "name,path,bytes,modified_ms,active"},
+    };
+    const gamecontrol::ExtensionV2 kExtension = {
+      kActions, unsigned(std::size(kActions)), kDatasets, unsigned(std::size(kDatasets)), RecorderStatus};
 
     struct ModeHook : CMode {
       void TakeScreenshotDetour() {
         (this->*g_takeScreenshot)();
-        RegisterTools();
         PollHotkey();
         if (!g_nativePresented && (Recording() || g_readbackAsked)) CapturePluginFrame();
         g_nativePresented = false;
@@ -346,6 +391,8 @@ namespace recorder {
       kControls, static_cast<unsigned>(std::size(kControls)), PanelStatus};
   }
 }
+
+RO_PLUGIN_EXPORT const gamecontrol::ExtensionV2* GameControl_GetExtensionV2() { return &recorder::kExtension; }
 
 RO_PLUGIN_EXPORT const gamecontrol::ExtensionPanel* GameControl_GetPanelV1() {
   return &recorder::kPanel;

@@ -8,7 +8,7 @@
 //      blade, aside within the widest sway).
 //   4. Grass: per pixel of a tile that can reach a root, the roots below it from the farthest a blade reaches; the
 //      first that reaches it gives its colour (the root's ground colour, darker at the foot, lighter at the tip; a
-//      flower's head; a dew drop's glint). The blades sway in the wind and lean away from and are trodden down by the
+//      flower's head). The blades sway in the wind and lean away from and are trodden down by the
 //      steps of the last moments.
 // Texture reads go through Fetch (point sampling at a texel centre from a size passed in): Direct3D 9's shaders have
 // no integer loads, and their sampler sizes would be the FX file's, not the textures'. Integer operators the
@@ -34,7 +34,7 @@ uniform float4 Rt;      // the camera in the world (r9..r11)
 uniform float4 Proj;    // f0, f1, cx, cy: view x, y per z -> game pixels; the screen's centre
 uniform float4 Decode;  // depth d -> view z = x / (1 - d / y); scale (target pixels per game pixel); unused
 uniform float4 Pix;     // width, height, rows (2: roots on every second row), the water's top
-uniform float4 Blade;   // longest blade (pixels), share of spots with a blade, share of flowers, dew
+uniform float4 Blade;   // longest blade (pixels), share of spots with a blade, share of flowers, unused
 uniform float4 Misc;    // time, steps (1: the grid holds some), flowers' palette, mask rows
 uniform float4 Wind;    // the wind's way times its strength (x, z)
 uniform float4 Steps;   // the steps' grid: its corner (x, z), one over a texel's side, texels a side
@@ -257,12 +257,6 @@ float4 PSGrass(float4 pos : SV_Position) : SV_Target {
     if (up > height) continue;
     float3 colour = g.rc * lerp(0.65, 1.25, up / max(height, 1e-3));
     if (head) colour = flowerColour(hash12(g.id + 17.9), int(Misc.z + 0.5)) * (0.75 + 0.4 * g.rc.g);
-    if (Blade.w > 0.0 && up > height * 0.85) {  // a dew drop on the tip, now and then catching the sun
-      // slowly, over 10 to 25 seconds, and never whiter than half way (see GrassWorld's dewGlint)
-      float seed = hash12(g.id + 43.1);
-      float glint = 0.5 * pow(saturate(sin(t * (0.25 + seed * 0.35) + seed * 40.0)), 6.0) * step(0.8, seed);
-      colour = lerp(colour, float3(1.0, 1.0, 0.97), glint * Blade.w);
-    }
     return float4(colour, 1.0);
   }
   if (longest >= 0) discard;  // no blade reaches this pixel
@@ -439,7 +433,7 @@ technique Grass {
     Set(kProj, in.f0, in.f1, in.cx, in.cy);
     Set(kDecode, in.nearZ, in.farScale, k, 0.0f);
     Set(kPix, static_cast<float>(w), static_cast<float>(h), rows, in.waterTop + 0.05f);
-    Set(kBlade, longest, 0.65f * static_cast<float>(std::clamp(g_settings.amount, 0, 100)) / 100.0f, in.flowers, in.dew);
+    Set(kBlade, longest, 0.65f * static_cast<float>(std::clamp(g_settings.amount, 0, 100)) / 100.0f, in.flowers, 0.0f);
     Set(kMisc, in.time, held ? 1.0f : 0.0f, static_cast<float>(in.palette), static_cast<float>(maskHeight));
     Set(kWind, in.wind[0], in.wind[1], 0.0f, 0.0f);
     Set(kSteps, in.trample.originX, in.trample.originZ, 1.0f / in.trample.cell, static_cast<float>(TrampleGrid::kSide));

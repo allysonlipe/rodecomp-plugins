@@ -24,7 +24,8 @@
 #include "RoPlugin.h"
 
 #include "CustomUI.h"
-#include "../../System/GameControl/GameControlApi.h"
+#include "../../System/GameControl/ExtensionApi.h"
+#include <jsoncons/json.hpp>
 
 #include "Client/Application/ApplicationWindow.h"
 #include "Client/Input/Mouse.h"
@@ -32,6 +33,8 @@
 #include "Client/Mode/ModeDragState.h"
 #include "Client/Mode/ModeMessage.h"
 #include "Client/Mode/ModeMgr.h"
+#include "UI/Dialogs/UIRPImageWnd.h"
+#include "UI/Window/WindowId.h"
 #include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
 
@@ -68,10 +71,23 @@ namespace {
         if (window && window->geometry.visible && hidden.m_count < kMax) {
           hidden.m_entries[hidden.m_count++] = {id, window};
           window->geometry.visible = 0;
+          // The creator adds a separate, unregistered bitmap of an empty native roster.
+          if (id == WID_NEWMAKECHARWND) {
+            for (auto* layer : g_windowMgr.rendered) {
+              auto* image = dynamic_cast<UIRPImageWnd*>(layer);
+              if (image && image->geometry.visible && image->m_imageName.find("\\make_character_ver2\\bg_back2.tga") != std::string::npos) {
+                hidden.m_backdrop = image;
+                image->geometry.visible = 0;
+                break;
+              }
+            }
+          }
         }
       });
     }
     ~Hidden() {
+      const auto& layers = g_windowMgr.rendered;
+      if (m_backdrop && std::find(layers.begin(), layers.end(), m_backdrop) != layers.end()) m_backdrop->geometry.visible = 1;
       // A window the original destroyed is no longer in the map: only those still there are shown again.
       for (int i = 0; i < m_count; ++i) {
         if (cui::Lookup(m_entries[i].id) == m_entries[i].window) {
@@ -87,6 +103,7 @@ namespace {
       UIWindow* window;
     };
 
+    UIWindow* m_backdrop = nullptr;
     Entry m_entries[kMax];
     int m_count = 0;
   };
@@ -176,6 +193,26 @@ namespace {
     return found == std::end(kThemes) ? 0 : static_cast<int>(found - std::begin(kThemes));
   }
 
+  const char* InterfaceStatus(CGameMode&) {
+    static std::string reply;
+    const auto usage = cui::CurrentUsage();
+    const auto& settings = cui::g_settings;
+    reply.clear();
+    jsoncons::ojson(jsoncons::json_object_arg, {{"enabled", cui::Enabled()}, {"started", usage.started},
+      {"failed", usage.failed}, {"replaced", usage.replaced}, {"shown", usage.shown},
+      {"theme", settings.theme}, {"scale", settings.scale}, {"opacity", settings.opacity}}).dump(reply);
+    return reply.c_str();
+  }
+
+  const gamecontrol::Operation kDatasets[] = {
+    {"windows", "CustomUI windows with current game IDs, visibility, shown bounds in pixels and saved or dragged positions.",
+     {}, [](CGameMode&, const char*, const char*, bool* success) {
+       *success = true;
+       return cui::WindowsJson();
+     }, "key,id,replaced,shown,placed,follows_game,x,y,width,height"},
+  };
+  const gamecontrol::ExtensionV2 kExtension = {nullptr, 0, kDatasets, unsigned(std::size(kDatasets)), InterfaceStatus};
+
   using gamecontrol::ControlKind;
   const gamecontrol::PanelControl kControls[] = {
     {L"Custom interface", ControlKind::Toggle, nullptr, 0, 1, [](CGameMode&) { return int(cui::Enabled()); },
@@ -222,6 +259,7 @@ namespace {
 }
 
 RO_PLUGIN_EXPORT const gamecontrol::ExtensionPanel* GameControl_GetPanelV1() { return g_installed ? &kPanel : nullptr; }
+RO_PLUGIN_EXPORT const gamecontrol::ExtensionV2* GameControl_GetExtensionV2() { return g_installed ? &kExtension : nullptr; }
 
 // The switch is for this session only: whether CustomUI runs is the plugin's own enabled state.
 RO_PLUGIN_EXPORT const char* GameControl_PanelSettingsV1(bool written) {

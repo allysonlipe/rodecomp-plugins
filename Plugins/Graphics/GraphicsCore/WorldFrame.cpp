@@ -15,7 +15,8 @@
 
 namespace enhanced {
   namespace {
-    constexpr int kBackendDX12 = 3;  // RendererDX12's render system
+    // The plugin renderers' render systems (RendererCoreApi.h): 3 DirectX 12, 4 OpenGL, 5 Vulkan.
+    constexpr int kFirstPluginBackend = 3, kLastPluginBackend = 5;
 
     RenderSystemHolder* (*g_holder)();
     void (CView::*g_render)();
@@ -41,7 +42,7 @@ namespace enhanced {
     struct ViewHook : CView {
       void RenderDetour() {
         const int backend = Backend();
-        g_inWorld = backend == RENDER_BACKEND_DX9 || backend == kBackendDX12;
+        g_inWorld = backend == RENDER_BACKEND_DX9 || (backend >= kFirstPluginBackend && backend <= kLastPluginBackend);
         // First: every feature below reads this frame's time of day.
         UpdateSky(g_inWorld);
         // Read each frame: the panel turns effects on and off while the game runs.

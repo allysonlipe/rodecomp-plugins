@@ -26,7 +26,7 @@ namespace grass {
 
   struct Settings {
     int amount;    // 0..100
-    bool flowers, dew, thin;
+    bool flowers, thin;
     Mode mode;
     int distance;  // World: ground cells around the camera's target the tufts reach
     bool shown = true;  // GameControl: hide the grass for this session
@@ -41,7 +41,7 @@ namespace grass {
   extern std::atomic<float> g_targetScale;
 
   // World: the share of tufts kept `distance` from the camera's target along the ground: all up to `full`, then
-  // falling with the square of the distance (the far tufts drawn wider instead, so the field still covers).
+  // falling with the square of the distance only in the outer field.
   float KeptAt(float distance, float full);
 
   // The steps' hold on the blades in a grid over the ground around them (128 x 128, RGBA bytes: the push along x and z
@@ -72,7 +72,7 @@ namespace grass {
   constexpr float kTuftStep = 0.8f;    // a tuft or none every kTuftStep units each way
   constexpr float kTallest = 5.2f;     // world units
   constexpr std::uint32_t kTuftVertices = 18;
-  constexpr float kTuftFull = 45.0f;    // every tuft up to it from the camera's target
+  constexpr float kTuftFull = 80.0f;    // full density to half the maximum field radius
   constexpr float kTuftReach = 160.0f;  // none past it (chunks kept no farther)
   struct BladeVertex {
     float x, y, z;
@@ -107,7 +107,6 @@ namespace grass {
     float amount;           // 0..0.65: the share of spots with a blade
     float flowers;          // the share of blades that can be flowers (0: none)
     int palette;            // the flowers' colours
-    float dew;              // 0..1
     float wind[2];          // the shared wind's way times its strength (0: none)
     float waterTop;         // no blades below it (up is -y)
     float time;             // seconds within the hour

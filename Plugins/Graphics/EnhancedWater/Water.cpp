@@ -429,9 +429,14 @@ namespace enhanced {
     }
 
     bool IsQuad(const void* command, void*) {
+      // Water cells are 4-vertex commands (DrawQuad refuses others), so the rest skip the original-command lookup.
+      if (static_cast<const RenderCommand*>(command)->vertexCount != 4) return false;
       const auto& quads = g_published[RenderLayer_DrawingIndex() & 1].quads;
       return !quads.empty() && quads.Find(RenderLayer_OriginalCommand(command)) != nullptr;
     }
+
+    // A frame without water cells: IsQuad accepts nothing in it.
+    bool HasQuads(unsigned published, unsigned) { return !g_published[published & 1].quads.empty(); }
 
     bool DrawQuad(const RenderLayerDraw& draw, void*) {
       auto& published = g_published[draw.frame->publishedIndex & 1];
@@ -516,6 +521,7 @@ namespace enhanced {
            ro::HookVirtual<&GroundGeometry::UpdateWater>(host, &GroundHook::UpdateDetour, g_update, kName) &&
            ro::Hook(host, &GroundGeometry::DrawWaterCell, &GroundHook::DrawDetour, g_draw, kName) &&
            RenderLayer_AddPublishCallback(&Publish, nullptr) && RenderLayer_AddDrawCallback(&DrawQuad, nullptr, &IsQuad) &&
+           (RenderLayer_SetDrawDemand(&DrawQuad, &HasQuads), true) &&
            (!GpuTiming() || RenderLayer_AddStageCallback(&MarkWater, nullptr)) &&
            RenderLayer_AddReleaseCallback(&Release, nullptr);
   }

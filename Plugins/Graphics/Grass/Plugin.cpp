@@ -1,8 +1,8 @@
 // Grass: blades growing out of the green ground of fields and towns, swaying, trodden down where characters and
-// monsters step, with flowers in patches and morning dew. DirectX 9 and 12, through RenderLayer; DirectX 7 has none.
+// monsters step, with flowers in patches. DirectX 9 and 12, through RenderLayer; DirectX 7 has none.
 // Hooks nothing: RenderLayer's publish callback gathers each frame's inputs on the game's thread (Grass.cpp), its
 // opaque stage callback draws, after the map's ground and models and before the characters.
-// Settings: Grass (on/off), GrassAmount (0-100), Flowers, Dew, Thin (World: half the far blades; Screen: roots on
+// Settings: Grass (on/off), GrassAmount (0-100), Flowers, Thin (World: half the far blades; Screen: roots on
 // every second row), Mode (World: blades kept on the GPU per chunk of ground, GrassMap.cpp and GrassWorld.cpp;
 // Screen: the original four screen passes, GrassEffect.cpp, also drawn when World cannot run on the device) and
 // Distance (World: ground cells around the camera that keep blades). The blades are always trodden down by steps.
@@ -58,7 +58,6 @@ namespace grass {
       {L"Distance (cells)", gamecontrol::ControlKind::Range, nullptr, 16, 96, [](CGameMode&) { return g_settings.distance; },
        [](CGameMode&, int v) { g_settings.distance = v; }},
       Toggle<&Settings::flowers, true>(L"Flowers"),
-      Toggle<&Settings::dew, false>(L"Morning dew"),
       Toggle<&Settings::thin, false>(L"Faster grass"),
       {L"Restore startup values", gamecontrol::ControlKind::Action, nullptr, 0, 0, nullptr, Restore},
     };
@@ -90,13 +89,12 @@ RO_PLUGIN_EXPORT bool RoPlugin_Init(const RoHostApi* host) {
     return true;
   }
   g_settings.flowers = host->SettingBool(kName, "Flowers");
-  g_settings.dew = host->SettingBool(kName, "Dew");
   g_settings.thin = host->SettingBool(kName, "Thin");
   const char* mode = host->SettingString(kName, "Mode");
   g_settings.mode = mode && std::strcmp(mode, "Screen") == 0 ? Mode::Screen : Mode::World;
   g_settings.distance = static_cast<int>(std::clamp<long long>(host->SettingInt(kName, "Distance"), 16, 96));
-  host->Log("%s: %s, amount %d%%%s%s%s", kName, g_settings.mode == Mode::World ? "world blades" : "screen passes", g_settings.amount,
-            g_settings.flowers ? ", flowers" : "", g_settings.dew ? ", dew" : "", g_settings.thin ? ", thinned" : "");
+  host->Log("%s: %s, amount %d%%%s%s", kName, g_settings.mode == Mode::World ? "world blades" : "screen passes", g_settings.amount,
+            g_settings.flowers ? ", flowers" : "", g_settings.thin ? ", thinned" : "");
   g_startup = g_settings;
   g_installed = InstallGrass(host);
   return g_installed;

@@ -134,13 +134,14 @@ namespace enhanced {
     float Advance() {
       auto& h = g_grid.height;
       auto& vd = g_grid.vertical;
-      std::fill(vd.begin(), vd.end(), 0.0f);
-      for (int t = 0; t < kKernel.count; ++t) {
-        const float w = kKernel.weight[t];
-        const int offset = kKernel.offset[t];
-        for (int z = 0; z < N; ++z) {
-          const float* source = h.data() + (z + kPad) * kStride + kPad + offset;
-          float* out = vd.data() + z * N;
+      // Row by row, so the row being summed stays in L1; each sample still adds the taps in kernel order.
+      for (int z = 0; z < N; ++z) {
+        float* out = vd.data() + z * N;
+        const float* row = h.data() + (z + kPad) * kStride + kPad;
+        std::fill(out, out + N, 0.0f);
+        for (int t = 0; t < kKernel.count; ++t) {
+          const float w = kKernel.weight[t];
+          const float* source = row + kKernel.offset[t];
           for (int x = 0; x < N; ++x) out[x] += w * source[x];
         }
       }
@@ -536,7 +537,7 @@ namespace enhanced {
     if (g_pass % 256 == 0)
       for (auto it = g_actors.begin(); it != g_actors.end();) it = g_pass - it->second.seen > 2 ? g_actors.erase(it) : ++it;
     for (const Bob& bob : g_bobs)
-      if (std::abs(bob.velocity) > 0.05f) Stamp(g_grid.height, true, bob.x, bob.z, bob.sigma, -0.25f * bob.velocity / kWakeCell * dt * wakes);
+      if (wakes > 0.0f && std::abs(bob.velocity) > 0.05f) Stamp(g_grid.height, true, bob.x, bob.z, bob.sigma, -0.25f * bob.velocity / kWakeCell * dt * wakes);
     g_bobs.clear();
 
     if (!g_grid.active) {

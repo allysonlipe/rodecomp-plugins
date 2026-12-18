@@ -1,7 +1,8 @@
 // The game side of the grass: once per frame the renderer draws (RenderLayer's publish callback, on the game's thread,
 // after the game queued the frame) it reads the camera, the map, the water and the steps, and hands them to the render
 // side in one of two slots by the publish index's parity. The stage callback (RenderLayerStage_Opaque: the map's models
-// and ground drawn, no sprites yet) reads only the slot of the frame it draws.
+// and ground drawn, no sprites yet) reads only the slot of the frame it draws. Run late so shadows see terrain depth,
+// not blade edges, and the tufts sample the shaded ground regardless of plugin load order.
 // World: the chunks of green ground within the Distance setting of the camera are built (a few a frame, the nearest
 // first) and kept until the camera leaves them well behind; each frame lists those in the view's frustum, the
 // farthest first, each with the blades its nearest point's distance keeps. Screen: the ground cells about the camera
@@ -159,27 +160,6 @@ namespace grass {
         (*texels)[j + 3] = 128;
       }
       out.texels = std::move(texels);
-    }
-
-    // Dew on the grass, 0-1: at dawn and in the morning, gone by noon.
-    float Ramp(float x, float a, float b) {
-      const float t = std::clamp((x - a) / (b - a), 0.0f, 1.0f);
-      return t * t * (3.0f - 2.0f * t);
-    }
-    float Dew(int minute) {
-      const float h = minute / 60.0f;
-      return Ramp(h, 5.0f, 6.5f) * (1.0f - Ramp(h, 9.0f, 12.0f));
-    }
-    // The hour the dew follows: DayNightCycle's sky when it sets a time of day, so there is no dew at the sky's night;
-    // otherwise the computer's clock.
-    int DewMinute() {
-      using SkyMinute = int (*)();
-      static const SkyMinute sky = [] {
-        const HMODULE day = GetModuleHandleA("DayNightCycle.dll");
-        return day ? reinterpret_cast<SkyMinute>(GetProcAddress(day, "DayNightCycle_Minute")) : nullptr;
-      }();
-      const int minute = sky ? sky() : -1;
-      return minute >= 0 ? minute : Foliage_LocalMinute();
     }
 
     constexpr int kMostCells = 256;
@@ -458,7 +438,6 @@ namespace grass {
       const FoliagePlace place = Foliage_Place(false);
       out.flowers = g_settings.flowers && place.flowers >= 0 ? 0.12f : 0.0f;
       out.palette = std::max(place.flowers, 0);
-      out.dew = g_settings.dew ? Dew(DewMinute()) : 0.0f;
       out.wind[0] = out.wind[1] = 0.0f;
       if (Foliage_SharedWind()) {
         const FoliageWind wind = Foliage_WindAt(out.time);
@@ -550,7 +529,7 @@ namespace grass {
     });
     if (g_settings.mode == Mode::World) PrepareGrassWorld();
     PrepareGrassEffect();
-    return RenderLayer_AddPublishCallback(&Publish, nullptr) && RenderLayer_AddStageCallback(&Stage, nullptr) &&
+    return RenderLayer_AddPublishCallback(&Publish, nullptr) && RenderLayer_AddLateStageCallback(&Stage, nullptr) &&
            RenderLayer_AddReleaseCallback(&Release, nullptr);
   }
 }

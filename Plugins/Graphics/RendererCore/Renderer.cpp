@@ -581,7 +581,8 @@ bool PluginRenderer::Draw() {
   const bool optimized = OptimizeSwitch_Enabled();
   device->SetOptimized(optimized);
   auto* ext = device->extensions;
-  if (ext) {
+  // Native renderers' extensions are only their world callbacks: no render thread or early submit to tune.
+  if (ext && !device->native) {
     int choice = 0;
     if (optimized) m_tuner.Frame(ext->ThreadAllowed(), choice);
     ext->SetEarlySubmit((choice & 2) != 0);

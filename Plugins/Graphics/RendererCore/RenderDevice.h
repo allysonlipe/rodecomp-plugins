@@ -140,6 +140,8 @@ public:
   bool Deferring() const { return extensions && extensions->Deferring(); }
   void Mark(const char* point) { if (extensions) extensions->Mark(point); }
   void MapTexture(const void* owner, GpuResource* texture) { if (extensions) extensions->MapTexture(owner, texture); }
+  // The texture draws go to, null for the scene.
+  GpuResource* DrawTarget() { return Target(); }
   RenderExtensions* extensions = nullptr;
   NativeDevice* native = nullptr;
   FastDraw* fast = nullptr;

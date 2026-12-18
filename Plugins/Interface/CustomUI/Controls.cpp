@@ -196,6 +196,10 @@ namespace cui {
   void Controls::Field(const std::string& key, const std::string& label, const std::string& initial, int maxLength,
                        FieldType type, Action submit) {
     if (!label.empty()) Label(label);
+    if (type == FieldType::Multiline) {
+      body += "<textarea class='cc-field' id='" + EncodeRml(key) + "' maxlength='" + to_string(maxLength) + "'>" + EncodeRml(initial) + "</textarea>";
+      return;
+    }
     body += "<input class='cc-field' id=\"" + EncodeRml(key) + "\" type='";
     body += type == FieldType::Password ? "password'" : "text'";
     if (type == FieldType::Number) body += " data-event-change='ccNumber'";
@@ -251,7 +255,10 @@ namespace cui {
 
   ControlsWindow::ControlsWindow(int id, const char* key, const char* title, int width, Action close)
       : id_(id), key_(key), close_(std::move(close)) {
-    markup_ = width > 0 ? "<div class='cc-panel' style='width:" + to_string(width) + "dp;'>" : "<div class='cc-panel'>";
+    const bool prompt = id == kModalId || id == kAutoReturnId || id == WID_WAITWND;
+    markup_ = prompt ? "<div class='cc-panel cc-prompt'" : "<div class='cc-panel'";
+    if (width > 0) markup_ += " style='width:" + to_string(width) + "dp;'";
+    markup_ += ">";
     if (*title) {
       markup_ += "<handle class='cui-title' move_target='#document'><span class='cui-title-text'>" + EncodeRml(title) + "</span>";
       if (close_) markup_ += "<div class='cui-title-buttons'><span class='cui-icon-button' data-event-click='ccClose'>&#215;</span></div>";
@@ -317,10 +324,13 @@ namespace cui {
           Rml::ElementList fields;
           body->GetElementsByClassName(fields, "cc-field");
           for (auto* element : fields) {
-            auto* field = rmlui_dynamic_cast<Rml::ElementFormControlInput*>(element);
+            auto* field = rmlui_dynamic_cast<Rml::ElementFormControl*>(element);
             if (!field) continue;
             Edit edit{field->GetId(), field->GetValue(), field == doc->GetContext()->GetFocusElement(), 0, 0};
-            if (edit.focused) field->GetSelection(&edit.start, &edit.end, nullptr);
+            if (edit.focused) {
+              if (auto* input = rmlui_dynamic_cast<Rml::ElementFormControlInput*>(field)) input->GetSelection(&edit.start, &edit.end, nullptr);
+              if (auto* area = rmlui_dynamic_cast<Rml::ElementFormControlTextArea*>(field)) area->GetSelection(&edit.start, &edit.end, nullptr);
+            }
             edits.push_back(std::move(edit));
           }
         }
@@ -328,12 +338,13 @@ namespace cui {
         body->SetInnerRML(next.body);
         if (reset) body->SetScrollTop(0);
         for (auto& edit : edits) {
-          auto* field = rmlui_dynamic_cast<Rml::ElementFormControlInput*>(doc->GetElementById(edit.id));
+          auto* field = rmlui_dynamic_cast<Rml::ElementFormControl*>(doc->GetElementById(edit.id));
           if (!field) continue;
           field->SetValue(edit.text);
           if (edit.focused) {
             field->Focus();
-            field->SetSelectionRange(edit.start, edit.end);
+            if (auto* input = rmlui_dynamic_cast<Rml::ElementFormControlInput*>(field)) input->SetSelectionRange(edit.start, edit.end);
+            if (auto* area = rmlui_dynamic_cast<Rml::ElementFormControlTextArea*>(field)) area->SetSelectionRange(edit.start, edit.end);
           }
         }
       }
@@ -363,6 +374,11 @@ namespace cui {
 body.cui-framed { background-color: transparent; border-width: 0; }
 .cc-body { max-height: 76vh; overflow-y: auto; overflow-x: hidden; white-space: normal; word-break: break-word; }
 .cc-label { margin: 3dp 0 7dp; white-space: pre-wrap; }
+.cc-prompt .cui-title, .cc-prompt .cc-body { text-align:center; }
+.cc-prompt .cui-title-text { margin:0 28dp; }
+.cc-prompt .cc-label { margin:10dp 14dp 16dp; line-height:21dp; white-space:normal; word-break:break-word; }
+.cc-prompt .cc-row { justify-content:center; }
+.cc-prompt .cc-body .cc-button { min-width:90dp; margin:0 4dp 4dp; }
 .cc-row { display: flex; flex-wrap: wrap; align-items: center; margin-top: 5dp; }
 /* Labels wrap (never overflow the window); a single word too long for the width breaks. */
 .cc-body .cc-button { display: inline-block; box-sizing: border-box; min-width: 40dp; min-height: 32dp; height: auto;
@@ -396,6 +412,8 @@ body.cui-framed { background-color: transparent; border-width: 0; }
 .cc-primary .cc-button:hover { background-color: #ACCENTdd; }
 .cc-danger .cc-button { background-color: #c0392b; color: #ffffff; font-weight: bold; }
 .cc-danger .cc-button:hover { background-color: #d9534f; }
+/* A main action that can't run yet looks plainly unavailable, not just faded blue. */
+.cc-primary .cc-button.cc-disabled, .cc-danger .cc-button.cc-disabled { background-color: #TRACK; color: #MUTED; font-weight: normal; }
 /* Crafting windows: the item being worked on, the zeny you carry, and a risk warning. */
 .craft-target { display: flex; flex-direction: row; align-items: center; min-height: 44dp; padding: 6dp 8dp;
   border-radius: 6dp; background-color: #TRACK; border: 1dp #BORDER; }
@@ -413,7 +431,11 @@ body.cui-framed { background-color: transparent; border-width: 0; }
 .cc-body .cc-button, .cui-tab { cursor: pointer; }
 .cc-option:hover { background-color: #ACCENT44; }
 .cc-option.selected, .cc-option:active { background-color: #ACCENT77; }
-.cc-body .cc-field { display: block; width: 100%; box-sizing: border-box; height: 32dp; padding: 5dp; margin-bottom: 6dp; }
+/* A text field reads as one: a sunken box with a border, the accent when it has the focus. */
+.cc-body .cc-field { display: block; width: 100%; box-sizing: border-box; height: 32dp; padding: 6dp 8dp; margin-bottom: 6dp;
+  background-color: #TRACK; border: 1dp #BORDER; border-radius: 5dp; color: #TEXT; cursor: text; }
+.cc-body .cc-field:hover { border-color: #MUTED; }
+.cc-body .cc-field:focus { border-color: #ACCENT; }
 .cc-track { height: 6dp; margin-bottom: 7dp; background-color: #ACCENT33; }
 .cc-native { display: block; max-width: 100%; margin: 2dp auto 6dp; }
 .cc-fill { height: 100%; background-color: #ACCENT; }

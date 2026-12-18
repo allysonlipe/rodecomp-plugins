@@ -88,6 +88,10 @@ RENDERLAYER_API bool RenderLayer_AddWorldCallback(RenderLayerWorldCallback callb
 RENDERLAYER_API void RenderLayer_RemoveWorldCallback(RenderLayerWorldCallback callback, void* user);
 RENDERLAYER_API bool RenderLayer_AddDrawCallback(RenderLayerDrawCallback callback, void* user, RenderLayerDrawFilter filter = nullptr);
 RENDERLAYER_API void RenderLayer_RemoveDrawCallback(RenderLayerDrawCallback callback, void* user);
+// (0.8.1) Whether the draw callback has anything to draw in the frame of this publication slot (`stage` is unused).
+// A frame where no draw callback has any lets the renderer keep its fast paths (sprite batching): set it whenever the
+// filter can only accept commands of frames that published something.
+RENDERLAYER_API void RenderLayer_SetDrawDemand(RenderLayerDrawCallback callback, RenderLayerDemand demand);
 RENDERLAYER_API bool RenderLayer_AddReleaseCallback(RenderLayerReleaseCallback callback, void* user);
 RENDERLAYER_API void RenderLayer_RemoveReleaseCallback(RenderLayerReleaseCallback callback, void* user);
 RENDERLAYER_API bool RenderLayer_AddStageCallback(RenderLayerStageCallback callback, void* user);

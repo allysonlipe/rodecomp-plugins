@@ -679,7 +679,6 @@ Grass.GrassAmount.label=Quantidade de grama
 Grass.GrassAmount.description=O quanto a grama cresce densa. 0 não desenha nenhuma.
 Grass.Flowers.label=Flores
 Grass.Flowers.description=Pequenas flores crescem em grupos no meio da grama, com cores próprias da região. Ativado por padrão.
-Grass.Dew.label=Orvalho da manhã
 Grass.Thin.label=Grama mais rápida
 Grass.Thin.description=Reduz a grama distante ou, no modo de tela, verifica linhas alternadas. É mais rápido, mas menos estável.
 Grass.Mode.label=Desenho da grama
@@ -797,6 +796,8 @@ RenderDocCapture.Frames.description=Quadros consecutivos por acionamento do atal
 
 # RendererCore
 RendererCore.description=Adiciona os renderizadores ativados a Configurações > Gráficos > API gráfica. Se o renderizador selecionado não iniciar, o jogo usa DirectX 9.
+RendererCore.FastGeometry.label=Acelerar a renderização de sprites
+RendererCore.FastGeometry.description=Desenha personagens, monstros e efeitos em grupos e reaproveita a área visível do mapa enquanto a câmera fica parada. A imagem não muda. Desative se os personagens ou efeitos aparecerem incorretamente.
 
 # RendererDX12
 RendererDX12.description=Adiciona DirectX 12 a Configurações > Gráficos > API gráfica. Se DirectX 12 não iniciar, o jogo usa DirectX 9.
@@ -1613,7 +1614,7 @@ ParticleRenderer.ParticleDensity.label=Densidade de partículas (%)
 ParticleRenderer.ParticleDensity.description=Reduz a quantidade de faíscas, fumaça e pétalas sem alterar a duração. 100 desenha todas as partículas.
 
 # PerfMonitor
-PerfMonitor.description=Mede o desempenho do jogo enquanto você joga: quadros por segundo, em que cada quadro gasta o tempo, um gráfico de chamas do código do jogo, suas threads e a latência da conexão. Abra a página que ele oferece em um navegador neste computador, ou conecte uma ferramenta de IA. Nada é enviado para nenhum outro lugar.
+PerfMonitor.description=Mede tempos de quadro, gráficos de chamas, threads e latência da rede enquanto você joga. Consulte perfis e controle a amostragem pelo GameControl, pelo painel local ou pelo servidor MCP do monitor. Nada é enviado para fora do computador.
 PerfMonitor.Port.label=Porta local
 PerfMonitor.Port.description=A página fica em http://127.0.0.1:<port>/ e as ferramentas de IA se conectam a http://127.0.0.1:<port>/mcp. Só programas neste computador conseguem acessar. Se a porta estiver ocupada, é usada a primeira livre das nove seguintes.
 PerfMonitor.SampleRate.label=Amostras por segundo do gráfico de chamas

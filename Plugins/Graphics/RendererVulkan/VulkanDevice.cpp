@@ -1,6 +1,7 @@
 #include "VulkanDevice.h"
 #include "RendererCoreApi.h"
 #include "FastDraw.h"
+#include "NativeWorld.h"
 #include "FastShadersSPIRV.h"
 #include "NativeShadersSPIRV.h"
 
@@ -220,7 +221,9 @@ namespace {
     switch (layout) {
       case VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL: return {VK_PIPELINE_STAGE_TRANSFER_BIT, VK_ACCESS_TRANSFER_WRITE_BIT};
       case VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL: return {VK_PIPELINE_STAGE_TRANSFER_BIT, VK_ACCESS_TRANSFER_READ_BIT};
-      case VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL: return {VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, VK_ACCESS_SHADER_READ_BIT};
+      // World callbacks' vertex shaders read textures and the depth too.
+      case VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL:
+        return {VK_PIPELINE_STAGE_VERTEX_SHADER_BIT | VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, VK_ACCESS_SHADER_READ_BIT};
       case VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL:
         return {VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT};
       case VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL:
@@ -288,9 +291,15 @@ namespace {
     }
   };
 
+  static_assert(sizeof(VkImageLayout) == sizeof(unsigned));
+
   bool active = false;
   bool requestReadback = false;
-  struct VulkanDevice final : NativeDevice, FastDraw {
+  // World callbacks (NativeWorld.h): RenderLayer draws effects into the frame's command buffer, between the queues.
+  // It wraps the device in ReShade's Vulkan layer, which needs private data (Vulkan 1.3 or VK_EXT_private_data),
+  // push descriptors, dynamic rendering and a dynamic vertex stride: the device enables what the GPU has of those,
+  // and RenderLayer decides from apiVersion and the extensions whether it can draw.
+  struct VulkanDevice final : NativeDevice, FastDraw, NativeWorldDevice {
     HMODULE library = nullptr;
     PFN_vkGetInstanceProcAddr vkGetInstanceProcAddr = nullptr;
 #define DECLARE_VK(name) PFN_##name name = nullptr;
@@ -314,6 +323,11 @@ namespace {
     VkSurfaceKHR surface = VK_NULL_HANDLE;
     VkPhysicalDevice physical = VK_NULL_HANDLE;
     VkPhysicalDeviceMemoryProperties memoryProperties = {};
+    uint32_t instanceVersion = VK_API_VERSION_1_0;
+    uint32_t deviceVersion = VK_API_VERSION_1_0;      // what the device was created with
+    std::vector<const char*> deviceExtensions;         // enabled at creation (literals)
+    bool depthSampled = false;                         // the depth format can be read by shaders
+    bool worldFeatures = false;                        // private data, dynamic rendering and state, push descriptors
     VkDevice device = VK_NULL_HANDLE;
     VkQueue queue = VK_NULL_HANDLE;
     uint32_t queueFamily = 0;
@@ -524,11 +538,13 @@ namespace {
         }
       }
 
-      // 1.1 when the loader has it, only to read the adapter LUIDs; the renderer itself needs 1.0.
+      // Up to 1.3 when the loader has it: 1.1 reads the adapter LUIDs, 1.3 gives RenderLayer its device features. The
+      // renderer itself needs 1.0.
       auto enumerateVersion = reinterpret_cast<PFN_vkEnumerateInstanceVersion>(vkGetInstanceProcAddr(VK_NULL_HANDLE, "vkEnumerateInstanceVersion"));
       uint32_t version = VK_API_VERSION_1_0;
-      if (enumerateVersion && enumerateVersion(&version) == VK_SUCCESS && version >= VK_API_VERSION_1_1) version = VK_API_VERSION_1_1;
-      else version = VK_API_VERSION_1_0;
+      if (!enumerateVersion || enumerateVersion(&version) != VK_SUCCESS) version = VK_API_VERSION_1_0;
+      version = version >= VK_API_VERSION_1_3 ? VK_API_VERSION_1_3 : version >= VK_API_VERSION_1_1 ? VK_API_VERSION_1_1 : VK_API_VERSION_1_0;
+      instanceVersion = version;
 
       VkApplicationInfo app = {VK_STRUCTURE_TYPE_APPLICATION_INFO};
       app.pApplicationName = "Ragnarok";
@@ -645,19 +661,78 @@ namespace {
       wanted.shaderSampledImageArrayNonUniformIndexing = wanted.descriptorBindingSampledImageUpdateAfterBind = VK_TRUE;
       wanted.descriptorBindingPartiallyBound = wanted.descriptorBindingUpdateUnusedWhilePending = VK_TRUE;
       VkPhysicalDeviceFeatures2 enabled2 = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};
-      enabled2.pNext = &wanted;
       enabled.shaderSampledImageArrayDynamicIndexing = descriptorIndexing ? VK_TRUE : VK_FALSE;
       enabled2.features = enabled;
+      void** chain = &enabled2.pNext;
+      const auto link = [&](auto& feature) {
+        *chain = &feature;
+        chain = &feature.pNext;
+      };
+      if (descriptorIndexing) link(wanted);
 
-      const char* extensions[2] = {VK_KHR_SWAPCHAIN_EXTENSION_NAME};
-      uint32_t extensionCount = 1;
-      if (descriptorIndexing) extensions[extensionCount++] = VK_EXT_DESCRIPTOR_INDEXING_EXTENSION_NAME;
+      deviceExtensions = {VK_KHR_SWAPCHAIN_EXTENSION_NAME};
+      if (descriptorIndexing) deviceExtensions.push_back(VK_EXT_DESCRIPTOR_INDEXING_EXTENSION_NAME);
+
+      // RenderLayer's needs (see the struct's comment): the core 1.3 features, else their extensions.
+      deviceVersion = std::min(instanceVersion, VK_MAKE_API_VERSION(0, VK_API_VERSION_MAJOR(properties.apiVersion),
+                                                                    VK_API_VERSION_MINOR(properties.apiVersion), 0));
+      VkPhysicalDeviceVulkan13Features core13 = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES};
+      VkPhysicalDevicePrivateDataFeatures privateData = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES};
+      VkPhysicalDeviceDynamicRenderingFeatures dynamicRendering = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DYNAMIC_RENDERING_FEATURES};
+      VkPhysicalDeviceExtendedDynamicStateFeaturesEXT dynamicState = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT};
+      bool extended = false;
+      if (vkGetPhysicalDeviceFeatures2 && deviceVersion >= VK_API_VERSION_1_3) {
+        VkPhysicalDeviceFeatures2 query = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};
+        query.pNext = &core13;
+        vkGetPhysicalDeviceFeatures2(physical, &query);
+        const VkBool32 have = core13.privateData && core13.dynamicRendering;
+        core13 = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES};
+        if (have) {
+          core13.privateData = core13.dynamicRendering = VK_TRUE;
+          link(core13);
+          extended = true;
+        }
+      } else if (vkGetPhysicalDeviceFeatures2 && deviceVersion >= VK_API_VERSION_1_1) {
+        const bool dynamicRenderingDeps = deviceVersion >= VK_API_VERSION_1_2 ||
+            (HasExtension(physical, VK_KHR_DEPTH_STENCIL_RESOLVE_EXTENSION_NAME) && HasExtension(physical, VK_KHR_CREATE_RENDERPASS_2_EXTENSION_NAME));
+        if (HasExtension(physical, VK_EXT_PRIVATE_DATA_EXTENSION_NAME) && HasExtension(physical, VK_EXT_EXTENDED_DYNAMIC_STATE_EXTENSION_NAME) &&
+            HasExtension(physical, VK_KHR_DYNAMIC_RENDERING_EXTENSION_NAME) && dynamicRenderingDeps) {
+          VkPhysicalDeviceFeatures2 query = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};
+          query.pNext = &privateData;
+          privateData.pNext = &dynamicRendering;
+          dynamicRendering.pNext = &dynamicState;
+          vkGetPhysicalDeviceFeatures2(physical, &query);
+          if (privateData.privateData && dynamicRendering.dynamicRendering && dynamicState.extendedDynamicState) {
+            privateData = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES};
+            dynamicRendering = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DYNAMIC_RENDERING_FEATURES};
+            dynamicState = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT};
+            privateData.privateData = dynamicRendering.dynamicRendering = dynamicState.extendedDynamicState = VK_TRUE;
+            link(privateData);
+            link(dynamicRendering);
+            link(dynamicState);
+            deviceExtensions.push_back(VK_EXT_PRIVATE_DATA_EXTENSION_NAME);
+            deviceExtensions.push_back(VK_EXT_EXTENDED_DYNAMIC_STATE_EXTENSION_NAME);
+            deviceExtensions.push_back(VK_KHR_DYNAMIC_RENDERING_EXTENSION_NAME);
+            if (deviceVersion < VK_API_VERSION_1_2) {
+              deviceExtensions.push_back(VK_KHR_DEPTH_STENCIL_RESOLVE_EXTENSION_NAME);
+              deviceExtensions.push_back(VK_KHR_CREATE_RENDERPASS_2_EXTENSION_NAME);
+            }
+            extended = true;
+          }
+        }
+      }
+      worldFeatures = extended && HasExtension(physical, VK_KHR_PUSH_DESCRIPTOR_EXTENSION_NAME);
+      if (worldFeatures) deviceExtensions.push_back(VK_KHR_PUSH_DESCRIPTOR_EXTENSION_NAME);
+      else
+        g_host->Log("%s: this GPU lacks Vulkan 1.3's private data and dynamic rendering (or their extensions) or push descriptors; "
+                    "no graphics effects", kName);
+
       VkDeviceCreateInfo info = {VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO};
       info.queueCreateInfoCount = 1;
       info.pQueueCreateInfos = &queueInfo;
-      info.enabledExtensionCount = extensionCount;
-      info.ppEnabledExtensionNames = extensions;
-      if (descriptorIndexing) info.pNext = &enabled2;
+      info.enabledExtensionCount = uint32_t(deviceExtensions.size());
+      info.ppEnabledExtensionNames = deviceExtensions.data();
+      if (enabled2.pNext) info.pNext = &enabled2;
       else info.pEnabledFeatures = &enabled;
       if (!Check(vkCreateDevice(physical, &info, nullptr, &device), "creating the device")) return false;
       bool ok = true;
@@ -674,13 +749,19 @@ namespace {
       return true;
     }
 
+    // The first format shaders can also read (world callbacks read the depth), else the first that is only a depth
+    // buffer (no callbacks then).
     bool PickDepthFormat() {
-      for (VkFormat format : {VK_FORMAT_D32_SFLOAT, VK_FORMAT_X8_D24_UNORM_PACK32, VK_FORMAT_D24_UNORM_S8_UINT, VK_FORMAT_D32_SFLOAT_S8_UINT}) {
-        VkFormatProperties properties;
-        vkGetPhysicalDeviceFormatProperties(physical, format, &properties);
-        if (properties.optimalTilingFeatures & VK_FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT) {
-          depthFormat = format;
-          return true;
+      for (const VkFormatFeatureFlags needed : {VkFormatFeatureFlags(VK_FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT | VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT),
+                                                VkFormatFeatureFlags(VK_FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT)}) {
+        for (VkFormat format : {VK_FORMAT_D32_SFLOAT_S8_UINT, VK_FORMAT_D24_UNORM_S8_UINT, VK_FORMAT_D32_SFLOAT, VK_FORMAT_X8_D24_UNORM_PACK32}) {
+          VkFormatProperties properties;
+          vkGetPhysicalDeviceFormatProperties(physical, format, &properties);
+          if ((properties.optimalTilingFeatures & needed) == needed) {
+            depthFormat = format;
+            depthSampled = (needed & VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT) != 0;
+            return true;
+          }
         }
       }
       g_host->Log("%s: no Vulkan depth format", kName);
@@ -706,6 +787,8 @@ namespace {
       attachments[1] = attachments[0];
       attachments[1].format = depthFormat;
       attachments[1].loadOp = clearDepth ? VK_ATTACHMENT_LOAD_OP_CLEAR : VK_ATTACHMENT_LOAD_OP_LOAD;
+      attachments[1].stencilLoadOp = attachments[1].loadOp;
+      attachments[1].stencilStoreOp = VK_ATTACHMENT_STORE_OP_STORE;
       attachments[1].initialLayout = attachments[1].finalLayout = VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL;
       const VkAttachmentReference colorReference = {0, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL};
       const VkAttachmentReference depthReference = {1, VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL};
@@ -906,6 +989,7 @@ namespace {
       }
       if (!CreateScene(w, h) || !RecreateSwapchain()) return E_FAIL;
       if (lost) return E_FAIL;
+      if (!depthSampled) g_host->Log("%s: no Vulkan depth format shaders can read; no graphics effects", kName);
       if (fastEnabled) {
         CreateFastObjects();
         if (spritesReady) fast = this;
@@ -1142,6 +1226,8 @@ namespace {
     }
 
     void DestroyImage(Image& image) {
+      // A world callback may have been given it (RenderLayer keeps per-handle data): no pending frame uses it.
+      if (image.image || image.view) RendererCore_NativeImageDestroyed(std::uint64_t(image.image), std::uint64_t(image.view));
       if (image.slot >= 0) freeSlots.push_back(image.slot);  // no pending frame samples it: its owner was retired
       if (image.framebuffer) vkDestroyFramebuffer(device, image.framebuffer, nullptr);
       if (image.view) {
@@ -1193,7 +1279,9 @@ namespace {
       if (!CreateImage(scene, w, h, colorFormat,
                        VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT,
                        VK_IMAGE_ASPECT_COLOR_BIT) ||
-          !CreateImage(depth, w, h, depthFormat, VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT, DepthAspect()) || !CreateFramebuffer(scene, &depth)) {
+          !CreateImage(depth, w, h, depthFormat,
+                       VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | (depthSampled ? VK_IMAGE_USAGE_SAMPLED_BIT : 0), DepthAspect()) ||
+          !CreateFramebuffer(scene, &depth)) {
         g_host->Log("%s: cannot allocate the Vulkan scene %ux%u", kName, w, h);
         return false;
       }
@@ -1239,10 +1327,14 @@ namespace {
       return true;
     }
 
+    // Only once the GPU is idle (RecreateSwapchain, Resize, teardown): a direct frame may have handed them out.
     void DestroySwapTargets() {
       for (Image& target : swapTargets) {
         if (target.framebuffer) vkDestroyFramebuffer(device, target.framebuffer, nullptr);
-        if (target.view) vkDestroyImageView(device, target.view, nullptr);
+        if (target.view) {
+          RendererCore_NativeImageDestroyed(0, std::uint64_t(target.view));
+          vkDestroyImageView(device, target.view, nullptr);
+        }
         target.framebuffer = VK_NULL_HANDLE;
         target.view = VK_NULL_HANDLE;
       }
@@ -1265,6 +1357,7 @@ namespace {
       for (VkSemaphore semaphore : swapDone) vkDestroySemaphore(device, semaphore, nullptr);
       swapDone.clear();
       DestroySwapTargets();
+      for (const Image& target : swapTargets) RendererCore_NativeImageDestroyed(std::uint64_t(target.image), 0);
       swapTargets.clear();
       if (old) vkDestroySwapchainKHR(device, old, nullptr);
     }
@@ -1658,6 +1751,80 @@ namespace {
     void WriteScene(const std::uint32_t* pixels) override {
       // Every pixel is replaced: like a clear, it may start a direct frame.
       UploadImage(SceneImage(true), pixels, width, 0, 0, width, height);
+    }
+
+    // ---- World callbacks (NativeWorld.h) ----
+
+    bool WorldCapable() const { return worldFeatures && depthSampled; }
+
+    bool BeginWorldCallback(NativeWorldContext& context) override {
+      if (lost || !recording || !WorldCapable()) return false;
+      EndPass();
+      Image& target = SceneImage();
+      if (!target.view) return false;
+      Transition(target, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL);
+      context.api = NativeWorldApi_Vulkan;
+      context.frameIndex = frameIndex;
+      context.frameCount = FrameCount;
+      context.instance = std::uint64_t(instance);
+      context.physical = std::uint64_t(physical);
+      context.device = std::uint64_t(device);
+      context.queue = std::uint64_t(queue);
+      context.queueFamily = queueFamily;
+      context.getInstanceProcAddr = reinterpret_cast<void*>(vkGetInstanceProcAddr);
+      context.list = std::uint64_t(Commands());
+      context.scene = std::uint64_t(target.image);
+      context.sceneView = std::uint64_t(target.view);
+      context.sceneFormat = unsigned(colorFormat);
+      context.depth = std::uint64_t(depth.image);
+      context.depthView = std::uint64_t(depth.view);
+      context.depthFormat = unsigned(depthFormat);
+      // Image::layout stays the record: a callback that moves the depth writes its new layout here.
+      context.depthLayout = reinterpret_cast<unsigned*>(&depth.layout);
+      context.apiVersion = deviceVersion;
+      context.extensions = deviceExtensions.data();
+      context.extensionCount = unsigned(deviceExtensions.size());
+      ForgetBindings();
+      FullBarrier();
+      return true;
+    }
+
+    // The callback recorded outside any pass of ours, with its own pipelines, sets and constants; the scene is back in
+    // COLOR_ATTACHMENT_OPTIMAL and depth.layout holds the depth's layout. BeginPass sets the viewport and scissor.
+    void EndWorldCallback() override {
+      passOpen = false;
+      ForgetBindings();
+      FullBarrier();
+    }
+
+    // Orders the callback's attachment writes after the game's draws and the game's next draws after the callback's
+    // (render pass instances do not order attachment accesses between each other).
+    void FullBarrier() {
+      VkMemoryBarrier barrier = {VK_STRUCTURE_TYPE_MEMORY_BARRIER};
+      barrier.srcAccessMask = VK_ACCESS_MEMORY_WRITE_BIT;
+      barrier.dstAccessMask = VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT;
+      vkCmdPipelineBarrier(Commands(), VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, 0, 1, &barrier, 0, nullptr, 0,
+                           nullptr);
+    }
+
+    bool CallbackTexture(GpuResource* texture, std::uint64_t& image, std::uint64_t& view) override {
+      if (lost || !recording) return false;
+      Image* source = Texture(texture);
+      if (!source) source = &white;
+      if (!source->view) return false;
+      Transition(*source, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+      image = std::uint64_t(source->image);
+      view = std::uint64_t(source->view);
+      return true;
+    }
+
+    // None (0) when effects cannot draw here: RenderLayer_Active stays false.
+    NativeWorldApi WorldApi() const override { return WorldCapable() ? NativeWorldApi_Vulkan : NativeWorldApi(0); }
+
+    void ForgetBindings() {
+      boundPipeline = VK_NULL_HANDLE;
+      boundSet = VK_NULL_HANDLE;
+      constantsPushed = false;
     }
 
     // ---- Drawing ----

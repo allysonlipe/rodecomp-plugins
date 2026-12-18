@@ -460,6 +460,8 @@ namespace recorder {
     if (!g.width) {
       g.width = width;
       g.height = height;
+      g.status.full = area.Full();
+      g.status.area = {area.x, area.y, int(width & ~1u), int(height & ~1u)};
     } else if (!g.ready) {
       // The writer is still opening: the first frame is enough to open it, the rest are not part of the video.
       ReleaseSRWLockExclusive(&g.lock);

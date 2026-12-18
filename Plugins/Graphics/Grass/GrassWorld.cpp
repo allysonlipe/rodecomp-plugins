@@ -1,10 +1,10 @@
 // The world blades. Each kept chunk (GrassMap.cpp) is a vertex buffer uploaded once and kept on the GPU until the
 // game side lets go of it; a frame draws the chunks in view, each its first blades (the ones its distance keeps), with
-// the world's depth tested and not written. The vertex shader places each blade from its root alone, with the screen
+// depth written by the cores and tested by the edges. The vertex shader places each blade from its root, with the screen
 // passes' hashes so the same spots grow the same blades: it projects the root with the game's own projection, reads
-// the picture under it (the copy taken before drawing: the ground's colour, fog and light included) and grows a
-// blade only on green ground; it thins blades with distance as the screen passes do, sways them with the shared wind,
-// bends and presses them under the steps and puts flowers' heads and dew on their tips. Direct3D 9 reads textures in
+// the picture under it for colour, fog and light only. GrassMap selects green ground before upload. The shader
+// thins blades with distance as the screen passes do, sways them with the shared wind,
+// bends and presses them under the steps and puts flowers' heads on their tips. Direct3D 9 reads textures in
 // vertex shaders through RenderLayer 0.7.2's vertex samplers: the two samplers here come first so they get s0 and s1.
 #include "Grass.h"
 
@@ -31,7 +31,7 @@ uniform float4 Ry;      // its y axis
 uniform float4 Proj;    // f0, f1, cx, cy: view x, y per z -> game pixels; the screen's centre
 uniform float4 Decode;  // near z, far scale; target pixels per game pixel across, down
 uniform float4 Pix;     // width, height, 1 / width, 1 / height
-uniform float4 Blade;   // tallest tuft (world units), share of the thinning kept (Thin), unused, dew
+uniform float4 Blade;   // tallest tuft (world units), share of the thinning kept (Thin), unused, unused
 uniform float4 Misc;    // time, steps (1: the grid holds some), flowers' palette, the pass's reach from the target
 uniform float4 Wind;    // the wind's way times its strength (x, z)
 uniform float4 Steps;   // the steps' grid: its corner (x, z), one over a texel's side, texels a side
@@ -39,19 +39,12 @@ uniform float4 Field;   // the camera's target (x, z), the tufts' reach, every t
 
 texture ColorTexture { Format = RGBA8; };
 texture StepsTexture { Format = RGBA8; };
-sampler SceneColor { Texture = ColorTexture; AddressU = CLAMP; AddressV = CLAMP; MinFilter = POINT; MagFilter = POINT; MipFilter = POINT; };
+sampler SceneColor { Texture = ColorTexture; AddressU = CLAMP; AddressV = CLAMP; MinFilter = LINEAR; MagFilter = LINEAR; MipFilter = POINT; };
 sampler StepsGrid { Texture = StepsTexture; AddressU = CLAMP; AddressV = CLAMP; MinFilter = POINT; MagFilter = POINT; MipFilter = POINT; };
 texture CardTexture { Format = RGBA8; };
 sampler Card { Texture = CardTexture; AddressU = CLAMP; AddressV = CLAMP; MinFilter = LINEAR; MagFilter = LINEAR; MipFilter = POINT; };
 
 float4 Fetch(sampler s, float2 p, float2 inv) { return tex2Dlod(s, float4((p + 0.5) * inv, 0.0, 0.0)); }
-
-// A dew drop catching the sun: one blade in five, slowly brightening and fading again over 10 to 25 seconds, and never
-// whiter than half way. Only near tufts glint (see VSBlade): further off a tip is thinner than a pixel and its glint,
-// swaying across pixels, would flash from one frame to the next.
-float dewGlint(float seed, float t) {
-  return 0.5 * pow(saturate(sin(t * (0.25 + seed * 0.35) + seed * 40.0)), 6.0) * step(0.8, seed);
-}
 
 float hash12(float2 p) {
   float3 q = frac(float3(p.xyx) * 0.1031);
@@ -97,7 +90,7 @@ struct BladeOut {
   float2 uv : TEXCOORD1;
   float4 head : TEXCOORD2;  // a flower's colour; a: 1 on a tuft's flowered card
   float fade : TEXCOORD3;
-  float far : TEXCOORD4;  // 1: past the cores' reach (the edges' pass blends the whole card)
+  float far : TEXCOORD4;  // blend into full-card coverage as the field fades
 };
 
 // A tuft: three crossed cards 60 degrees apart, each a picture of many thin blades (CardTexture: G the blades' shade,
@@ -125,28 +118,19 @@ BladeOut VSBlade(float3 root : TEXCOORD0, float4 look : TEXCOORD1) {
   float keep = dist <= Field.w ? 1.0 : (Field.w / dist) * (Field.w / dist);
   float thinned = saturate((keep * Blade.y * 1.25 - look.b) / (0.25 * Blade.y * keep + 1e-4));
   float coming = thinned * (1.0 - smoothstep(Field.z * 0.5, Field.z * 0.97, dist));
-  if (card == 2) coming *= 1.0 - smoothstep(Field.w * 1.25, Field.w * 1.8, dist);  // the third card near only
   if (coming <= 0.01) return o;
-  // the ground round the root, as the picture shows it: five taps over a patch of the world 2.4 units across, so the
-  // tuft's colour and green test stay put as the camera moves (one pixel under the root changed every frame on the
-  // ground's noisy texture: the tufts swapped colour and came and went)
+  // Filter the projected patch continuously as the camera turns. Its colour must never control
+  // height or visibility: a shadow or a single brown texel would shrink the entire tuft.
   float3 rc = float3(0.0, 0.0, 0.0);
   [unroll] for (int n = 0; n < 5; ++n) {
     float2 off = n == 0 ? float2(0.0, 0.0) : n == 1 ? float2(1.2, 0.0) : n == 2 ? float2(-1.2, 0.0) : n == 3 ? float2(0.0, 1.2) : float2(0.0, -1.2);
     float3 tv = toView(root + float3(off.x, 0.0, off.y));
     float2 px = float2((Proj.z + Proj.x * tv.x / tv.z) * Decode.z, (Proj.w + Proj.y * tv.y / tv.z) * Decode.w);
-    rc += Fetch(SceneColor, clamp(floor(px), float2(0.0, 0.0), Pix.xy - 1.0), Pix.zw).rgb;
+    rc += tex2Dlod(SceneColor, float4(px * Pix.zw, 0.0, 0.0)).rgb;
   }
   rc *= 0.2;
-  // green and coloured (saturation at least 0.2: grey-green paving is not), as a share eased over a band so a root
-  // whose pixel crosses the test as the camera moves grows and shrinks a little instead of coming and going whole
-  float green = saturate(min(min((rc.g / max(rc.r, 1e-4) - 1.04) / 0.06, (rc.g / max(rc.b, 1e-4) - 1.15) / 0.1),
-                             min((rc.g - 0.12) / 0.04, ((rc.g - min(rc.r, rc.b)) / max(rc.g, 1e-4) - 0.2) / 0.06)));
-  if (green <= 0.0) return o;
-  // the level wanted by the distance: the sparser tufts far off wider and a little taller, so the field still covers
-  float need = dist <= Field.w ? 0.0 : min(log2(dist / Field.w), 2.0);
   float own = hash12(id + float2(card * 3.7, card * 1.3) + 2.9);
-  float h = green * look.g * Blade.x * 0.8 * (0.85 + 0.3 * own) * (1.0 + 0.35 * need);
+  float h = look.g * Blade.x * 0.8 * (0.85 + 0.3 * own);
   float2 hold = float2(0.0, 0.0);
   if (Misc.y > 0.5) {
     float4 t = trampleAt(root.xz);
@@ -156,7 +140,7 @@ BladeOut VSBlade(float3 root : TEXCOORD0, float4 look : TEXCOORD1) {
   if (h < 0.05) return o;
   float turnBy = hash12(id + 7.3) * 3.14159 + card * 1.0471976;
   float2 along = float2(cos(turnBy), sin(turnBy));
-  float wide = (1.3 + 0.6 * hash12(id + 3.3)) * (1.0 + 0.6 * need);
+  float wide = (1.3 + 0.6 * hash12(id + 3.3));
   // its top edge leans: the wind in waves over the field, a flutter of its own, the steps' push, a little its own way
   float t = Misc.x;
   float2 wind = Wind.xy + float2(0.05, 0.04);
@@ -176,14 +160,10 @@ BladeOut VSBlade(float3 root : TEXCOORD0, float4 look : TEXCOORD1) {
   o.uv = float2(variant + u * 0.5, 1.0 - upOf);
   float hue = hash12(floor(root.xz * 0.15) + 21.1);  // the field's patches of hue
   o.colour = rc * (0.95 + 0.10 * own) * (0.9 + 0.2 * hue) * (0.94 + 0.10 * upOf);
-  if (upOf > 0.5 && Blade.w > 0.0) {  // dew on the tips, now and then catching the sun
-    float nearOnly = 1.0 - smoothstep(Field.w * 0.5, Field.w, dist);
-    o.colour = lerp(o.colour, float3(1.0, 1.0, 0.97), dewGlint(hash12(id + float2(card, 43.1)), t) * Blade.w * nearOnly);
-  }
   if (look.r > 0.5 && card == 0)
     o.head = float4(flowerColour(hash12(id + 17.9), int(Misc.z + 0.5)) * (0.75 + 0.4 * rc.g), 1.0);
   o.fade = coming * saturate((v.z - Decode.x - 1.0) / 2.5);
-  o.far = dist > Field.w * 2.0 ? 1.0 : 0.0;
+  o.far = smoothstep(Field.w, Field.w * 1.5, dist);
   o.position = clipOf(p);
   return o;
 }
@@ -216,7 +196,7 @@ float4 PSEdge(BladeOut i) : SV_Target {
   float a;
   float4 c = bladeColour(i, a);
   // past the cores' reach the minified cards are blended alone, by their blurred coverage
-  float edge = i.far > 0.5 ? c.a : saturate((c.a - 0.5) / max(fwidth(c.a), 1e-3) + 0.5);
+  float edge = lerp(saturate((c.a - 0.5) / max(fwidth(c.a), 1e-3) + 0.5), c.a, i.far);
   if (edge < 0.01) discard;
   return float4(c.rgb, edge);
 }
@@ -237,7 +217,7 @@ technique GrassWorld {
     enum Tex { kColor, kStepsTex, kCardTex, kTextures };
     const char* const kTextureNames[kTextures] = {"ColorTexture", "StepsTexture", "CardTexture"};
     constexpr unsigned kUploadsPerFrame = 6;
-    constexpr float kCoreReach = 2.0f * kTuftFull;
+    constexpr float kCoreReach = 1.5f * kTuftFull;
 
     // The cards' picture: two variants side by side, each ~38 thin blades drawn at twice the size and averaged down
     // (the one level RenderLayer textures have): G the blade's shade, dark at its root and light to its tip; R a
@@ -316,7 +296,9 @@ technique GrassWorld {
             const size_t i = static_cast<size_t>(y * 2 + d / 2) * W + x * 2 + d % 2;
             sa += cover[i];
             sr += head[i] * cover[i];
-            sg += shade[i] * cover[i];
+            // Blade compositing already premultiplied shade by coverage. Weighting it again
+            // darkens thin edges, which also seed the colour of neighbouring empty texels.
+            sg += shade[i];
           }
           std::uint8_t* out = &rgba[(static_cast<size_t>(y) * kCardWidth + x) * 4];
           if (sa > 0.0f) {
@@ -525,7 +507,7 @@ technique GrassWorld {
     Set(kProj, in.f0, in.f1, in.cx, in.cy);
     Set(kDecode, in.nearZ, in.farScale, kx, ky);
     Set(kPix, static_cast<float>(w), static_cast<float>(h), 1.0f / w, 1.0f / h);
-    Set(kBlade, kTallest, in.keep, 0.0f, in.dew);
+    Set(kBlade, kTallest, in.keep, 0.0f, 0.0f);
     Set(kField, in.target[0], in.target[1], in.reach, kTuftFull);
     Set(kMisc, in.time, held ? 1.0f : 0.0f, static_cast<float>(in.palette), 0.0f);
     Set(kWind, in.wind[0], in.wind[1], 0.0f, 0.0f);
