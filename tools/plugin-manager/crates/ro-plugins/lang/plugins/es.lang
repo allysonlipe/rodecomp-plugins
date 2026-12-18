@@ -798,8 +798,8 @@ RenderDocCapture.Frames.description=Fotogramas consecutivos por pulsación. Cada
 
 # RendererCore
 RendererCore.description=Añade los motores de renderizado activados a Ajustes > Gráficos > API gráfica. Si el motor seleccionado no puede iniciarse, el juego usa DirectX 9.
-RendererCore.FastGeometry.label=Acelerar el renderizado del mundo y los sprites
-RendererCore.FastGeometry.description=Guarda la geometría estática en la tarjeta gráfica y dibuja los sprites en grupos. Desactiva esta opción si los objetos o efectos se ven mal.
+RendererCore.FastGeometry.label=Acelerar el renderizado de sprites
+RendererCore.FastGeometry.description=Dibuja en grupos los personajes, monstruos y efectos, y reutiliza la zona visible del mapa mientras la cámara no se mueve. La imagen no cambia. Desactiva esta opción si los personajes o efectos se ven mal.
 
 # RendererDX12
 RendererDX12.description=Añade DirectX 12 a Ajustes > Gráficos > API gráfica. Si DirectX 12 no puede iniciarse, el juego usa DirectX 9.
@@ -821,8 +821,6 @@ RendererVulkan.PresentationRate.label=Frecuencia máxima de presentación
 RendererVulkan.PresentationRate.description=0 presenta cada fotograma como siempre. Sin sincronización vertical, un valor positivo limita solo la presentación en pantalla, no el renderizado ni la entrada. Prueba la frecuencia de tu monitor. Los fotogramas adicionales consumen más energía.
 RendererVulkan.DirectPresent.label=Dibujar directamente en la ventana
 RendererVulkan.DirectPresent.description=Si el fotograma empieza borrando la pantalla, evita una copia. Desactívalo si hay parpadeos o imágenes antiguas.
-RendererVulkan.GpuCulling.label=Descartar objetos fuera de la vista en la GPU
-RendererVulkan.GpuCulling.description=La tarjeta gráfica comprueba la visibilidad de grupos grandes. Requiere la aceleración del mundo y los sprites. Desactívalo si desaparecen objetos.
 RendererVulkan.PipelineCache.label=Conservar sombreadores compilados
 RendererVulkan.PipelineCache.description=Guarda los estados de renderizado en RendererVulkan.pipelines para reducir las pausas en sesiones posteriores.
 

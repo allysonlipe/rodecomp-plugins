@@ -798,8 +798,8 @@ RenderDocCapture.Frames.description=Quadros consecutivos por acionamento do atal
 
 # RendererCore
 RendererCore.description=Adiciona os renderizadores ativados a Configurações > Gráficos > API gráfica. Se o renderizador selecionado não iniciar, o jogo usa DirectX 9.
-RendererCore.FastGeometry.label=Acelerar a renderização do cenário e dos sprites
-RendererCore.FastGeometry.description=Armazena a geometria estática na placa de vídeo e desenha os sprites em grupos. Desative se os objetos ou efeitos aparecerem incorretamente.
+RendererCore.FastGeometry.label=Acelerar a renderização de sprites
+RendererCore.FastGeometry.description=Desenha personagens, monstros e efeitos em grupos e reaproveita a área visível do mapa enquanto a câmera fica parada. A imagem não muda. Desative se os personagens ou efeitos aparecerem incorretamente.
 
 # RendererDX12
 RendererDX12.description=Adiciona DirectX 12 a Configurações > Gráficos > API gráfica. Se DirectX 12 não iniciar, o jogo usa DirectX 9.
@@ -821,8 +821,6 @@ RendererVulkan.PresentationRate.label=Taxa máxima de apresentação
 RendererVulkan.PresentationRate.description=0 mostra todos os quadros como de costume. Sem sincronização vertical, um valor positivo limita apenas a apresentação, não a renderização ou os controles. Tente a taxa do monitor. Renderizar quadros extras consome mais energia.
 RendererVulkan.DirectPresent.label=Desenhar diretamente na janela
 RendererVulkan.DirectPresent.description=Evita uma cópia quando o quadro começa com a limpeza da tela. Desative se houver cintilação ou imagens antigas.
-RendererVulkan.GpuCulling.label=Descartar objetos fora da vista na GPU
-RendererVulkan.GpuCulling.description=A placa de vídeo verifica a visibilidade de grandes grupos. Requer aceleração do cenário e dos sprites. Desative se objetos desaparecerem.
 RendererVulkan.PipelineCache.label=Manter shaders compilados
 RendererVulkan.PipelineCache.description=Salva os estados de renderização em RendererVulkan.pipelines para reduzir interrupções nas próximas sessões.
 

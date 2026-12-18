@@ -38,8 +38,6 @@ extern "C" RENDERERDX12_API bool RendererDX12_AddDrawCallback(RendererDX12DrawCa
 // filter accepts costs nothing.
 extern "C" RENDERERDX12_API bool RendererDX12_AddFilteredDrawCallback(RendererDX12DrawCallback callback, RendererDX12DrawFilter filter, void* user);
 extern "C" RENDERERDX12_API void RendererDX12_RemoveDrawCallback(RendererDX12DrawCallback callback, void* user);
-extern "C" RENDERERDX12_API bool RendererDX12_SetWorldFilter(RendererDX12DrawCallback callback, void* user, RendererDX12WorldFilter filter);
-extern "C" RENDERERDX12_API bool RendererDX12_CanCacheWorld(bool ground, CTexture* const* textures, unsigned count);
 // (4.3.0) Whether any plugin subscribed to frame publishing. Subscribers keep two copies of published state picked by
 // the sequence's parity, so a renderer may hand over a third frame only while there are none.
 extern "C" RENDERERDX12_API bool RendererDX12_HasPublishCallbacks();

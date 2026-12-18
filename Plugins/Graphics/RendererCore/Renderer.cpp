@@ -152,6 +152,9 @@ int RendererCore_GpuFps() {
   return InterlockedCompareExchange(&gpuFps, 0, 0);
 }
 
+PluginRenderer* g_worldRenderer = nullptr;
+bool g_fastGeometry = false;
+
 PluginRenderer::PluginRenderer(RenderDevice& owner) : device(&owner) {
   g_worldRenderer = this;
 }
@@ -162,8 +165,6 @@ PluginRenderer::~PluginRenderer() {
   if (g_worldRenderer == this) {
     InterlockedExchange(&gpuFps, -1);
     RendererCore_DropWorldSnapshot();
-    ResetGroundCache();
-    ResetModelCache();
     g_worldRenderer = nullptr;
   }
 }
@@ -289,10 +290,7 @@ void PluginRenderer::CaptureState(PluginFrameQueues& q) {
   q.multitexture = g_multitexture;
   q.sequence = this->m_sequence++;
   q.retainedWorld = std::move(replayWorld);
-  if (g_fastGeometry) {
-    world.Capture(q.world);
-    q.batchSprites = device->fast && OptimizeSwitch_Enabled();
-  }
+  q.batchSprites = g_fastGeometry && device->fast && OptimizeSwitch_Enabled();
 }
 
 namespace {

@@ -144,7 +144,6 @@ public:
   NativeDevice* native = nullptr;
   FastDraw* fast = nullptr;
   bool fastEnabled = false;
-  void DrawWorld(const WorldDraw& draw, GpuResource* texture, GpuResource* lightmap);
   bool DrawSprites(const SpriteQuad* quads, UINT count);
   bool DrawAlphaSprites(const SpriteSource* sprites, UINT count);
   DeviceStateDX12 state;

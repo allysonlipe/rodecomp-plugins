@@ -8,7 +8,7 @@ namespace {
   template <class Fn> using Registry = std::vector<std::pair<Fn, void*>>;
   Registry<RenderLayerWorldCallback> g_world;
   using Drawer = std::pair<RenderLayerDrawCallback, void*>;
-  struct DrawEntry { Drawer handler; RenderLayerDrawFilter filter; RenderLayerWorldFilter canCache = nullptr; };
+  struct DrawEntry { Drawer handler; RenderLayerDrawFilter filter; };
   std::vector<DrawEntry> g_draw;
   Registry<RenderLayerReleaseCallback> g_release;
   Registry<RenderLayerStageCallback> g_stage, g_lateStage;
@@ -56,12 +56,6 @@ bool RenderLayer_AddDrawCallback(RenderLayerDrawCallback callback, void* user, R
   Drawer handler{callback, user};
   if (!callback || std::any_of(g_draw.begin(), g_draw.end(), [&](const auto& e) { return e.handler == handler; })) return false;
   g_draw.push_back({handler, filter});
-  return true;
-}
-bool RenderLayer_AddScopedDraw(RenderLayerDrawCallback callback, void* user, RenderLayerDrawFilter filter,
-                               RenderLayerWorldFilter canCache) {
-  if (!filter || !canCache || !RenderLayer_AddDrawCallback(callback, user, filter)) return false;
-  g_draw.back().canCache = canCache;
   return true;
 }
 void RenderLayer_RemoveDrawCallback(RenderLayerDrawCallback callback, void* user) {
@@ -112,10 +106,6 @@ namespace renderlayer {
     return false;
   }
   bool HasDrawCallbacks() { return !g_draw.empty(); }
-  bool CanCacheWorld(bool ground, CTexture* const* textures, unsigned count) {
-    for (const auto& e : g_draw) if (!e.canCache || !e.canCache(ground, textures, count)) return false;
-    return true;
-  }
   bool HasStageCallbacks() { return !g_stage.empty() || !g_lateStage.empty(); }
   unsigned Publish() {
     g_publishing = g_nextPublish;

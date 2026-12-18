@@ -515,9 +515,7 @@ namespace enhanced {
            ro::Hook(host, &CWorld::InitializeSpatial, &WorldHook::InitializeSpatialDetour, g_initializeSpatial, kName) &&
            ro::HookVirtual<&GroundGeometry::UpdateWater>(host, &GroundHook::UpdateDetour, g_update, kName) &&
            ro::Hook(host, &GroundGeometry::DrawWaterCell, &GroundHook::DrawDetour, g_draw, kName) &&
-           // Both ground paths still call DrawWaterCell; no opaque geometry belongs to water.
-           RenderLayer_AddPublishCallback(&Publish, nullptr) && RenderLayer_AddScopedDraw(&DrawQuad, nullptr, &IsQuad,
-               [](bool, CTexture* const*, unsigned) { return true; }) &&
+           RenderLayer_AddPublishCallback(&Publish, nullptr) && RenderLayer_AddDrawCallback(&DrawQuad, nullptr, &IsQuad) &&
            (!GpuTiming() || RenderLayer_AddStageCallback(&MarkWater, nullptr)) &&
            RenderLayer_AddReleaseCallback(&Release, nullptr);
   }

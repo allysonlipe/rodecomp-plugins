@@ -22,7 +22,6 @@ namespace {
   std::vector<std::pair<RendererDX12DrawCallback, void*>> g_drawCallbacks;
   // One per draw callback, in the same order; null: the callback wants every command.
   std::vector<RendererDX12DrawFilter> g_drawFilters;
-  std::vector<RendererDX12WorldFilter> g_worldFilters;
   std::vector<std::pair<RendererDX12StageCallback, void*>> g_stageCallbacks;
   std::vector<std::pair<RendererDX12PublishCallback, void*>> g_publishCallbacks;
   bool g_renderThread;
@@ -144,7 +143,6 @@ bool RendererDX12_AddDrawCallback(RendererDX12DrawCallback callback, void* user)
   }
   g_drawCallbacks.push_back(entry);
   g_drawFilters.push_back(nullptr);
-  g_worldFilters.push_back(nullptr);
   return true;
 }
 
@@ -158,21 +156,8 @@ void RendererDX12_RemoveDrawCallback(RendererDX12DrawCallback callback, void* us
   const auto found = std::find(g_drawCallbacks.begin(), g_drawCallbacks.end(), std::make_pair(callback, user));
   if (found != g_drawCallbacks.end()) {
     g_drawFilters.erase(g_drawFilters.begin() + (found - g_drawCallbacks.begin()));
-    g_worldFilters.erase(g_worldFilters.begin() + (found - g_drawCallbacks.begin()));
     g_drawCallbacks.erase(found);
   }
-}
-
-bool RendererDX12_SetWorldFilter(RendererDX12DrawCallback callback, void* user, RendererDX12WorldFilter filter) {
-  const auto it = std::find(g_drawCallbacks.begin(), g_drawCallbacks.end(), std::make_pair(callback, user));
-  if (it == g_drawCallbacks.end() || !g_drawFilters[it - g_drawCallbacks.begin()]) return false;
-  g_worldFilters[it - g_drawCallbacks.begin()] = filter;
-  return true;
-}
-
-bool RendererDX12_CanCacheWorld(bool ground, CTexture* const* textures, unsigned count) {
-  for (auto filter : g_worldFilters) if (!filter || !filter(ground, textures, count)) return false;
-  return true;
 }
 
 bool DrawWantedDX12(const void* command) {

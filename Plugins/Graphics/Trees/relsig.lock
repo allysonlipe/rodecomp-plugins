@@ -6,7 +6,7 @@
 ?Instance@ResourceMgr@@SAAAV1@XZ 5590d0e9fb60c3ec
 ?Load@ResourceMgr@@QAEPAVCRes@@PBD@Z 9d25fa04300034c9
 ?Remove@ResourceMgr@@QAEXPAVCRes@@@Z cfe14035460b1872
-# source 14d58f134477db1b
+# source 2bc2b85e521fb1c2
 @ ?<lambda_invoker_cdecl>@_Closure_wrapper__3@@CAHAAVCGameMode@@@Z 0ec20e3b025296e9
 @ ?<lambda_invoker_cdecl>@_Closure_wrapper__4@@CAXAAVCGameMode@@H@Z 286d8f985d83a113
 @ ?<lambda_invoker_cdecl>@_Closure_wrapper__5@@CAHAAVCGameMode@@@Z 968d40f6c3ac1d31
@@ -427,7 +427,7 @@
 @ ?CrownsNow@trees@@YAIPAUTreesCrown@@I@Z a25b3eef57842f74
 @ ?DrawLeaves@trees@@YA_NABURenderLayerDraw@@ABULeafFrame@1@ABULeafLook@1@@Z 81f7025505b48471
 @ ?Format@CTexture@@QBEHXZ 78e4fbf1d9d96d3d
-@ ?InstallTrees@trees@@YA_NPBURoHostApi@@@Z 8c6f2001713c553a
+@ ?InstallTrees@trees@@YA_NPBURoHostApi@@@Z a5e8d7e5a2a165ca
 @ ?Leafy@trees@@YA_NPBIHH@Z f4a94b7bd9ca2523
 @ ?Looks@Settings@trees@@QBE_NXZ 4a2abeff9cb91fb0
 @ ?PackRimeAndCaps@trees@@YAMMM@Z 19220037de314f68
@@ -752,7 +752,6 @@
 @ static:??__Fg_published@?A@trees@@YAXXZ 4e792b9ba0a8641e
 @ static:??__Fg_state@?A@trees@@YAXXZ 0801ab4517e25e32
 @ static:?BloomIn@?A@trees@@YA_NW4Winter@2@H@Z b0033d5c43d9ae65
-@ static:?CanCache@?A@trees@@YA_N_NPBQAVCTexture@@I@Z 26df76a635058ac5
 @ static:?CrownPlace@?A@trees@@YA_NABURenderCommand@@AAM1@Z efc3168e4d5bf2e3
 @ static:?Cursor@?A@trees@@YAIXZ 6e0360c6eb02ceb5
 @ static:?Draw@?A@trees@@YA_NABURenderLayerDraw@@PAX@Z 175fc644b4a177bb

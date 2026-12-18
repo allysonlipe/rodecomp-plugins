@@ -65,7 +65,6 @@ namespace renderlayer {
   bool HasWorldCallbacks();
   bool NeedsPass(unsigned published, unsigned stage);
   bool HasDrawCallbacks();
-  bool CanCacheWorld(bool ground, CTexture* const* textures, unsigned count);
   bool HasStageCallbacks();
   // Runs the publish callbacks on the game's thread; returns the index published.
   unsigned Publish();

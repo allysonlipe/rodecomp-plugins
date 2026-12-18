@@ -503,9 +503,6 @@ namespace renderlayer {
     SetOriginalCommand(original);
     if (!addWorld || !addDraw || !addStage || !g_textureSrv || !addWorld(&WorldStage, nullptr) ||
         !addDraw(&DrawStage, &DrawWanted, nullptr) || !addStage(&Stage, nullptr) || !addPublish(&PublishDX12, nullptr)) return false;
-    using SetFilter = bool (*)(RendererDX12DrawCallback, void*, RendererDX12WorldFilter);
-    const auto setFilter = reinterpret_cast<SetFilter>(GetProcAddress(module, "RendererDX12_SetWorldFilter"));
-    if (setFilter) setFilter(&DrawStage, nullptr, &CanCacheWorld);
     using Demand = void (*)(RendererDX12WorldCallback, RendererDX12StageCallback, bool (*)(unsigned, unsigned));
     const auto demand = reinterpret_cast<Demand>(GetProcAddress(module, "RendererDX12_SetLayerDemand"));
     if (demand) demand(&WorldStage, &Stage, [](unsigned sequence, unsigned stage) {

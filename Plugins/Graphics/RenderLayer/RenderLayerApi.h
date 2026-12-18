@@ -80,12 +80,6 @@ RENDERLAYER_API void RenderLayer_SetWorldDemand(RenderLayerWorldCallback callbac
 // command itself and the game's draw is skipped. False: it recorded nothing.
 using RenderLayerDrawCallback = bool (*)(const RenderLayerDraw& draw, void* user);
 using RenderLayerDrawFilter = bool (*)(const void* command, void* user);
-class CTexture;
-// Game-thread opt-in for skipping opaque command generation. Ground blocks pass no textures;
-// model nodes pass their texture table. Water and blended draws still use the command filter.
-using RenderLayerWorldFilter = bool (*)(bool ground, CTexture* const* textures, unsigned count);
-RENDERLAYER_API bool RenderLayer_AddScopedDraw(RenderLayerDrawCallback callback, void* user, RenderLayerDrawFilter filter,
-                                             RenderLayerWorldFilter canCache);
 // Runs before `device` goes away: destroy everything created on it (programs included).
 using RenderLayerReleaseCallback = void (*)(reshade::api::device* device, void* user);
 

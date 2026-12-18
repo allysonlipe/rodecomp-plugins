@@ -204,15 +204,6 @@ void RenderDevice::Draw(D3DPRIMITIVETYPE type, UINT primitiveCount, const void* 
 }
 
 // DrawQueues holds the device lock for these scene-only fast paths.
-void RenderDevice::DrawWorld(const WorldDraw& draw, GpuResource* texture, GpuResource* lightmap) {
-  if (m_lost) return;
-  const auto& derived = Pipeline(draw.lightmapped);
-  auto key = derived.key;
-  if (draw.cull) key = (key & ~(3u << keyCullShift)) | (std::uint32_t(draw.cull) << keyCullShift);
-  CountDraw(draw.mesh.count, draw.mesh.count / 3);
-  fast->World(draw, key, derived.constants, texture, lightmap);
-}
-
 static AlphaSprites alphaSprites;
 
 void RendererCore_SetAlphaSprites(AlphaSprites draw) {

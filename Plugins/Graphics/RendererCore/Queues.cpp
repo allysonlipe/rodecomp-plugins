@@ -403,8 +403,6 @@ void PluginRenderer::DrawQueues(PluginFrameQueues& queues) {
   this->device->state.SetRenderState(D3DRS_ZENABLE, D3DZB_TRUE);
   this->device->state.SetRenderState(D3DRS_ZWRITEENABLE, 1);
 
-  g_stages.groundMeshes += static_cast<unsigned>(queues.world.ground.size());
-  g_stages.modelMeshes += static_cast<unsigned>(queues.world.opaque.size() + queues.world.wrap.size());
   timing.Restart();
   {
     const StageScope stage(RendererStageOpaque);
@@ -416,7 +414,6 @@ void PluginRenderer::DrawQueues(PluginFrameQueues& queues) {
     const StageScope stage(RendererStageGround);
     this->DrawGroundQueues();
     timing.Sample(g_stages.ground);
-    queues.world.Finish(*device);
   }
   this->device->Mark("ground");
 
@@ -674,13 +671,11 @@ void PluginRenderer::DrawOpaqueQueues() {
   ScopedDeviceStateDX12 restore(this->device->state);
   this->device->state.SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
   this->device->state.SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
-  DrawMeshes(m_queues->world.opaque);
   SortByTexture(this->m_queues->opaque);
   DrawTextureRuns(*this, this->m_queues->opaque);
 
   this->device->state.SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_WRAP);
   this->device->state.SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_WRAP);
-  DrawMeshes(m_queues->world.wrap);
   SortByTexture(this->m_queues->secondaryOpaque);
   DrawTextureRuns(*this, this->m_queues->secondaryOpaque);
 }
@@ -700,7 +695,6 @@ void PluginRenderer::DrawGroundQueues() {
     if (this->m_queues->multitexture == 1) {
       ScopedDeviceStateDX12 restoreDual(this->device->state);
       this->device->state.SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_MODULATEALPHA_ADDCOLOR);
-      DrawMeshes(m_queues->world.ground);
       auto& queue = this->m_queues->lightmapped;
       SortByTexture(queue);
       DrawLightmappedRuns(*this, queue);

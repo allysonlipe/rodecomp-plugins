@@ -1,11 +1,11 @@
 name = "RealTimeShadows"
 category = "Graphics"
-version = "3.3.1"
+version = "3.3.2"
 description = "Replaces the game's shadows with soft shadows from terrain, buildings, trees and characters, on renderers that support graphics effects. Uses the map's light or follows the sun and moon with DayNightCycle. On by default when enabled."
 
 [dependencies]
 GraphicsCore = "^1.0.0"
-RenderLayer = "^0.7.3"
+RenderLayer = "^0.8.0"
 OptimizeSwitch = "^2.0.0"
 
 [vendor]

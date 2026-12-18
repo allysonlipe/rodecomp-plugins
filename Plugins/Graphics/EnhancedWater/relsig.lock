@@ -10,7 +10,7 @@
 ?Load@ResourceMgr@@QAEPAVCRes@@PBD@Z 9d25fa04300034c9
 ?UpdateWater@GroundGeometry@@UAEXXZ 622407639190e64c
 ?WaterLevel@GroundGeometry@@QBEMHH@Z 857ad9398501a031
-# source bb33c7d15ad2c87b
+# source 7331ad1dd2907c82
 @ ?<lambda_invoker_cdecl>@_Closure_wrapper__10@@CAXAAVCGameMode@@H@Z aba1d4bc576d526a
 @ ?<lambda_invoker_cdecl>@_Closure_wrapper__11@@CAHAAVCGameMode@@@Z 6736705ec1f96dcb
 @ ?<lambda_invoker_cdecl>@_Closure_wrapper__12@@CAXAAVCGameMode@@H@Z 55f09bee7b5a5796
@@ -336,7 +336,7 @@
 @ ??__Finstance@?1??conv_error_category@jsoncons@@YAABVerror_category@std@@XZ@YAXXZ a1e928dac7d269cb
 @ ?DrawWaterQuad@enhanced@@YA_NABURenderLayerDraw@@ABUWaterFrame@1@PBUWaterVertex@1@@Z ceed3ace8d6c9d95
 @ ?InstallWakes@enhanced@@YA_NPBURoHostApi@@@Z 94043e5316e88a71
-@ ?InstallWater@enhanced@@YA_NPBURoHostApi@@@Z 51139c90ef27466e
+@ ?InstallWater@enhanced@@YA_NPBURoHostApi@@@Z 74d8f174e12fbb8e
 @ ?OnWaterSubmit@enhanced@@YAXAAVCRenderer@@PAURenderCommand@@H@Z e00998fc89f50658
 @ ?PrepareWaterEffect@enhanced@@YAXXZ 522b13ecfd61ccea
 @ ?PublishWakes@enhanced@@YAXAAUWakeImage@1@MMM@Z ff2b54a61af3a298
@@ -543,7 +543,6 @@
 @ _vsnprintf 20570089cdf569ff
 @ _wmemcpy 5bcc5c06d718b520
 @ static:?<lambda_invoker_cdecl>@_Closure_wrapper__19@@CAXAAVCGameMode@@PA_WI@Z c0143827ab7090e5
-@ static:?<lambda_invoker_cdecl>@_Closure_wrapper__1@@CA_N_NPBQAVCTexture@@I@Z bb71807acaeff016
 @ static:??$?0$$QAPBVCGameActor@@$$Z$$V@?$pair@QBVCGameActor@@UTracked@?A@enhanced@@@std@@QAE@Upiecewise_construct_t@1@V?$tuple@$$QAPBVCGameActor@@@1@V?$tuple@$$V@1@@Z 2fcb385ede31da58
 @ static:??$?0$$V@?$_Compressed_pair@V?$allocator@U?$pair@PBXUCorners@?A@enhanced@@@std@@@std@@V?$_Vector_val@U?$_Simple_types@U?$pair@PBXUCorners@?A@enhanced@@@std@@@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z f6455ede031ef759
 @ static:??$?0AAPAU?$_List_node@U?$pair@QBVCGameActor@@UTracked@?A@enhanced@@@std@@PAX@std@@_N$0A@@?$pair@PAU?$_List_node@U?$pair@QBVCGameActor@@UTracked@?A@enhanced@@@std@@PAX@std@@_N@std@@QAE@AAPAU?$_List_node@U?$pair@QBVCGameActor@@UTracked@?A@enhanced@@@std@@PAX@1@$$QA_N@Z 2421e4d885bb61de
@@ -731,7 +730,6 @@
 @ static:??A?$vector@U?$pair@PBXUCorners@?A@enhanced@@@std@@V?$allocator@U?$pair@PBXUCorners@?A@enhanced@@@std@@@2@@std@@QAEAAU?$pair@PBXUCorners@?A@enhanced@@@1@I@Z 708d03e7857a8354
 @ static:??A?$vector@U?$pair@PBXUCorners@?A@enhanced@@@std@@V?$allocator@U?$pair@PBXUCorners@?A@enhanced@@@std@@@2@@std@@QBEABU?$pair@PBXUCorners@?A@enhanced@@@1@I@Z 708d03e7857a8354
 @ static:??A?$vector@U?$pair@PBXUFloater@?A@enhanced@@@std@@V?$allocator@U?$pair@PBXUFloater@?A@enhanced@@@std@@@2@@std@@QAEAAU?$pair@PBXUFloater@?A@enhanced@@@1@I@Z b79a6b5a87da0ca0
-@ static:??B_Closure_wrapper__1@@QBEP6A_N_NPBQAVCTexture@@I@ZXZ 0662857927edb1a9
 @ static:??C?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@QBVCGameActor@@UTracked@?A@enhanced@@@std@@@std@@@std@@@std@@QBEPAU?$pair@QBVCGameActor@@UTracked@?A@enhanced@@@1@XZ f68ec794ce07e65c
 @ static:??D?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@QBVCGameActor@@UTracked@?A@enhanced@@@std@@@std@@@std@@@std@@QBEABU?$pair@QBVCGameActor@@UTracked@?A@enhanced@@@1@XZ f68ec794ce07e65c
 @ static:??D?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@QBVCGameActor@@UTracked@?A@enhanced@@@std@@@std@@@std@@@std@@QBEAAU?$pair@QBVCGameActor@@UTracked@?A@enhanced@@@1@XZ f68ec794ce07e65c
@@ -754,7 +752,6 @@
 @ static:??R<lambda_1>@?1??CaptureFrame@?A@enhanced@@YA?AUWaterFrame@3@XZ@QBE@HH@Z 6b96bc988f45c7e7
 @ static:??R<lambda_1>@?1??Follow@?A@enhanced@@YAXMM@Z@QBE@AAV?$vector@MV?$allocator@M@std@@@std@@_N@Z 357ea30d8dd465d1
 @ static:??R<lambda_1>@?1??IncludeWater@?A@enhanced@@YA_NAAUWorldSpatialTree@@H@Z@QBE@HMM@Z a7091beb9e71b3b5
-@ static:??R<lambda_1>@?1??InstallWater@enhanced@@YA_NPBURoHostApi@@@Z@QBE@_NPBQAVCTexture@@I@Z bcfa5b708560694b
 @ static:??R<lambda_1>@?1??Reflections@?A@enhanced@@YAXAAUWaterFrame@3@@Z@QBE@PBM1@Z dd4de31d41fabaeb
 @ static:??R<lambda_1>@?1??WaterPalette@?A@enhanced@@YA?AUPalette@23@PBD@Z@QBE@0@Z ea6fee3479c4e708
 @ static:??R<lambda_1>@?O@??BuildShore@?A@enhanced@@YAXABVGroundGeometry@@@Z@QBE@HHM@Z 09dde32f7773029d

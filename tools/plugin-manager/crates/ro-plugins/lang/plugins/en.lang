@@ -798,8 +798,8 @@ RenderDocCapture.Frames.description=Consecutive frames to record per shortcut pr
 
 # RendererCore
 RendererCore.description=Adds enabled renderer plugins to Settings > Graphics > Graphics API. If the selected renderer cannot start, the game uses DirectX 9.
-RendererCore.FastGeometry.label=Accelerate world and sprite rendering
-RendererCore.FastGeometry.description=Cache static geometry on the graphics card and draw groups of sprites together. Turn this off if objects or effects look incorrect.
+RendererCore.FastGeometry.label=Accelerate sprite rendering
+RendererCore.FastGeometry.description=Draw groups of characters, monsters and effects together, and reuse the map's visible area while the camera stays still. The picture is unchanged. Turn this off if characters or effects look incorrect.
 
 # RendererDX12
 RendererDX12.description=Adds DirectX 12 to Settings > Graphics > Graphics API. If DirectX 12 cannot start, the game uses DirectX 9.
@@ -821,8 +821,6 @@ RendererVulkan.PresentationRate.label=Maximum presentation rate
 RendererVulkan.PresentationRate.description=0 sends every frame to the display as usual. With VSync off, a positive rate limits only screen updates, not rendering or input. Try your monitor's refresh rate. Rendering extra frames uses more power.
 RendererVulkan.DirectPresent.label=Draw straight to the window
 RendererVulkan.DirectPresent.description=Frames that start by clearing the screen are drawn into the window's image without an extra copy. Turn this off if the screen flickers or shows old frames.
-RendererVulkan.GpuCulling.label=Cull world objects on the graphics card
-RendererVulkan.GpuCulling.description=Large groups of world objects are tested against the view on the graphics card. Needs Accelerate world and sprite rendering. Turn this off if objects disappear.
 RendererVulkan.PipelineCache.label=Keep compiled shaders between sessions
 RendererVulkan.PipelineCache.description=Saves compiled rendering states in RendererVulkan.pipelines next to the plugin, so later sessions do not stutter while building them.
 

@@ -1,10 +1,10 @@
 name = "Antialiasing"
 category = "Graphics"
-version = "1.2.1"
+version = "1.2.2"
 description = "Smooths the jagged edges of every 3D model (buildings, trees, grass, boats, terrain), on renderers that support graphics effects. The interface and text stay sharp. On by default when enabled."
 
 [dependencies]
-RenderLayer = "^0.7.5"
+RenderLayer = "^0.8.0"
 
 [vendor]
 includes = ["ThirdParty/reshade/include"]
