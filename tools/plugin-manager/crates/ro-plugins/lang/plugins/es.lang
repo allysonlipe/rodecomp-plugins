@@ -852,6 +852,13 @@ SmoothSprites.SmoothSprites.description=Los monstruos, los NPC y los personajes 
 # SmoothTerrain
 SmoothTerrain.description=Suaviza las pendientes naturales y las orillas sin cambiar por dónde puedes caminar. Desactívalo para usar el terreno original.
 
+# StableModelDepth
+StableModelDepth.description=Evita que paredes y edificios parpadeen donde se superponen dos modelos del mapa, como esquinas de muros y molduras, al mover la cámara.
+StableModelDepth.SeparateModels.label=Evitar el parpadeo de modelos superpuestos
+StableModelDepth.SeparateModels.description=Los modelos del mapa que se superponen, como las piezas repetidas de un muro, se dibujan a profundidades fijas ligeramente distintas, así que donde se juntan siempre queda delante el mismo. Desactivado en el juego.
+StableModelDepth.Spacing.label=Separación de profundidad
+StableModelDepth.Spacing.description=Cuánto se separan los modelos en profundidad. Bájala si un modelo se ve a través de otro justo delante; súbela si algunas superposiciones siguen parpadeando.
+
 # TorchFire
 TorchFire.description=Vuelve a dibujar las antorchas de los mapas en los renderizadores compatibles con efectos gráficos: una llama viva en lugar de la mancha roja borrosa del juego, un suave resplandor en el aire a su alrededor y una luz cálida y parpadeante sobre el suelo y las paredes. Activado por defecto.
 TorchFire.Torches.label=Antorchas nuevas

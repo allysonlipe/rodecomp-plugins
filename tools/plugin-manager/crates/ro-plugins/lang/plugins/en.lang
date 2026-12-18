@@ -852,6 +852,13 @@ SmoothSprites.SmoothSprites.description=Monsters, NPCs and player characters mov
 # SmoothTerrain
 SmoothTerrain.description=Rounds natural slopes and shorelines without changing where you can walk. Turn off to use the original terrain.
 
+# StableModelDepth
+StableModelDepth.description=Stops walls and buildings from flickering where two map models overlap, such as wall corners and trims, when the camera moves.
+StableModelDepth.SeparateModels.label=Stop overlapping models from flickering
+StableModelDepth.SeparateModels.description=Map models that overlap, such as the repeated pieces of a wall, are drawn at slightly different fixed depths, so where they meet the same one is always in front. Off in the game.
+StableModelDepth.Spacing.label=Depth spacing
+StableModelDepth.Spacing.description=How far apart the models are pushed in depth. Lower it if a model shows through one just in front of it; raise it if some overlaps still flicker.
+
 # TorchFire
 TorchFire.description=Draws the torches on the maps anew on renderers that support graphics effects: a live flame instead of the game's blurred red blotch, a soft glow in the air around it, and a warm flickering light on the ground and the walls. On by default.
 TorchFire.Torches.label=New torches
