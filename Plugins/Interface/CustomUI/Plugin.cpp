@@ -32,6 +32,8 @@
 #include "Client/Mode/ModeDragState.h"
 #include "Client/Mode/ModeMessage.h"
 #include "Client/Mode/ModeMgr.h"
+#include "UI/Dialogs/UIRPImageWnd.h"
+#include "UI/Window/WindowId.h"
 #include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
 
@@ -68,10 +70,23 @@ namespace {
         if (window && window->geometry.visible && hidden.m_count < kMax) {
           hidden.m_entries[hidden.m_count++] = {id, window};
           window->geometry.visible = 0;
+          // The creator adds a separate, unregistered bitmap of an empty native roster.
+          if (id == WID_NEWMAKECHARWND) {
+            for (auto* layer : g_windowMgr.rendered) {
+              auto* image = dynamic_cast<UIRPImageWnd*>(layer);
+              if (image && image->geometry.visible && image->m_imageName.find("\\make_character_ver2\\bg_back2.tga") != std::string::npos) {
+                hidden.m_backdrop = image;
+                image->geometry.visible = 0;
+                break;
+              }
+            }
+          }
         }
       });
     }
     ~Hidden() {
+      const auto& layers = g_windowMgr.rendered;
+      if (m_backdrop && std::find(layers.begin(), layers.end(), m_backdrop) != layers.end()) m_backdrop->geometry.visible = 1;
       // A window the original destroyed is no longer in the map: only those still there are shown again.
       for (int i = 0; i < m_count; ++i) {
         if (cui::Lookup(m_entries[i].id) == m_entries[i].window) {
@@ -87,6 +102,7 @@ namespace {
       UIWindow* window;
     };
 
+    UIWindow* m_backdrop = nullptr;
     Entry m_entries[kMax];
     int m_count = 0;
   };

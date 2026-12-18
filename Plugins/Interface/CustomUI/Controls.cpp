@@ -251,7 +251,10 @@ namespace cui {
 
   ControlsWindow::ControlsWindow(int id, const char* key, const char* title, int width, Action close)
       : id_(id), key_(key), close_(std::move(close)) {
-    markup_ = width > 0 ? "<div class='cc-panel' style='width:" + to_string(width) + "dp;'>" : "<div class='cc-panel'>";
+    const bool prompt = id == kModalId || id == kAutoReturnId || id == WID_WAITWND;
+    markup_ = prompt ? "<div class='cc-panel cc-prompt'" : "<div class='cc-panel'";
+    if (width > 0) markup_ += " style='width:" + to_string(width) + "dp;'";
+    markup_ += ">";
     if (*title) {
       markup_ += "<handle class='cui-title' move_target='#document'><span class='cui-title-text'>" + EncodeRml(title) + "</span>";
       if (close_) markup_ += "<div class='cui-title-buttons'><span class='cui-icon-button' data-event-click='ccClose'>&#215;</span></div>";
@@ -363,6 +366,11 @@ namespace cui {
 body.cui-framed { background-color: transparent; border-width: 0; }
 .cc-body { max-height: 76vh; overflow-y: auto; overflow-x: hidden; white-space: normal; word-break: break-word; }
 .cc-label { margin: 3dp 0 7dp; white-space: pre-wrap; }
+.cc-prompt .cui-title, .cc-prompt .cc-body { text-align:center; }
+.cc-prompt .cui-title-text { margin:0 28dp; }
+.cc-prompt .cc-label { margin:10dp 14dp 16dp; line-height:21dp; white-space:normal; word-break:break-word; }
+.cc-prompt .cc-row { justify-content:center; }
+.cc-prompt .cc-body .cc-button { min-width:90dp; margin:0 4dp 4dp; }
 .cc-row { display: flex; flex-wrap: wrap; align-items: center; margin-top: 5dp; }
 /* Labels wrap (never overflow the window); a single word too long for the width breaks. */
 .cc-body .cc-button { display: inline-block; box-sizing: border-box; min-width: 40dp; min-height: 32dp; height: auto;

@@ -525,10 +525,21 @@ namespace {
     if (std::abs(d.x - cornerX) < snap && d.y < snap) d.x = cornerX, d.y = 0;
   }
 
+  bool CenterPrompt(int id) {
+    return id == cui::kModalId || id == cui::kAutoReturnId || id == WID_WAITWND;
+  }
+
   void Place(Document& d) {
     const Rml::Vector2f extent = Extent(d.document);
     const float w = extent.x, h = extent.y;
     const float maxX = std::max(0.f, g_width - w), maxY = std::max(0.f, g_height - h);
+    if (CenterPrompt(d.window->Id())) {
+      d.x = std::round(maxX / 2);
+      d.y = std::round(maxY / 2);
+      d.document->SetProperty(Rml::PropertyId::Left, Rml::Property(d.x, Rml::Unit::PX));
+      d.document->SetProperty(Rml::PropertyId::Top, Rml::Property(d.y, Rml::Unit::PX));
+      return;
+    }
     // The two HUD anchors start in their corners, where players look for them: Basic Info top-left, the minimap
     // top-right. A saved position near the corner snaps back to it; one dragged clearly away is kept.
     if (IsCornerAnchor(d)) {
@@ -874,6 +885,7 @@ void cui::Frame() {
     UIWindow* game = Lookup(id);
     if (game && game == top) modal = &d;
     const bool show = game && game->geometry.visible && d.document &&
+                      !(id == WID_WAITWND && top && top != game && ModalId(top) == kModalId) &&
                       (!worldMap || id == WID_ROMAPWND || id == WID_TOOLTIPWND || id == WID_ROUNDBOXTOOLTIPWND ||
                        id == WID_NAVIGATIONV4WND || id == WID_NAVIGATIONRUIDEWND);
     if (show) d.window->Update(d.model);
@@ -896,7 +908,7 @@ void cui::Frame() {
         d.document->Show(Rml::ModalFlag::None, Rml::FocusFlag::None);
         // Native-positioned bars keep the game's saved spot, but are moved off a panel they open on top of;
         // the move is stored back into the game window (Track → nativeMoved).
-        d.opening = !d.window->FollowsGame() && (!d.placed || IsCornerAnchor(d));
+        d.opening = !d.window->FollowsGame() && (!d.placed || IsCornerAnchor(d) || CenterPrompt(id));
         d.document->PullToFront();
       } else {
         d.document->Hide();
@@ -920,9 +932,10 @@ void cui::Frame() {
       Track(d);
     } else if (d.shown && !d.window->FollowsGame()) {
       const float height = d.document->GetOffsetHeight();
-      const bool menuResized = !d.placed && d.previousHeight != height && d.window->Id() == WID_MENUICONWND;
+      const bool reposition = d.previousHeight != height &&
+        ((!d.placed && d.window->Id() == WID_MENUICONWND) || CenterPrompt(d.window->Id()));
       d.previousHeight = height;
-      if (d.opening || menuResized) {
+      if (d.opening || reposition) {
         d.opening = false;
         Place(d);
         d.document->UpdateDocument();
