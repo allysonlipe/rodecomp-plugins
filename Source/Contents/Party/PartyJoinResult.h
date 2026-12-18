@@ -1,0 +1,6 @@
+#ifndef RAGNAROK_SOURCE_CONTENTS_PARTY_PARTYJOINRESULT_H
+#define RAGNAROK_SOURCE_CONTENTS_PARTY_PARTYJOINRESULT_H
+
+void ReceivePartyJoinResult(const void* packet);
+
+#endif

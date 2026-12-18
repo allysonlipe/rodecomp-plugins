@@ -1,0 +1,192 @@
+#include "Client/Session/Session.h"
+#include "Render/DeviceContext/DCSurface.h"
+#include "Script/LuaScript.h"
+#include "Contents/UserData/AccountLinkedUserDataMgr.h"
+#include "Contents/UserData/AccountUserData.h"
+#include "Contents/Async/AsyncWorkMgr.h"
+#include "Contents/Hotkeys/EmotionHotkeys.h"
+#include "Contents/Hotkeys/UserHotkeyMgr.h"
+#include "Contents/Messenger/WhisperBlockMgr.h"
+#include "Utility/Async/AsyncDiagnostic.h"
+#include "Utility/Cipher/XorBytes.h"
+#include "Utility/Cipher/LocalEncryptedName.h"
+#include "Utility/Cipher/CryptName.h"
+#include "Utility/Cipher/Obfuscate.h"
+
+#include <json/reader.h>
+#include <json/writer.h>
+#include <cstddef>
+#include <new>
+
+namespace {
+  // INLINED
+  const char* DefaultAccountName() {
+    return OBFUSCATE_BYTES_TEXT("unknown", 0x1D6D75EDE7CD311FULL);
+  }
+}
+
+// STATIC: 0x01389760
+// GLOBAL: gl_24351
+CAccountLinkedUserDataMgr* g_accountLinkedUserDataMgr;
+
+// INLINED
+CAccountLinkedUserDataMgr::CAccountLinkedUserDataMgr()
+    : m_accountId(0), m_accountName(DefaultAccountName()), m_loaded(false), m_pendingLoads(0), m_saveUrl(""), m_loadUrl("") {
+  this->m_enabled = true;
+}
+
+// INLINED
+CAccountLinkedUserDataMgr::~CAccountLinkedUserDataMgr() = default;
+
+// OFFSET: 0x005BBF50
+// FUNCTION: fn_03459
+bool CAccountLinkedUserDataMgr::Initialize() {
+  if (g_accountLinkedUserDataMgr) {
+    return false;
+  }
+
+  g_accountLinkedUserDataMgr = new (std::nothrow) CAccountLinkedUserDataMgr;
+  if (!g_accountLinkedUserDataMgr) {
+    return false;
+  }
+
+  if (!g_accountLinkedUserDataMgr->m_enabled) {
+    delete g_accountLinkedUserDataMgr;
+    g_accountLinkedUserDataMgr = nullptr;
+    return false;
+  }
+
+  return true;
+}
+
+// OFFSET: 0x005BC150
+// FUNCTION: fn_03460
+void CAccountLinkedUserDataMgr::Shutdown() {
+  if (g_accountLinkedUserDataMgr) {
+    delete g_accountLinkedUserDataMgr;
+    g_accountLinkedUserDataMgr = nullptr;
+  }
+}
+
+// OFFSET: 0x005BC170
+// FUNCTION: fn_03461
+std::string CAccountLinkedUserDataMgr::LoadUrl() const {
+  return this->m_loadUrl;
+}
+
+// OFFSET: 0x005BC1D0
+// FUNCTION: fn_03462
+std::string CAccountLinkedUserDataMgr::SaveUrl() const {
+  return this->m_saveUrl;
+}
+
+// OFFSET: 0x005BC520
+// FUNCTION: fn_03465
+void CAccountLinkedUserDataMgr::CompleteLoad(
+  AsyncDiagnostic diagnostic, std::uint32_t accountId, std::string accountName, std::string response
+) {
+  if (diagnostic.success && this->m_accountId == 0) {
+    Json::Value root;
+    Json::Reader reader;
+    if (reader.parse(response, root, true)) {
+      constexpr std::array<std::uint8_t, 5> typeSourceArray = OBFUSCATE_SOURCE("Type", 0xC52FB5FBB94FF917ULL);
+      const std::uint8_t (&typeSource)[5] = typeSourceArray._Elems;
+      switch (root[(OBFUSCATE_DECRYPT(0xC52FB5FBB94FF917ULL, typeSource))].asInt()) {
+      case 1: {
+        constexpr std::array<std::uint8_t, 5> whisperSourceArray = OBFUSCATE_SOURCE("data", 0x93E7A3A1F587CDC5ULL);
+        const std::uint8_t (&whisperSource)[5] = whisperSourceArray._Elems;
+        LoadWhisperBlockList(root[(OBFUSCATE_DECRYPT(0x93E7A3A1F587CDC5ULL, whisperSource))]);
+        constexpr std::array<std::uint8_t, 5> emotionSourceArray = OBFUSCATE_SOURCE("data", 0x2FF3C5036D070127ULL);
+        const std::uint8_t (&emotionSource)[5] = emotionSourceArray._Elems;
+        g_session.m_emotionHotkeys.Load(root[(OBFUSCATE_DECRYPT(0x2FF3C5036D070127ULL, emotionSource))]);
+        constexpr std::array<std::uint8_t, 5> hotkeySourceArray = OBFUSCATE_SOURCE("data", 0x17359BF953C367B3ULL);
+        const std::uint8_t (&hotkeySource)[5] = hotkeySourceArray._Elems;
+        g_userHotkeyMgr->LoadV2(root[(OBFUSCATE_DECRYPT(0x17359BF953C367B3ULL, hotkeySource))]);
+      }
+        [[fallthrough]];
+      case 2:
+        g_whisperBlockMgr->m_tracking = true;
+        g_userHotkeyMgr->m_loaded = true;
+        this->m_accountId = accountId;
+        this->m_accountName = accountName;
+        this->m_loaded = true;
+        g_session.m_emotionHotkeys.Save(g_session.m_aid, GetRenderSystemHolder()->system);
+        break;
+      }
+    }
+  }
+}
+
+// OFFSET: 0x005BCB10
+// FUNCTION: fn_03467
+void CAccountLinkedUserDataMgr::RefreshUrls() {
+  const std::string base = g_session.ResolveAccountServiceBase();
+  if (!base.empty()) {
+    this->m_saveUrl = base + OBFUSCATE_TEXT("/userconfig/save", 0x59278F63D79F3DA1ULL);
+    this->m_loadUrl = base + OBFUSCATE_TEXT("/userconfig/load", 0x812BE72BCD5707B7ULL);
+  }
+}
+
+// OFFSET: 0x005BD170
+// FUNCTION: fn_03470
+void CAccountLinkedUserDataMgr::Reset() {
+  this->m_accountId = 0;
+  this->m_accountName = "unknown";
+  this->m_loaded = false;
+  g_whisperBlockMgr->Reset();
+  g_session.m_emotionHotkeys.saved.clear();
+  g_userHotkeyMgr->Reset();
+  this->RefreshUrls();
+}
+
+// OFFSET: 0x005BD650
+// FUNCTION: fn_03472
+void CAccountLinkedUserDataMgr::CompleteSave() {
+  --this->m_pendingLoads;
+}
+
+// OFFSET: 0x005BCE50
+// FUNCTION: fn_03469
+void CAccountLinkedUserDataMgr::Save() {
+  EmotionHotkeys& emotions = g_session.m_emotionHotkeys;
+  emotions.Save(g_session.m_aid, GetRenderSystemHolder()->system);
+  if (!this->m_loaded) {
+    return;
+  }
+
+  Json::Value root;
+  Json::Value data;
+  if (static_cast<std::int64_t>(g_whisperBlockMgr->m_changes) > 0) {
+    Json::Value values;
+    g_whisperBlockMgr->Export(values);
+    data["WhisperBlockList"] = values;
+  }
+
+  if (emotions.HasChanges()) {
+    emotions.Export(data);
+  }
+
+  if (g_userHotkeyMgr->HasChanges() == true) {
+    this->ExportUserHotkey(data);
+  }
+
+  if (!data.isNull()) {
+    root["data"] = data;
+    Json::StyledWriter writer;
+    const std::string response = writer.write(root);
+    g_asyncWorkMgr->SaveAccount(this->m_accountId, this->m_accountName, this->SaveUrl(), std::string(g_session.m_webAuthToken, 16), response);
+    ++this->m_pendingLoads;
+  }
+}
+
+// OFFSET: 0x005BCD80
+// FUNCTION: fn_03468
+void CAccountLinkedUserDataMgr::Load(std::uint32_t accountId, std::string accountName) {
+  g_session.m_emotionHotkeys.LoadDefaults(g_session.m_aid);
+
+  if (this->m_accountId == accountId && this->m_accountName == accountName) {
+    return;
+  }
+
+  g_asyncWorkMgr->LoadAccount(accountId, accountName, this->LoadUrl());
+}

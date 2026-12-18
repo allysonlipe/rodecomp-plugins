@@ -1,0 +1,43 @@
+#ifndef RAGNAROK_SOURCE_UI_PARTY_UIREGISTERPARTYWND_H
+#define RAGNAROK_SOURCE_UI_PARTY_UIREGISTERPARTYWND_H
+
+#include "UI/Party/UIAdvenPartyBoardWnd.h"
+#include "UI/Window/UIFrameWnd.h"
+
+class UIComboBoxDef2Wnd;
+class UIEditCtrl;
+class UIJobSlotButton;
+class UIStaticText;
+class UIBasicButton;
+struct RegisterPartyWndInfo;
+
+class UIRegisterPartyWnd : public UIFrameWnd {
+public:
+  UIRegisterPartyWnd();
+  ~UIRegisterPartyWnd() override;
+  void StoreInfo() override;
+  void OnCreate(int width, int height) override;
+  void Paint() override;
+  int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
+  void SetInfo(CAdvenPartyInfo value);
+
+  /* 00B4 */ UIComboBoxDef2Wnd* types;
+  /* 00B8 */ UIEditCtrl* minimum;
+  /* 00BC */ UIEditCtrl* maximum;
+  /* 00C0 */ UIEditCtrl* memo;
+  /* 00C4 */ UIJobSlotButton* jobs[4];
+  /* 00D4 */ int selectedType;
+  /* 00D8 */ UIStaticText* character;
+  /* 00DC */ UIBasicButton* recruit;
+  /* 00E0 */ UIBasicButton* change;
+  /* 00E4 */ RegisterPartyWndInfo* saved;
+
+private:
+  void NormalizeLevels();
+};
+
+#if defined(_WIN32) && !defined(_WIN64)
+static_assert(sizeof(UIRegisterPartyWnd) == 0xE8);
+#endif
+
+#endif

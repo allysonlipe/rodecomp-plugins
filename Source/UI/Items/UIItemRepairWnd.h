@@ -1,0 +1,40 @@
+#ifndef RAGNAROK_SOURCE_UI_ITEMS_UIITEMREPAIRWND_H
+#define RAGNAROK_SOURCE_UI_ITEMS_UIITEMREPAIRWND_H
+
+#include "UI/Window/UIFrameWnd.h"
+
+#include <cstdint>
+#include <list>
+#include <vector>
+
+class UIListBox;
+
+#pragma pack(push, 1)
+struct UIItemRepairEntry {
+  /* 0000 */ std::int16_t index;
+  /* 0002 */ std::int32_t itemId;
+  /* 0006 */ unsigned char padding_0006[0x12];
+};
+#pragma pack(pop)
+
+static_assert(sizeof(UIItemRepairEntry) == 0x18);
+
+class UIItemRepairWnd : public UIFrameWnd {
+public:
+  UIItemRepairWnd();
+  ~UIItemRepairWnd() override;
+  void OnCreate(int width, int height) override;
+  void Paint() override;
+  int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
+  std::vector<unsigned char> GetReplayData() override;
+
+protected:
+
+public:
+  /* 00B4 */ UIListBox* m_list;
+  /* 00B8 */ std::vector<int> itemIds;
+  /* 00C4 */ std::vector<int> indices;
+  /* 00D0 */ std::list<UIItemRepairEntry> entries;
+};
+
+#endif

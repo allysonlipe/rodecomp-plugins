@@ -1,0 +1,143 @@
+#include "Contents/Ground/GroundGeometry.h"
+#include "UI/GameSettings/TalkType.h"
+#include "Contents/Ground/GroundRendering.h"
+#include "Contents/Configuration/ServiceOptions.h"
+#include "Contents/Effects/Core/EffectPoint.h"
+#include "Contents/Effects/Primitives/EffectPrim.h"
+#include "Contents/Map/MapSkyMgr.h"
+#include "Render/DX9/RendererDX9.h"
+#include "Render/Primitives/LightmappedPrimitive.h"
+#include "Render/Primitives/RenderPrimitivePool.h"
+#include "Render/Primitives/RenderQueues.h"
+#include "Render/Renderer.h"
+#include "Render/Drawing/SpriteGeometry.h"
+#include "Render/Primitives/TextureQuad.h"
+#include "Resource/World/WorldResource.h"
+
+#include "Utility/Math/ScalarConversion.h"
+#include <bit>
+#include <cstring>
+
+// OFFSET: 0x00AC1D30
+// FUNCTION: fn_17592
+void GroundGeometry::DrawLightmapped(const float* matrix, const GroundQuad& quad, bool clip) {
+  RenderVertex vertices[4]{};
+  float lightUV[4][2];
+  float scales[3];
+  std::memcpy(scales, g_weatherEffect.lightColor, sizeof(scales));
+
+  for (unsigned corner = 0; corner < 4; ++corner) {
+    vertices[corner].specular = 0xFF000000u;
+    g_renderer->viewport.Project(quad.vertices[corner].position, matrix, vertices[corner]);
+  }
+
+  if (clip && !GroundQuadVisible(vertices)) {
+    return;
+  }
+
+  if (!g_overrideColor && quad.selected != 0) {
+    for (unsigned corner = 0; corner < 4; ++corner) {
+      vertices[corner].u = quad.vertices[corner].u;
+      vertices[corner].v = quad.vertices[corner].v;
+      lightUV[corner][0] = quad.vertices[corner].lightU;
+      lightUV[corner][1] = quad.vertices[corner].lightV;
+
+      SpriteColor color = quad.vertices[corner].colorChannels;
+      color.alpha = 0x80;
+      vertices[corner].diffuseChannels = color;
+    }
+  } else {
+    for (unsigned corner = 0; corner < 4; ++corner) {
+      vertices[corner].u = quad.vertices[corner].u;
+      vertices[corner].v = quad.vertices[corner].v;
+      lightUV[corner][0] = quad.vertices[corner].lightU;
+      lightUV[corner][1] = quad.vertices[corner].lightV;
+
+      SpriteColor channels = quad.vertices[corner].colorChannels;
+      channels.red = static_cast<std::uint8_t>(channels.red * scales[0]);
+      channels.green = static_cast<std::uint8_t>(channels.green * scales[1]);
+      channels.blue = static_cast<std::uint8_t>(channels.blue * scales[2]);
+      vertices[corner].diffuseChannels = channels;
+    }
+  }
+
+  const bool enabled = g_serviceOptions.Get(TT_LIGHTMAP_ON_OFF) != 0;
+
+  if (g_multitexture && enabled) {
+    LightmappedPrimitive* primitive = g_renderer->lightmapped.Acquire();
+
+    for (unsigned corner = 0; corner < 4; ++corner) {
+      std::memcpy(&primitive->vertices[corner], &vertices[corner], sizeof(RenderVertex));
+      primitive->vertices[corner].lightU = lightUV[corner][0];
+      primitive->vertices[corner].lightV = lightUV[corner][1];
+    }
+
+    primitive->texture = quad.texture;
+    primitive->lightmap = quad.lightmapTexture;
+    static_cast<CRendererDX9*>(g_renderer)->Submit(primitive, 0);
+
+    return;
+  }
+
+  if (g_serviceOptions.Get(TT_LIGHTMAP_ON_OFF) != 0) {
+    RenderPrimitive* lightmap = g_renderer->primitives.Acquire();
+    std::memcpy(lightmap->vertices, vertices, sizeof(vertices));
+
+    for (unsigned corner = 0; corner < 4; ++corner) {
+      lightmap->vertices[corner].u = lightUV[corner][0];
+      lightmap->vertices[corner].v = lightUV[corner][1];
+    }
+
+    lightmap->texture = quad.lightmapTexture;
+    g_renderer->queues.Submit(lightmap, 0x1000, g_renderer->fog.supported != 0, g_depthStart, g_depthEnd);
+  }
+
+  RenderPrimitive* primitive = g_renderer->primitives.Acquire();
+  std::memcpy(primitive->vertices, vertices, sizeof(vertices));
+  primitive->texture = quad.texture;
+  g_renderer->queues.Submit(primitive, 0x800, g_renderer->fog.supported != 0, g_depthStart, g_depthEnd);
+}
+
+// OFFSET: 0x00AC15A0
+// FUNCTION: fn_17585
+void GroundGeometry::DrawLit(const float* matrix, const int* rectangle, bool clip) {
+  float ambient[3];
+  EffectPoint corners[4];
+  std::memcpy(ambient, g_worldLighting.ambient, sizeof(ambient));
+  int row = rectangle[1];
+
+  while (row <= rectangle[3]) {
+    int column = rectangle[0];
+
+    while (column <= rectangle[2]) {
+      const unsigned index = static_cast<unsigned>(column) + static_cast<unsigned>(row) * static_cast<unsigned>(this->width);
+      GroundCell& cell = this->cells[index];
+
+      if (cell.frame != g_renderer->frame) {
+        cell.frame = g_renderer->frame;
+
+        if (cell.top) {
+          this->DrawWaterCell(column, row, cell, matrix, ambient);
+          this->DrawLightmapped(matrix, *cell.top, clip);
+        }
+
+        if (cell.side2) {
+          this->DrawLightmapped(matrix, *cell.side2, clip);
+        }
+
+        if (cell.side1) {
+          this->DrawLightmapped(matrix, *cell.side1, clip);
+        }
+      }
+
+      ++column;
+    }
+
+    ++row;
+  }
+}
+
+// OFFSET: 0x00AC16C0
+// FUNCTION: fn_17586
+void GroundBase::DrawLit(const float*, const int*, bool) {
+}

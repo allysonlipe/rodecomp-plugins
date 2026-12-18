@@ -1,0 +1,170 @@
+#include "UI/Items/UIWeaponRefineWnd.h"
+#include "UI/Window/WindowId.h"
+#include "Client/Mode/ModeMessage.h"
+#include "UI/Window/UIEnums.h"
+
+#include "Client/Input/InputCharset.h"
+#include "Client/Mode/ModeMgr.h"
+#include "Client/Replay/Replay.h"
+#include "Contents/Configuration/ServiceConfiguration.h"
+#include "Contents/Items/ItemDescription.h"
+#include "Contents/Items/ItemInfo.h"
+#include "Contents/Items/ItemNaming.h"
+#include "Contents/Tables/MessageTable.h"
+#include "Contents/Actors/PlayerNameDictionary.h"
+#include "UI/Buttons/UIButton.h"
+#include "UI/Lists/UIListBox.h"
+#include "UI/Window/WindowManagerWindows.h"
+
+#include "Resource/MSGSTRINGID.h"
+#include <cstdint>
+#include <cstring>
+#include <vector>
+
+// OFFSET: 0x009A07C0
+// FUNCTION: fn_13602
+std::vector<unsigned char> UIWeaponRefineWnd::GetReplayData() {
+  std::vector<unsigned char> records;
+  {
+    const auto record = BuildReplayTaggedRecord(22200, nullptr, 0);
+    records.insert(records.end(), record.begin(), record.end());
+  }
+  const int count = static_cast<int>(this->itemIds.size());
+  for (int index = 0; index < count; ++index) {
+    const int values[2] = {this->itemIds[index], this->indices[index]};
+    std::vector<unsigned char> record(sizeof(values) + 6, 0);
+    *reinterpret_cast<std::uint16_t*>(record.data()) = 22202;
+    *reinterpret_cast<std::uint32_t*>(record.data() + 2) = sizeof(values);
+    std::memcpy(record.data() + 6, values, sizeof(values));
+    records.insert(records.end(), record.cbegin(), record.cend());
+  }
+  {
+    const auto record = BuildReplayTaggedRecord(22201, nullptr, 0);
+    records.insert(records.end(), record.begin(), record.end());
+  }
+  return records;
+}
+
+// OFFSET: 0x009A3CD0
+// FUNCTION: fn_13613
+void UIWeaponRefineWnd::Paint() {
+  const int titleHeight = this->DrawTitleBar(true, LookupMessage(MSI_REFINEITEMLIST), 0);
+  this->DrawPanelBackground(titleHeight, 0, "");
+  this->DrawButtonBar(2, 0, 1);
+}
+
+#pragma pack(push, 1)
+struct UIWeaponRefineRecordHeader {
+  /* 0000 */ std::int16_t id;
+  /* 0002 */ std::uint32_t bytes;
+
+  // INLINED
+  UIWeaponRefineRecordHeader() : id(0), bytes(0) {
+  }
+
+  // INLINED
+  ~UIWeaponRefineRecordHeader() {
+    this->bytes = 0;
+    this->id = 0;
+  }
+};
+#pragma pack(pop)
+
+// OFFSET: 0x009A4CA0
+// FUNCTION: fn_13619
+int UIWeaponRefineWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
+  ITEM_INFO item;
+
+  switch (message) {
+  case UM_ADDITEM: {
+    const int itemId = static_cast<int>(a);
+    this->itemIds.push_back(itemId);
+    this->indices.push_back(b);
+
+    item.SetItemId(itemId);
+    item.refiningLevel = 0;
+    item.identified = 1;
+    this->m_list->AddLine(item.DisplayName(0).c_str());
+    return 0;
+  }
+
+  case UM_UPPUSH:
+    this->m_list->SendMsg(nullptr, UM_UPPUSH, 0, 0, 0, 0);
+    return 0;
+
+  case UM_DOWNPUSH:
+    this->m_list->SendMsg(nullptr, UM_DOWNPUSH, 0, 0, 0, 0);
+    return 0;
+
+  case UM_COMMAND: {
+    const int response = static_cast<int>(a);
+    this->RecordResponse(response, b, c, this->m_list->selected);
+
+    switch (response) {
+    case ID_OK: {
+      if (g_replayAnimationScaling) {
+        this->m_list->selected = static_cast<int>(d);
+        this->m_list->Invalidate();
+      }
+
+      UIListBox* list = this->m_list;
+      if (list->LineCount() == 0) {
+        g_modeMgr.currentMode->SendMsg(MM_REFINEITEM_SELECT_FROM_LIST, -1, 0, 0, 0);
+        g_windowMgr.CloseWindow(WID_WEAPONREFINEWND);
+        g_windowMgr.CloseWindow(WID_WEAPONREFINEWND);
+        return 0;
+      }
+
+      const int selected = list->selected;
+      if (selected >= 0) {
+        g_modeMgr.currentMode->SendMsg(MM_REFINEITEM_SELECT_FROM_LIST, this->indices[selected], 0, 0, 0);
+        g_windowMgr.CloseWindow(WID_WEAPONREFINEWND);
+        return 0;
+      }
+      break;
+    }
+    case ID_CANCEL:
+      g_modeMgr.currentMode->SendMsg(MM_REFINEITEM_SELECT_FROM_LIST, -1, 0, 0, 0);
+      g_windowMgr.CloseWindow(WID_WEAPONREFINEWND);
+      return 0;
+    }
+
+    return 0;
+  }
+
+  case UM_REPLAY_FRAMED_DATA: {
+    const auto* bytes = reinterpret_cast<const unsigned char*>(a);
+    UIWeaponRefineRecordHeader header;
+    unsigned offset = 6;
+    header = *reinterpret_cast<const UIWeaponRefineRecordHeader*>(bytes);
+
+    if (header.id == 22200) {
+      while (static_cast<unsigned>(b) > offset) {
+        header = *reinterpret_cast<const UIWeaponRefineRecordHeader*>(bytes + offset);
+        offset += 6;
+
+        switch (header.id) {
+        case 22201:
+          return 0;
+
+        case 22202: {
+          int values[2] = {};
+          std::memcpy(values, bytes + offset, header.bytes);
+          offset += header.bytes;
+          this->SendMsg(nullptr, UM_ADDITEM, values[0], values[1], 0, 0);
+          break;
+        }
+
+        default:
+          offset += header.bytes;
+          break;
+        }
+      }
+    }
+
+    return 0;
+  }
+  }
+
+  return this->UIFrameWnd::SendMsg(sender, message, a, b, c, d);
+}
