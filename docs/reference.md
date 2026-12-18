@@ -61,7 +61,7 @@ to the corresponding plugin's settings file.
 
 - `PostProcessing`: sharpening, bloom, vignette, tilt-shift and colour grading.
 - `WeatherEffects`: weather presets, rain and snow. `EnhancedWater` reflects the active weather and sky.
-- `SmoothMapAnimations` and `SmoothSprites`: separate controls for moving objects and characters.
+- `SmoothMapAnimations` and `SmoothSprites`: GameControl groups both switches under **Graphics** (`GraphicsCore` in MCP), one for moving map objects and one for characters and monsters.
 - `DeathGrayscale`: fade to grey on death, stay in colour, or always use grey.
 - `RealTimeShadows`: use the map's own light or follow `DayNightCycle` when active.
 - `DayNightCycle`: choose Real time or Fast cycle in the manager. `LitWindows` needs this cycle to light buildings at dusk.
