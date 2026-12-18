@@ -1,6 +1,6 @@
 name = "Grass"
 category = "Graphics"
-version = "2.4.5"
+version = "3.0.0"
 description = "Grass blades grow out of the green ground of fields and towns, swaying and trodden down where characters walk. Needs a renderer that supports graphics effects. On by default when enabled."
 
 [dependencies]
@@ -28,12 +28,6 @@ max = 100
 type = "bool"
 label = "Flowers"
 description = "Small flowers grow in patches among the grass, in colours that suit the region. On by default."
-default = true
-
-[settings.Dew]
-type = "bool"
-label = "Morning dew"
-description = "Dew drops on the tips of the blades slowly catch the light, at dawn and in the morning: by DayNightCycle's hour when it sets one, otherwise by your computer's clock. On by default."
 default = true
 
 [settings.Thin]

@@ -161,27 +161,6 @@ namespace grass {
       out.texels = std::move(texels);
     }
 
-    // Dew on the grass, 0-1: at dawn and in the morning, gone by noon.
-    float Ramp(float x, float a, float b) {
-      const float t = std::clamp((x - a) / (b - a), 0.0f, 1.0f);
-      return t * t * (3.0f - 2.0f * t);
-    }
-    float Dew(int minute) {
-      const float h = minute / 60.0f;
-      return Ramp(h, 5.0f, 6.5f) * (1.0f - Ramp(h, 9.0f, 12.0f));
-    }
-    // The hour the dew follows: DayNightCycle's sky when it sets a time of day, so there is no dew at the sky's night;
-    // otherwise the computer's clock.
-    int DewMinute() {
-      using SkyMinute = int (*)();
-      static const SkyMinute sky = [] {
-        const HMODULE day = GetModuleHandleA("DayNightCycle.dll");
-        return day ? reinterpret_cast<SkyMinute>(GetProcAddress(day, "DayNightCycle_Minute")) : nullptr;
-      }();
-      const int minute = sky ? sky() : -1;
-      return minute >= 0 ? minute : Foliage_LocalMinute();
-    }
-
     constexpr int kMostCells = 256;
 
     struct Building {
@@ -458,7 +437,6 @@ namespace grass {
       const FoliagePlace place = Foliage_Place(false);
       out.flowers = g_settings.flowers && place.flowers >= 0 ? 0.12f : 0.0f;
       out.palette = std::max(place.flowers, 0);
-      out.dew = g_settings.dew ? Dew(DewMinute()) : 0.0f;
       out.wind[0] = out.wind[1] = 0.0f;
       if (Foliage_SharedWind()) {
         const FoliageWind wind = Foliage_WindAt(out.time);

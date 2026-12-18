@@ -4,7 +4,7 @@
 // passes' hashes so the same spots grow the same blades: it projects the root with the game's own projection, reads
 // the picture under it (the copy taken before drawing: the ground's colour, fog and light included) and grows a
 // blade only on green ground; it thins blades with distance as the screen passes do, sways them with the shared wind,
-// bends and presses them under the steps and puts flowers' heads and dew on their tips. Direct3D 9 reads textures in
+// bends and presses them under the steps and puts flowers' heads on their tips. Direct3D 9 reads textures in
 // vertex shaders through RenderLayer 0.7.2's vertex samplers: the two samplers here come first so they get s0 and s1.
 #include "Grass.h"
 
@@ -31,7 +31,7 @@ uniform float4 Ry;      // its y axis
 uniform float4 Proj;    // f0, f1, cx, cy: view x, y per z -> game pixels; the screen's centre
 uniform float4 Decode;  // near z, far scale; target pixels per game pixel across, down
 uniform float4 Pix;     // width, height, 1 / width, 1 / height
-uniform float4 Blade;   // tallest tuft (world units), share of the thinning kept (Thin), unused, dew
+uniform float4 Blade;   // tallest tuft (world units), share of the thinning kept (Thin), unused, unused
 uniform float4 Misc;    // time, steps (1: the grid holds some), flowers' palette, the pass's reach from the target
 uniform float4 Wind;    // the wind's way times its strength (x, z)
 uniform float4 Steps;   // the steps' grid: its corner (x, z), one over a texel's side, texels a side
@@ -45,13 +45,6 @@ texture CardTexture { Format = RGBA8; };
 sampler Card { Texture = CardTexture; AddressU = CLAMP; AddressV = CLAMP; MinFilter = LINEAR; MagFilter = LINEAR; MipFilter = POINT; };
 
 float4 Fetch(sampler s, float2 p, float2 inv) { return tex2Dlod(s, float4((p + 0.5) * inv, 0.0, 0.0)); }
-
-// A dew drop catching the sun: one blade in five, slowly brightening and fading again over 10 to 25 seconds, and never
-// whiter than half way. Only near tufts glint (see VSBlade): further off a tip is thinner than a pixel and its glint,
-// swaying across pixels, would flash from one frame to the next.
-float dewGlint(float seed, float t) {
-  return 0.5 * pow(saturate(sin(t * (0.25 + seed * 0.35) + seed * 40.0)), 6.0) * step(0.8, seed);
-}
 
 float hash12(float2 p) {
   float3 q = frac(float3(p.xyx) * 0.1031);
@@ -176,10 +169,6 @@ BladeOut VSBlade(float3 root : TEXCOORD0, float4 look : TEXCOORD1) {
   o.uv = float2(variant + u * 0.5, 1.0 - upOf);
   float hue = hash12(floor(root.xz * 0.15) + 21.1);  // the field's patches of hue
   o.colour = rc * (0.95 + 0.10 * own) * (0.9 + 0.2 * hue) * (0.94 + 0.10 * upOf);
-  if (upOf > 0.5 && Blade.w > 0.0) {  // dew on the tips, now and then catching the sun
-    float nearOnly = 1.0 - smoothstep(Field.w * 0.5, Field.w, dist);
-    o.colour = lerp(o.colour, float3(1.0, 1.0, 0.97), dewGlint(hash12(id + float2(card, 43.1)), t) * Blade.w * nearOnly);
-  }
   if (look.r > 0.5 && card == 0)
     o.head = float4(flowerColour(hash12(id + 17.9), int(Misc.z + 0.5)) * (0.75 + 0.4 * rc.g), 1.0);
   o.fade = coming * saturate((v.z - Decode.x - 1.0) / 2.5);
@@ -525,7 +514,7 @@ technique GrassWorld {
     Set(kProj, in.f0, in.f1, in.cx, in.cy);
     Set(kDecode, in.nearZ, in.farScale, kx, ky);
     Set(kPix, static_cast<float>(w), static_cast<float>(h), 1.0f / w, 1.0f / h);
-    Set(kBlade, kTallest, in.keep, 0.0f, in.dew);
+    Set(kBlade, kTallest, in.keep, 0.0f, 0.0f);
     Set(kField, in.target[0], in.target[1], in.reach, kTuftFull);
     Set(kMisc, in.time, held ? 1.0f : 0.0f, static_cast<float>(in.palette), 0.0f);
     Set(kWind, in.wind[0], in.wind[1], 0.0f, 0.0f);

@@ -26,7 +26,7 @@ namespace grass {
 
   struct Settings {
     int amount;    // 0..100
-    bool flowers, dew, thin;
+    bool flowers, thin;
     Mode mode;
     int distance;  // World: ground cells around the camera's target the tufts reach
     bool shown = true;  // GameControl: hide the grass for this session
@@ -107,7 +107,6 @@ namespace grass {
     float amount;           // 0..0.65: the share of spots with a blade
     float flowers;          // the share of blades that can be flowers (0: none)
     int palette;            // the flowers' colours
-    float dew;              // 0..1
     float wind[2];          // the shared wind's way times its strength (0: none)
     float waterTop;         // no blades below it (up is -y)
     float time;             // seconds within the hour
