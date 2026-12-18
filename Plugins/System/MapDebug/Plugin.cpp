@@ -228,6 +228,8 @@ constexpr gamecontrol::ExtensionTool tools[]={
   {"game_map_overlay","Show a projected terrain heatmap. Follow the player unless x,y supplied. Use game_screenshot to capture it.",
    {{"layer","string","off, height, slope, water, texture, collision, subdivision, sun or lightmap"},{"x","integer","Walk column",true},
     {"y","integer","Walk row",true},{"radius","integer","Ground cells each way, 0-12",true}},Invoke},
+  {"game_map_hierarchy","List Scene Inspector rows without opening the window. Use each index with game_map_model.",
+   {{"offset","integer","First row, zero based",true},{"limit","integer","Rows per page, 1-128",true}},modeldebug::Invoke},
   {"game_map_model","Scene Inspector for the map's 3D models: show the window, set box drawing, select a model by index or screen point; returns the selected model's transform, bounds, RSW placement, renderer state, nodes, meshes and textures.",
    {{"show","boolean","Show or hide the Scene Inspector window",true},{"boxes","string","off, selected, nearby or all",true},
     {"labels","boolean","Index labels over boxes",true},{"index","signed","Select the scene model at this index (-1 clears)",true},

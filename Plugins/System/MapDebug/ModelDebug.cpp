@@ -753,7 +753,7 @@ void Frame(CGameMode& game) {
   }
 }
 
-const char* Invoke(CGameMode& game, const char*, const char* arguments, bool* success) {
+const char* Invoke(CGameMode& game, const char* name, const char* arguments, bool* success) {
   static std::string reply;
   reply.clear();
   try {
@@ -761,6 +761,22 @@ const char* Invoke(CGameMode& game, const char*, const char* arguments, bool* su
     const J args = J::parse(arguments);
     if (g_map != game.mapName) Frame(game);
     const auto& models = game.scene->models;
+    if (std::string_view(name) == "game_map_hierarchy") {
+      Rebuild(game);
+      const auto offset = args.get_value_or<uint64_t>("offset", 0);
+      const auto limit = args.get_value_or<uint64_t>("limit", 64);
+      if (!limit || limit > 128) throw std::invalid_argument("limit must be 1-128.");
+      J rows(jsoncons::json_array_arg);
+      for (auto i = offset; i < g_snap.rows.size() && i - offset < limit; ++i) {
+        const auto& row = g_snap.rows[size_t(i)];
+        rows.push_back(J(obj, {{"index", row.index}, {"name", Utf8(row.name)}, {"file", Utf8(row.file)},
+                               {"selected", row.actor == g_selected}, {"hovered", row.actor == g_hovered}}));
+      }
+      J(obj, {{"map", Utf8(g_snap.map)}, {"total", g_snap.rows.size()}, {"rsm1", g_snap.v1}, {"rsm2", g_snap.v2},
+              {"offset", offset}, {"items", std::move(rows)}}).dump(reply);
+      *success = true;
+      return reply.c_str();
+    }
     if (args.contains("show")) Show(args.at("show").as<bool>());
     if (args.contains("boxes")) {
       const auto value = args.at("boxes").as<std::string>();
