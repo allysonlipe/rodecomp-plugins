@@ -8,6 +8,7 @@
 #include "Client/Mode/CGameMode.h"
 #include <algorithm>
 #include <array>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -56,7 +57,8 @@ std::wstring status;
 std::wstring notice;
 ULONGLONG noticeUntil;
 
-enum class Action { None, Hide, Page, Pause, Errors, Copy, Clear, Control, Save };
+enum class Action { None, Hide, Page, Pause, Errors, Copy, Clear, Control, Save, Fold };
+std::set<std::string> folded; // categories collapsed in the sidebar, for this session
 struct Button { RECT box; Action action; int id, value; bool slider=false; };
 std::vector<Button> buttons;
 int hover = -1;
@@ -206,14 +208,21 @@ void Sidebar(HDC dc) {
   const std::string* group=nullptr;
   for (int i : order) {
     const std::string& category=owners[i].category;
+    const bool closed=folded.count(category)!=0;
     if (!group || *group!=category) {
       group=&category;
       std::wstring name(category.begin(),category.end());
       for (auto& ch : name) ch=towupper(ch);
-      Glyph(dc,{16,y+6,34,y+28},CategoryIcon(category),dim,iconsSmall);
-      Label(dc,{40,y+6,editX-12,y+28},name.empty()?L"OTHER":name.c_str(),dim,caption);
+      // The heading folds its category; the id is the first panel of the group.
+      const RECT r={8,y+4,editX-12,y+28};
+      const bool hot=Push(r,Action::Fold,i);
+      if (hot) Round(dc,r,hoverBg,6);
+      Glyph(dc,{16,y+6,34,y+28},CategoryIcon(category),hot?ink:dim,iconsSmall);
+      Label(dc,{40,y+6,editX-36,y+28},name.empty()?L"OTHER":name.c_str(),hot?ink:dim,caption);
+      Glyph(dc,{editX-36,y+6,editX-18,y+28},closed?0xE76C:0xE70D,dim,iconsTiny);
       y+=30;
     }
+    if (closed) continue;
     Row(dc,y,i,panels[i]->title,0); y+=26;
   }
   if (panels.empty()) { Label(dc,{20,y,editX-10,y+26},L"No plugin panels",dim,regular); y+=26; }
@@ -373,6 +382,11 @@ void Activate(Button button) {
   case Action::Page: page=button.id; offset=0; values.clear(); refresh=0; break;
   case Action::Control: if(page>=0) pending.push_back({&panels[page]->controls[button.id],button.value}); break;
   case Action::Save: saveRequested=true; break;
+  case Action::Fold: {
+    const std::string& category=owners[button.id].category;
+    if (!folded.erase(category)) folded.insert(category);
+    break;
+  }
   case Action::Pause: paused=!paused; break;
   case Action::Errors: failures=!failures; offset=0; paused=false; seen=~0u; break;
   case Action::Copy: CopyLog(); break;
