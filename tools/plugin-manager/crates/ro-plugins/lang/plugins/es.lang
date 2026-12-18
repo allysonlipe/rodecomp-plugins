@@ -893,6 +893,8 @@ Trees.Blossom.description=En primavera algunas copas florecen por completo, de b
 
 # VideoRecorder
 VideoRecorder.description=Graba la ventana del juego, interfaz incluida, en vídeos MP4. Inícialo y detenlo desde el panel de control del juego o con la tecla que elijas. No se graba nada hasta que lo inicias. Con el renderizador DirectX 12, Vulkan u OpenGL el juego va más lento mientras graba.
+VideoRecorder.Area.label=Área de grabación
+VideoRecorder.Area.description=Deja el campo en blanco para grabar toda la ventana del juego o introduce x,y,ancho,alto en píxeles desde la esquina superior izquierda. El ancho y el alto deben ser números pares de al menos 64 píxeles cada uno.
 VideoRecorder.Codec.label=Formato de vídeo
 VideoRecorder.Codec.H264.label=H.264
 VideoRecorder.Codec.H264.description=Se reproduce en todas partes: móviles, navegadores, webs de vídeo y editores.

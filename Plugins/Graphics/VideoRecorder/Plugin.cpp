@@ -19,6 +19,7 @@
 
 #include "Capture.h"
 #include "Encoder.h"
+#include "Selector.h"
 #include "../../System/GameControl/GameControlApi.h"
 
 #include "Client/Application/ApplicationWindow.h"
@@ -64,11 +65,19 @@ namespace recorder {
       return Accepting();
     }
 
-    bool StartRecording() {
+    bool StartRecording(const Config& config = g_config) {
+      if (Selecting()) {
+        g_lastError = L"Confirm or cancel the area selection first";
+        return false;
+      }
+      if (!config.area.Full() && (!g_renderer || !config.area.Fits(g_renderer->viewport.width, g_renderer->viewport.height))) {
+        g_lastError = L"Choose an area inside the game window with even dimensions of at least 64 pixels";
+        return false;
+      }
       std::wstring error;
       g_readbackAsked = false;
       g_lastFrame = g_renderer ? g_renderer->frame : 0;
-      if (!Start(g_config, error)) {
+      if (!Start(config, error)) {
         g_lastError = error;
         char utf8[256] = {};
         WideCharToMultiByte(CP_UTF8, 0, error.c_str(), -1, utf8, sizeof(utf8) - 1, nullptr, nullptr);
@@ -158,17 +167,51 @@ namespace recorder {
       return out + "\"";
     }
 
-    const char* InvokeTool(CGameMode&, const char* name, const char*, bool* success) {
+    const char* InvokeTool(CGameMode&, const char* name, const char* arguments, bool* success) {
       static std::string reply;
       Status status;
-      if (std::strcmp(name, "game_video_start") == 0) {
+      const bool areaTool = std::strcmp(name, "game_video_area") == 0;
+      if (areaTool || std::strcmp(name, "game_video_start") == 0) {
+        const auto args = jsoncons::ojson::parse(arguments);
+        if (areaTool && args.empty()) {
+          const auto& a = g_config.area;
+          char result[192];
+          std::snprintf(result, sizeof(result), "{\"full\":%s,\"x\":%d,\"y\":%d,\"width\":%d,\"height\":%d,\"selecting\":%s}",
+                        a.Full() ? "true" : "false", a.x, a.y, a.Full() ? int(g_renderer->viewport.width) : a.width,
+                        a.Full() ? int(g_renderer->viewport.height) : a.height, Selecting() ? "true" : "false");
+          reply = result;
+          *success = true;
+          return reply.c_str();
+        }
         if (Recording()) {
           Read(status);
           reply = "Already recording to " + Utf8(status.path) + ".";
           *success = false;
           return reply.c_str();
         }
-        if (!StartRecording()) {
+        Config config = g_config;
+        if (areaTool && args.size() == 1 && args.get_value_or<bool>("full", false)) {
+          config.area = {};
+        } else if (!args.empty()) {
+          auto pixel = [&](const char* key) {
+            if (!args.contains(key)) return -1;
+            const auto v = args.at(key).as<std::uint64_t>();
+            return v <= INT_MAX ? static_cast<int>(v) : -1;
+          };
+          config.area = {pixel("x"), pixel("y"), pixel("width"), pixel("height")};
+          if (args.size() != 4 || !g_renderer || !config.area.Fits(g_renderer->viewport.width, g_renderer->viewport.height)) {
+            *success = false;
+            return "Supply x,y,width,height inside the window; dimensions must be even and at least 64.";
+          }
+        }
+        if (areaTool) {
+          CancelSelection();
+          g_config.area = config.area;
+          g_lastError.clear();
+          *success = true;
+          return "{\"applied\":true}";
+        }
+        if (!StartRecording(config)) {
           reply = Utf8(g_lastError) + ".";
           *success = false;
           return reply.c_str();
@@ -189,7 +232,12 @@ namespace recorder {
     }
 
     const gamecontrol::ExtensionTool kTools[] = {
-      {"game_video_start", "Start recording the game window (interface included) to an MP4 file in the video folder.", {}, InvokeTool},
+      {"game_video_start", "Record MP4 using the panel area, or supply all four pixel coordinates for this clip only.",
+       {{"x", "integer", "Left edge from game origin", true}, {"y", "integer", "Top edge from game origin", true},
+        {"width", "integer", "Even width, at least 64", true}, {"height", "integer", "Even height, at least 64", true}}, InvokeTool},
+      {"game_video_area", "Read the panel crop, set all four values or reset with full:true. Persist with game_panel_set save:true.",
+       {{"x", "integer", "Left edge", true}, {"y", "integer", "Top edge", true}, {"width", "integer", "Even width", true},
+        {"height", "integer", "Even height", true}, {"full", "boolean", "Reset to full screen", true}}, InvokeTool},
       {"game_video_stop",
        "Stop the recording. The file is finished in the background: frames, dropped frames, seconds and bytes so far are returned.",
        {}, InvokeTool},
@@ -218,6 +266,7 @@ namespace recorder {
     };
 
     void ShutdownManagersDetour() {
+      CancelSelection();
       if (Recording()) {
         StopRecording();
         g_host->Log("%s: the game is closing, finishing the recording", kName);
@@ -231,11 +280,23 @@ namespace recorder {
     const wchar_t* const kCodecLabels[] = {L"H.264", L"HEVC (H.265)"};
     const wchar_t* const kQualityLabels[] = {L"Best", L"High", L"Compact"};
 
+    const wchar_t* const kTransport[] = {L"Start recording", L"Stop recording"};
     const gamecontrol::PanelControl kControls[] = {
-      {L"Record", gamecontrol::ControlKind::Toggle, nullptr, 0, 1, [](CGameMode&) { return Recording() ? 1 : 0; },
+      {L"Record", gamecontrol::ControlKind::Toggle, kTransport, 0, 1, [](CGameMode&) { return Recording() ? 1 : 0; },
        [](CGameMode&, int on) {
          if (on && !Recording()) StartRecording();
          else if (!on) StopRecording();
+       }},
+      {L"Select recording area", gamecontrol::ControlKind::Action, nullptr, 0, 0, nullptr, [](CGameMode&, int) {
+         if (Recording() || !g_renderer) return;
+         g_lastError.clear();
+         SelectArea(hWnd, g_renderer->viewport.width, g_renderer->viewport.height, g_config.area);
+       }},
+      {L"Reset to full screen", gamecontrol::ControlKind::Action, nullptr, 0, 0, nullptr, [](CGameMode&, int) {
+         if (Recording()) return;
+         CancelSelection();
+         g_config.area = {};
+         g_lastError.clear();
        }},
       {L"Video format", gamecontrol::ControlKind::Choice, kCodecLabels, 0, 1, [](CGameMode&) { return static_cast<int>(g_config.codec); },
        [](CGameMode&, int v) { g_config.codec = static_cast<Codec>(v); }},
@@ -248,6 +309,10 @@ namespace recorder {
     void PanelStatus(CGameMode&, wchar_t* text, unsigned size) {
       Status status;
       Read(status);
+      if (Selecting()) {
+        swprintf_s(text, size, L"Selecting area: Enter to apply, Escape to cancel");
+        return;
+      }
       const wchar_t* slash = std::wcsrchr(status.path.c_str(), L'\\');
       const wchar_t* file = slash ? slash + 1 : status.path.c_str();
       const unsigned seconds = static_cast<unsigned>(status.seconds);
@@ -265,15 +330,19 @@ namespace recorder {
         break;
       default:
         if (!g_lastError.empty()) swprintf_s(text, size, L"Cannot record: %s", g_lastError.c_str());
-        else if (status.path.empty()) swprintf_s(text, size, L"Not recording. Videos go to %s", g_config.folder.c_str());
-        else swprintf_s(text, size, L"Saved %s  |  %u:%02u  |  %.1f MB  |  %u dropped%s%s", status.path.c_str(), seconds / 60, seconds % 60,
+        else if (!g_config.area.Full()) {
+          const Area& a = g_config.area;
+          swprintf_s(text, size, L"Area: %d x %d at (%d, %d)  |  %s", a.width, a.height, a.x, a.y, file);
+        }
+        else if (status.path.empty()) swprintf_s(text, size, L"Ready  |  Full screen");
+        else swprintf_s(text, size, L"Saved %s  |  %u:%02u  |  %.1f MB  |  %u dropped%s%s", file, seconds / 60, seconds % 60,
                         megabytes, status.dropped, status.error.empty() ? L"" : L"  |  ", status.error.c_str());
         break;
       }
     }
 
     const gamecontrol::ExtensionPanel kPanel = {
-      L"Video recorder", L"Records the game window, interface included, to MP4. Save keeps the format, quality and frame rate.",
+      L"Video recorder", L"Stop recording to save the MP4 in your video folder.",
       kControls, static_cast<unsigned>(std::size(kControls)), PanelStatus};
   }
 }
@@ -284,10 +353,13 @@ RO_PLUGIN_EXPORT const gamecontrol::ExtensionPanel* GameControl_GetPanelV1() {
 
 RO_PLUGIN_EXPORT const char* GameControl_PanelSettingsV1(bool saved) {
   using namespace recorder;
-  static char text[96];
-  if (saved) return text;  // nothing to reset: the panel shows the live values
-  std::snprintf(text, sizeof(text), "{\"Codec\":\"%s\",\"Quality\":\"%s\",\"MaxFps\":%d}", kCodecs[static_cast<int>(g_config.codec)],
-                kQualities[static_cast<int>(g_config.quality)], g_config.maxFps);
+  static char text[192];
+  if (saved) return text;
+  const Area& a = g_config.area;
+  char region[64] = {};
+  if (!a.Full()) std::snprintf(region, sizeof(region), "%d,%d,%d,%d", a.x, a.y, a.width, a.height);
+  std::snprintf(text, sizeof(text), "{\"Codec\":\"%s\",\"Quality\":\"%s\",\"MaxFps\":%d,\"Area\":\"%s\"}", kCodecs[static_cast<int>(g_config.codec)],
+                kQualities[static_cast<int>(g_config.quality)], g_config.maxFps, region);
   return text;
 }
 
@@ -303,6 +375,15 @@ RO_PLUGIN_EXPORT bool RoPlugin_Init(const RoHostApi* host) {
   g_config.encoder = static_cast<EncoderChoice>(Index(kEncoders, host->SettingString(kName, "Encoder")));
   g_config.maxFps = static_cast<int>(std::clamp(host->SettingInt(kName, "MaxFps"), 10ll, 144ll));
   g_config.folder = host->SettingPath(kName, "Folder");
+  const char* region = host->SettingString(kName, "Area");
+  if (*region) {
+    Area& a = g_config.area;
+    char extra;
+    if (sscanf_s(region, " %9d , %9d , %9d , %9d %c", &a.x, &a.y, &a.width, &a.height, &extra, 1u) != 4 || a.Full()) {
+      host->Log("%s: invalid Area, select a region or reset to full screen before recording", kName);
+      a = {-1, -1, 0, 0};  // Never silently record outside the requested area.
+    }
+  }
   g_hotkey = static_cast<Hotkey>(Index(kHotkeys, host->SettingString(kName, "Hotkey")));
   host->Log("%s: videos go to %s, start/stop key %s", kName, host->SettingString(kName, "Folder"), kHotkeys[static_cast<int>(g_hotkey)]);
   return InstallCaptureDX9(host) && InstallCaptureDX7(host) &&

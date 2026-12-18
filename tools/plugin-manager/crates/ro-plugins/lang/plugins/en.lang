@@ -893,6 +893,8 @@ Trees.Blossom.description=In spring some of the crowns bloom whole, white to pin
 
 # VideoRecorder
 VideoRecorder.description=Records the game window, interface included, to MP4 videos. Start and stop it from the in-game control panel or with a key of your choice. Nothing is recorded until you start it. With the DirectX 12, Vulkan or OpenGL renderer the game runs slower while recording.
+VideoRecorder.Area.label=Recording area
+VideoRecorder.Area.description=Leave blank to record the full game window, or enter x,y,width,height in pixels from the top left. Width and height must be even and at least 64 pixels each.
 VideoRecorder.Codec.label=Video format
 VideoRecorder.Codec.H264.label=H.264
 VideoRecorder.Codec.H264.description=Plays everywhere: phones, browsers, video sites and editors.

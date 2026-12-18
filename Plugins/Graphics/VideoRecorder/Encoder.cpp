@@ -440,6 +440,23 @@ namespace recorder {
       ReleaseSRWLockExclusive(&g.lock);
       return;
     }
+    // Validate against the actual surface too: it may have changed since Start.
+    const Area& area = g.config.area;
+    const auto* source = static_cast<const std::uint8_t*>(pixels);
+    if (!area.Full()) {
+      if (!area.Fits(width, height)) {
+        g.stopping = true;
+        g.status.state = State::Saving;
+        g.status.error = L"Stopped: recording area outside the game window";
+        InterlockedExchange(&g_accepting, 0);
+        ReleaseSRWLockExclusive(&g.lock);
+        WakeConditionVariable(&g.wake);
+        return;
+      }
+      source += area.y * pitch + area.x * 4;
+      width = area.width;
+      height = area.height;
+    }
     if (!g.width) {
       g.width = width;
       g.height = height;
@@ -466,7 +483,6 @@ namespace recorder {
     // The copy is made under the lock: the encoder only holds it to swap buffers, never while converting.
     const std::size_t row = static_cast<std::size_t>(width) * 4;
     slot.pixels.resize(row * height);
-    const auto* source = static_cast<const std::uint8_t*>(pixels);
     if (pitch == row) {
       std::memcpy(slot.pixels.data(), source, row * height);
     } else {

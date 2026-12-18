@@ -1,8 +1,14 @@
 name = "VideoRecorder"
 category = "Graphics"
-version = "1.0.0"
+version = "1.1.0"
 description = "Records the game window, interface included, to MP4 videos. Start and stop it from the in-game control panel or with a key of your choice. Nothing is recorded until you start it. With the DirectX 12, Vulkan or OpenGL renderer the game runs slower while recording."
-libs = ["mfplat.lib", "mfreadwrite.lib", "mfuuid.lib", "ole32.lib", "user32.lib"]
+libs = ["mfplat.lib", "mfreadwrite.lib", "mfuuid.lib", "ole32.lib", "user32.lib", "gdi32.lib"]
+
+[settings.Area]
+type = "string"
+label = "Recording area"
+description = "Leave blank to record the full game window, or enter x,y,width,height in pixels from the top left. Width and height must be even and at least 64 pixels each."
+default = ""
 
 [settings.Codec]
 type = "enum"

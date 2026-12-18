@@ -16,11 +16,22 @@ namespace recorder {
   enum class EncoderChoice { Auto, Hardware, Software };
   enum class State { Idle, Recording, Saving, Failed };
 
+  struct Area {
+    int x = 0, y = 0, width = 0, height = 0;
+
+    bool Full() const { return !x && !y && !width && !height; }
+    bool Fits(int w, int h) const {
+      return x >= 0 && y >= 0 && width >= 64 && height >= 64 && !(width % 2 || height % 2) &&
+             width <= w && height <= h && x <= w - width && y <= h - height;
+    }
+  };
+
   struct Config {
     Codec codec = Codec::H264;
     Quality quality = Quality::High;
     EncoderChoice encoder = EncoderChoice::Auto;
     int maxFps = 60;
+    Area area;
     std::wstring folder;  // absolute
   };
 
