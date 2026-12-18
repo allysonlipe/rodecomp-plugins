@@ -680,7 +680,6 @@ Grass.GrassAmount.description=Quão densa cresce a relva. 0 não desenha nenhuma
 Grass.Flowers.label=Flores
 Grass.Flowers.description=Pequenas flores crescem em grupos no meio da relva, com cores próprias da região. Ativado por predefinição.
 Grass.Dew.label=Orvalho da manhã
-Grass.Dew.description=Gotas de orvalho nas pontas das folhas captam a luz aos poucos, ao amanhecer e de manhã: pela hora do DayNightCycle quando este define uma, senão pelo relógio do seu computador. Ativado por predefinição.
 Grass.Thin.label=Relva mais rápida
 Grass.Thin.description=Reduz a relva distante ou, no modo de ecrã, verifica linhas alternadas. É mais rápido, mas menos estável.
 Grass.Mode.label=Desenho da relva
@@ -798,8 +797,6 @@ RenderDocCapture.Frames.description=Fotogramas consecutivos por utilização do 
 
 # RendererCore
 RendererCore.description=Adiciona os motores de renderização ativos a Definições > Gráficos > API gráfica. Se o motor selecionado não arrancar, o jogo usa DirectX 9.
-RendererCore.FastGeometry.label=Acelerar a renderização de sprites
-RendererCore.FastGeometry.description=Desenha personagens, monstros e efeitos em grupos e reaproveita a área visível do mapa enquanto a câmara está parada. A imagem não muda. Desative se as personagens ou os efeitos aparecerem incorretamente.
 
 # RendererDX12
 RendererDX12.description=Adiciona DirectX 12 a Definições > Gráficos > API gráfica. Se DirectX 12 não arrancar, o jogo usa DirectX 9.
@@ -860,19 +857,19 @@ StableModelDepth.Spacing.label=Espaçamento de profundidade
 StableModelDepth.Spacing.description=Quanto os modelos são afastados em profundidade. Diminua-o se um modelo aparecer através de outro logo à frente; aumente-o se algumas sobreposições ainda piscarem.
 
 # TorchFire
-TorchFire.description=Redesenha as tochas dos mapas nos renderizadores compatíveis com efeitos gráficos: uma chama viva em vez da mancha vermelha desfocada do jogo, um brilho suave no ar à volta e uma luz quente e tremeluzente no chão e nas paredes. Ativado por predefinição.
+TorchFire.description=Redesenha as tochas dos mapas nos renderizadores que suportam efeitos gráficos: uma chama viva em vez da mancha vermelha desfocada do jogo, um brilho suave no ar à sua volta e uma luz quente e trémula no chão e nas paredes. Ativado por predefinição.
 TorchFire.Torches.label=Tochas novas
-TorchFire.Torches.description=As tochas dos mapas redesenhadas: uma chama que arde e oscila em vez da gota desfocada do jogo, um brilho suave no ar à volta em vez da mancha vermelha, e uma luz quente e tremeluzente no chão e nas paredes. Ativado por predefinição.
+TorchFire.Torches.description=As tochas dos mapas desenhadas de novo: uma chama que queima e balança em vez da gota borrada do jogo, um brilho suave no ar à volta em vez da mancha vermelha, e uma luz quente e cintilante no chão e nas paredes. Ativado por predefinição.
 TorchFire.Flame.label=Chama nova
-TorchFire.Flame.description=Uma chama viva em vez da imagem desfocada do jogo: línguas de fogo sobem e lançam faúlhas, cada tocha a arder à sua maneira. Desativado: a chama original do jogo, com o novo brilho e a nova luz à volta.
+TorchFire.Flame.description=Uma chama viva em vez da imagem borrada do jogo: línguas de fogo sobem e soltam faíscas, cada tocha queimando à sua maneira. Desativado: a chama do próprio jogo, com o novo brilho e a nova luz à volta.
 TorchFire.FlameBrightness.label=Brilho da chama (%)
-TorchFire.FlameBrightness.description=Quão brilhante e densa arde a nova chama: menos é mais suave e translúcida, mais é mais intensa.
+TorchFire.FlameBrightness.description=O quanto a chama nova queima forte e densa: menos é mais suave e transparente, mais é mais quente.
 TorchFire.Glow.label=Brilho à volta do fogo (%)
-TorchFire.Glow.description=Quão brilhante é o brilho suave no ar à volta da chama; 0% nenhum.
+TorchFire.Glow.description=O quanto é forte o brilho suave no ar à volta da chama; 0% nenhum.
 TorchFire.Light.label=Luz à volta (%)
 TorchFire.Light.description=Quanta luz quente a tocha lança no chão, nas paredes e em quem estiver perto; 0% nenhuma.
-TorchFire.Flicker.label=Tremulação (%)
-TorchFire.Flicker.description=Quanto o fogo e a sua luz tremulam: 0% arde de forma constante, 50% com calma, 100% um fogo vivo que espalha a sua luz pelas paredes.
+TorchFire.Flicker.label=Cintilação (%)
+TorchFire.Flicker.description=O quanto o fogo e sua luz cintilam: 0% queima por igual, 50% com calma, 100% um fogo vivo que espalha sua luz pelas paredes.
 
 # Trees
 Trees.description=As folhas das árvores e arbustos do mapa ondulam ao vento, e as suas copas ganham uma luz mais arredondada, luz do sol pelas orlas, uma sombra própria e as cores da estação. Requer um renderizador que suporte efeitos gráficos. Ativado por predefinição ao ativar o plugin.
@@ -892,6 +889,41 @@ Trees.Seasons.label=Estações por região
 Trees.Seasons.description=As copas seguem o clima de cada região pelo calendário do seu computador: geada e neve nas pontas no inverno, a maioria das copas totalmente mudada no outono. Desativado por predefinição.
 Trees.Blossom.label=Floração na primavera
 Trees.Blossom.description=Na primavera algumas copas florescem por inteiro, do branco ao rosa, conforme a região: Payon, Alberta e Amatsu em março e abril, Prontera, Geffen e Juno em abril e maio, Rachel em maio. Requer Estações por região.
+
+# VideoRecorder
+VideoRecorder.description=Grava a janela do jogo, com a interface, em vídeos MP4. Inicie e pare a partir do painel de controlo do jogo ou com uma tecla à sua escolha. Nada é gravado até iniciar. Com o renderizador DirectX 12, Vulkan ou OpenGL o jogo fica mais lento durante a gravação.
+VideoRecorder.Area.label=Área de gravação
+VideoRecorder.Area.description=Deixe em branco para gravar toda a janela do jogo ou introduza x,y,largura,altura em píxeis a partir do canto superior esquerdo. A largura e a altura devem ser números pares de pelo menos 64 píxeis cada.
+VideoRecorder.Codec.label=Formato de vídeo
+VideoRecorder.Codec.H264.label=H.264
+VideoRecorder.Codec.H264.description=Reproduz em todo o lado: telemóveis, navegadores, sites de vídeo e editores.
+VideoRecorder.Codec.HEVC.label=HEVC (H.265)
+VideoRecorder.Codec.HEVC.description=Ficheiros com cerca de metade do tamanho com a mesma qualidade. Precisa de uma placa gráfica ou extensão do Windows que codifique HEVC; sem isso, usa H.264.
+VideoRecorder.Quality.label=Qualidade
+VideoRecorder.Quality.Best.label=Máxima
+VideoRecorder.Quality.Best.description=Idêntica ao jogo mesmo em imagens paradas; os maiores ficheiros.
+VideoRecorder.Quality.High.label=Alta
+VideoRecorder.Quality.High.description=Sem diferença visível a jogar, ficheiros muito mais pequenos.
+VideoRecorder.Quality.Compact.label=Compacta
+VideoRecorder.Quality.Compact.description=Ficheiros pequenos; texto fino e cenas movimentadas podem ficar um pouco suaves.
+VideoRecorder.Encoder.label=Codificador
+VideoRecorder.Encoder.Auto.label=Automático
+VideoRecorder.Encoder.Auto.description=O codificador de vídeo da placa gráfica quando tem um; caso contrário, o processador.
+VideoRecorder.Encoder.Hardware.label=Placa gráfica
+VideoRecorder.Encoder.Hardware.description=Só o codificador de vídeo da placa gráfica; sem ele a gravação falha.
+VideoRecorder.Encoder.Software.label=Processador
+VideoRecorder.Encoder.Software.description=Codifica no processador: ficheiros mais pequenos com a mesma qualidade, mas pode tornar o jogo mais lento.
+VideoRecorder.MaxFps.label=Máximo de imagens por segundo
+VideoRecorder.MaxFps.description=As imagens acima deste ritmo não são gravadas. O vídeo reproduz à velocidade real do jogo, seja qual for o ritmo de imagens.
+VideoRecorder.Folder.label=Pasta de vídeos
+VideoRecorder.Folder.description=Onde os vídeos são guardados, como RO_<data>_<hora>.mp4; relativa à pasta do cliente.
+VideoRecorder.Hotkey.label=Tecla de iniciar/parar
+VideoRecorder.Hotkey.None.label=Nenhuma
+VideoRecorder.Hotkey.None.description=Inicie e pare a gravação apenas a partir do painel de controlo.
+VideoRecorder.Hotkey.ScrollLock.label=Scroll Lock
+VideoRecorder.Hotkey.ScrollLock.description=Scroll Lock inicia e para a gravação.
+VideoRecorder.Hotkey.CtrlShiftF9.label=Ctrl+Shift+F9
+VideoRecorder.Hotkey.CtrlShiftF9.description=Ctrl+Shift+F9 inicia e para a gravação.
 
 # WeatherEffects
 WeatherEffects.description=Escolha o clima, incluindo chuva e neve que param nos telhados, nas árvores e na água. Desativado por predefinição.
@@ -1720,7 +1752,7 @@ LuaOverrides.LoadAfter.label=Ficheiros carregados depois
 LuaOverrides.LoadAfter.description=Original=Extra, ambos dentro de Lua Files\\ sem extensão: o ficheiro extra é carregado imediatamente depois do original. Um nome que comece por \\ é obtido da pasta data, p. ex. \\system\\OngoingQuestInfoList_True=\\system\\MyQuests para missões personalizadas.
 
 # MapDebug
-MapDebug.description=Inspeciona o terreno, as texturas, a água, a iluminação e os objetos com o GameControl. Prime Ctrl+Shift+F8 para alternar as camadas do mapa. Começam ocultas.
+MapDebug.description=Inspeciona o terreno, as texturas, a água, a iluminação e os objetos com o GameControl. Prime Ctrl+Shift+F8 para alternar as camadas do mapa. Prime Pause/Break e escolhe MapDebug > Scene Inspector: cada modelo 3D do mapa com a sua caixa delimitadora, posição, tamanho, nós e texturas; Alt+clique num modelo no jogo para o selecionar. Ambos começam ocultos.
 
 # RelaunchOnRestart
 RelaunchOnRestart.description=Quando uma alteração nas Game Settings exige reiniciar (resolução, modo de janela) e carrega em OK, o cliente volta a iniciar-se com os mesmos argumentos em vez de abrir o endereço web de reinício.
