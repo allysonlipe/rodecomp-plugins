@@ -2,6 +2,7 @@
 #include "RendererCoreApi.h"
 #include "NativeShaders.h"
 #include "FastShaders.h"
+#include "NativeWorld.h"
 #include "../RendererCore/FastDraw.h"
 
 #include <GL/gl.h>
@@ -14,8 +15,9 @@
 
 namespace {
   // The Windows GL import library stops at 1.1. Resolve the 4.5 entry points for this pixel format only.
-  constexpr GLenum framebuffer = 0x8D40, colorAttachment = 0x8CE0, depthAttachment = 0x8D00, complete = 0x8CD5;
-  constexpr GLenum depth32f = 0x8CAC, bgra = 0x80E1, streamDraw = 0x88E0, uniformBuffer = 0x8A11;
+  constexpr GLenum framebuffer = 0x8D40, colorAttachment = 0x8CE0, depthStencilAttachment = 0x821A, complete = 0x8CD5;
+  // Effects (RenderLayer) may use the stencil, as on Direct3D: the scene's depth has one, cleared with the depth.
+  constexpr GLenum depth32fStencil8 = 0x8CAD, bgra = 0x80E1, streamDraw = 0x88E0, uniformBuffer = 0x8A11;
   constexpr GLenum vertexShader = 0x8B31, fragmentShader = 0x8B30;
   constexpr GLenum compileStatus = 0x8B81, linkStatus = 0x8B82;
   constexpr GLenum clampEdge = 0x812F, clampBorder = 0x812D, constantColor = 0x8001, inverseConstantColor = 0x8002;
@@ -25,6 +27,9 @@ namespace {
   constexpr GLenum syncGpuComplete = 0x9117, alreadySignaled = 0x911A, conditionSatisfied = 0x911C, waitFailed = 0x911D;
   constexpr GLbitfield syncFlush = 0x1;
   constexpr GLbitfield mapWrite = 0x0002, mapPersistent = 0x0040, mapCoherent = 0x0080, dynamicStorage = 0x0100;
+  constexpr GLenum pixelPackBuffer = 0x88EB, pixelUnpackBuffer = 0x88EC;
+  constexpr GLenum framebufferSrgb = 0x8DB9, alphaToCoverage = 0x809E, depthClamp = 0x864F, rasterizerDiscard = 0x8C89;
+  constexpr GLenum primitiveRestart = 0x8F9D, primitiveRestartFixed = 0x8D69, sampleMask = 0x8E51, programPointSize = 0x8642;
   using GLsync = struct GLsyncObject*;
 
   constexpr UINT kMaxSpriteUnits = 16;
@@ -73,7 +78,9 @@ namespace {
     return (value + align - 1) / align * align;
   }
 
-  struct OpenGLDevice final : NativeDevice, FastDraw {
+  // World callbacks (NativeWorld.h): RenderLayer draws effects with this device's context, which stays current on the
+  // thread drawing the queues, into the scene texture and its depth texture (sceneFbo).
+  struct OpenGLDevice final : NativeDevice, FastDraw, NativeWorldDevice {
     struct Current : QueueContext {
       bool valid;
       Current(HDC window, HGLRC context) : valid(Bind(*this, window, context)) {}
@@ -694,11 +701,11 @@ namespace {
       Current current(dc, context);
       if (!current.valid) return E_FAIL;
       GLuint color = Texture(w, h, GL_RGBA8);
-      GLuint z = Texture(w, h, depth32f);
+      GLuint z = Texture(w, h, depth32fStencil8);
       GLuint fbo = 0;
       glCreateFramebuffers(1, &fbo);
       glNamedFramebufferTexture(fbo, colorAttachment, color, 0);
-      glNamedFramebufferTexture(fbo, depthAttachment, z, 0);
+      glNamedFramebufferTexture(fbo, depthStencilAttachment, z, 0);
       if (glGetError() != GL_NO_ERROR || glCheckNamedFramebufferStatus(fbo, framebuffer) != complete) {
         glDeleteFramebuffers(1, &fbo);
         glDeleteTextures(1, &color);
@@ -753,7 +760,8 @@ namespace {
 
     void Decide(Use use) {
       if (mode != Frame::Undecided) return;
-      if (use == Use::Clear && directCapable && !sceneHold && ClientMatches()) {
+      // World callbacks draw into the scene and its depth: none in the window while a layer subscribes.
+      if (use == Use::Clear && directCapable && !sceneHold && !RendererCore_NativeSubscribed() && ClientMatches()) {
         mode = Frame::Direct;
         return;
       }
@@ -949,7 +957,7 @@ namespace {
       if (clearDepth && !target) {
         glDepthMask(GL_TRUE);
         lastKey = ~0u;
-        mask |= GL_DEPTH_BUFFER_BIT;
+        mask |= GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT;
       }
       glClear(mask);
     }
@@ -985,6 +993,97 @@ namespace {
         glDisable(GL_CULL_FACE);
       }
     }
+
+    // ---- World callbacks ----
+
+    // Callbacks read the scene and depth textures, which a direct frame does not draw into (the window's depth cannot
+    // be copied into the scene's format). Decide keeps frames in the scene while a layer subscribes; a frame that went
+    // direct before the subscription goes without callbacks.
+    bool BeginWorldCallback(NativeWorldContext& context) override {
+      if (wglGetCurrentContext() != this->context) return false;
+      CheckErrors("before a world callback");
+      Decide(Use::Build);
+      if (mode == Frame::Direct) return false;
+      Target(nullptr);
+      // The callback must not change this device's vertex array.
+      BindVao(0);
+      context.api = NativeWorldApi_OpenGL;
+      context.frameIndex = 0;  // GL orders the callback's resource use itself
+      context.frameCount = 1;
+      context.instance = std::uint64_t(reinterpret_cast<std::uintptr_t>(dc));
+      context.device = std::uint64_t(reinterpret_cast<std::uintptr_t>(this->context));
+      context.list = sceneFbo;
+      context.scene = context.sceneView = scene;
+      context.sceneFormat = GL_RGBA8;
+      context.depth = context.depthView = depth;
+      context.depthFormat = depth32fStencil8;
+      return true;
+    }
+
+    // The callback may have changed any state: what this device relies on is set again and its caches forgotten.
+    void EndWorldCallback() override {
+      boundFbo = currentProgram = currentVao = ~0u;
+      viewportWidth = viewportHeight = 0;
+      clipOrigin = 0;
+      lastKey = ~0u;
+      constantsEpoch = ~0ull;
+      boundTextures[0] = boundTextures[1] = boundSamplers[0] = boundSamplers[1] = ~0u;
+      // Sprite units keep the textures SpriteSlot planned across calls: bind them again.
+      for (UINT unit = 2; unit < 2 + UINT(std::max<GLint>(spriteUnits, 0)); ++unit) {
+        glBindTextureUnit(unit, boundTextures[unit]);
+        glBindSampler(unit, boundSamplers[unit]);
+      }
+      glBindBuffer(pixelUnpackBuffer, 0);
+      glBindBuffer(pixelPackBuffer, 0);
+      for (GLenum store : {GLenum(GL_UNPACK_ROW_LENGTH), GLenum(GL_UNPACK_SKIP_ROWS), GLenum(GL_UNPACK_SKIP_PIXELS),
+                           GLenum(GL_PACK_ROW_LENGTH), GLenum(GL_PACK_SKIP_ROWS), GLenum(GL_PACK_SKIP_PIXELS)})
+        glPixelStorei(store, 0);
+      glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
+      glPixelStorei(GL_PACK_ALIGNMENT, 4);
+      for (GLenum capability : {GLenum(GL_SCISSOR_TEST), GLenum(GL_STENCIL_TEST), GLenum(GL_POLYGON_OFFSET_FILL),
+                                GLenum(GL_COLOR_LOGIC_OP), GLenum(GL_DITHER), framebufferSrgb, alphaToCoverage, depthClamp,
+                                rasterizerDiscard, primitiveRestart, primitiveRestartFixed, sampleMask, programPointSize})
+        glDisable(capability);
+      glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+      glStencilMask(0xFFFFFFFFu);
+      glStencilFunc(GL_ALWAYS, 0, 0xFFFFFFFFu);
+      glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP);
+      glClearStencil(0);
+      glFrontFace(GL_CCW);
+      glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+      glDepthRange(0, 1);
+      glClearDepth(1);
+      glLineWidth(1);
+      glPointSize(1);
+      glBlendColor(1, 1, 1, 1);
+      // Draw buffers are framebuffer state: the scene's and the window's, then the window stays bound until Target.
+      glBindFramebuffer(framebuffer, sceneFbo);
+      glDrawBuffer(colorAttachment);
+      glBindFramebuffer(framebuffer, 0);
+      glDrawBuffer(GL_BACK);
+      glNamedFramebufferReadBuffer(0, GL_BACK);
+      boundFbo = 0;
+      CheckErrors("in a world callback");
+    }
+
+    // Reports errors raised since the last check under `where`, so this device's own checks (CreateTexture, Flush,
+    // ReadScene) see only errors of their own calls. The first is logged; worldErrors counts them all.
+    unsigned worldErrors = 0;
+    void CheckErrors(const char* where) {
+      for (int i = 0; i < 16; ++i) {
+        const GLenum error = glGetError();
+        if (error == GL_NO_ERROR) return;
+        if (!worldErrors++) g_host->Log("%s: OpenGL error 0x%04X %s", kName, error, where);
+      }
+    }
+
+    bool CallbackTexture(GpuResource* texture, std::uint64_t& image, std::uint64_t& view) override {
+      if (wglGetCurrentContext() != context) return false;
+      image = view = texture && texture->native ? Name(*texture) : white;
+      return true;
+    }
+
+    NativeWorldApi WorldApi() const override { return NativeWorldApi_OpenGL; }
 
     void BindVertices(GLuint buffer, UINT stride) {
       if (vaoBuffer == buffer && vaoStride == stride) return;

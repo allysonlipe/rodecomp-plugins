@@ -60,6 +60,9 @@ struct RenderLayerBackend {
   void (*pushUniforms)(const RenderLayerFrame& frame, reshade::api::pipeline_layout layout, const void* data, unsigned bytes) = nullptr;
   // Vulkan: a kept buffer drawn with its stride (the stride is dynamic state there, not part of the binding).
   void (*drawBuffer)(const RenderLayerFrame& frame, reshade::api::resource buffer, unsigned stride, unsigned first, unsigned count) = nullptr;
+  // OpenGL (null elsewhere): after each bind_pipeline, the state ReShade's bind sets that effects need otherwise
+  // (Direct3D's 0..1 clip depth).
+  void (*boundPipeline)(const RenderLayerFrame& frame) = nullptr;
 };
 
 namespace renderlayer {
@@ -130,6 +133,10 @@ namespace renderlayer {
   bool RegisterLayerVulkan(const RoHostApi* host);
   // The native renderer in use is RendererVulkan with a device effects can draw on.
   bool ActiveVulkan();
+  // LayerOpenGL.cpp: subscribes to RendererCore's native world callbacks. False when RendererCore is not loaded.
+  bool RegisterLayerOpenGL(const RoHostApi* host);
+  // The native renderer in use is RendererOpenGL.
+  bool ActiveOpenGL();
 }
 
 #endif
