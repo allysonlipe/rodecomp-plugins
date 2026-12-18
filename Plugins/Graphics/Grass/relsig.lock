@@ -5,7 +5,7 @@
 ?Load@ResourceMgr@@QAEPAVCRes@@PBD@Z 9d25fa04300034c9
 ?Remove@ResourceMgr@@QAEXPAVCRes@@@Z cfe14035460b1872
 ?Resolve@@YAPBDPBD@Z 0d3e4fb1b9fb0a4b
-# source e83ad31142047023
+# source 5718fb300e4f6d60
 @ ?<lambda_invoker_cdecl>@_Closure_wrapper__10@@CAXAAVCGameMode@@H@Z f375929db313c7a1
 @ ?<lambda_invoker_cdecl>@_Closure_wrapper__5@@CAHAAVCGameMode@@@Z efe0b715dfb57065
 @ ?<lambda_invoker_cdecl>@_Closure_wrapper__6@@CAXAAVCGameMode@@H@Z 778b4411511e8fc9
@@ -950,7 +950,7 @@
 @ ??__Finstance@?1??conv_error_category@jsoncons@@YAABVerror_category@std@@XZ@YAXXZ a1e928dac7d269cb
 @ ?ClumpAt@grass@@YAMMM@Z 800d34121aa7cd79
 @ ?DrawGrass@grass@@YAXABURenderLayerFrame@@ABUGrassFrame@1@@Z 19842fd7948baf63
-@ ?DrawGrassWorld@grass@@YAXABURenderLayerFrame@@ABUGrassFrame@1@@Z 8880514745c0d655
+@ ?DrawGrassWorld@grass@@YAXABURenderLayerFrame@@ABUGrassFrame@1@@Z 38717947a9eb66db
 @ ?GrassMapAcross@grass@@YAHXZ 49f9e1a47b96de73
 @ ?GrassMapBuild@grass@@YA?AV?$shared_ptr@$$CBUGrassChunk@grass@@@std@@HH_KM@Z f690ea460d55d248
 @ ?GrassMapChunk@grass@@YA_NHHQAM@Z 1fa0013f112f039b
@@ -1847,8 +1847,8 @@
 @ static:?Notify@?A@@YGP6GHXZIPAUDelayLoadInfo@@@Z f31d600602b3b2d7
 @ static:?Prepare@?A@grass@@YA_NABURenderLayerFrame@@@Z dc6a103cb60a16b3
 @ static:?Prepare@?A@grass@@YA_NABURenderLayerFrame@@I@Z ccbc26b917af9e77
-@ static:?Publish@?A@grass@@YAXPAX@Z 91f1fa8571d25b42
-@ static:?PublishWorld@?A@grass@@YAXAAUGrassFrame@2@ABVGroundGeometry@@ABUvector3d@@M@Z a7529355ba097905
+@ static:?Publish@?A@grass@@YAXPAX@Z 30685295e3d1da8a
+@ static:?PublishWorld@?A@grass@@YAXAAUGrassFrame@2@ABVGroundGeometry@@ABUvector3d@@M@Z 03dce3dbf71cd80d
 @ static:?Release@?A@grass@@YAXPAUdevice@api@reshade@@PAX@Z f6e38b250662ffb2
 @ static:?ReleaseSized@?A@grass@@YAXXZ 0a9aac551b9e2df3
 @ static:?Restore@?A@grass@@YAXAAVCGameMode@@H@Z 84fea05e5a237765

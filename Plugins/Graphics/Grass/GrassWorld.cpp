@@ -90,7 +90,7 @@ struct BladeOut {
   float2 uv : TEXCOORD1;
   float4 head : TEXCOORD2;  // a flower's colour; a: 1 on a tuft's flowered card
   float fade : TEXCOORD3;
-  float far : TEXCOORD4;  // 1: past the cores' reach (the edges' pass blends the whole card)
+  float far : TEXCOORD4;  // blend into full-card coverage as the field fades
 };
 
 // A tuft: three crossed cards 60 degrees apart, each a picture of many thin blades (CardTexture: G the blades' shade,
@@ -118,7 +118,6 @@ BladeOut VSBlade(float3 root : TEXCOORD0, float4 look : TEXCOORD1) {
   float keep = dist <= Field.w ? 1.0 : (Field.w / dist) * (Field.w / dist);
   float thinned = saturate((keep * Blade.y * 1.25 - look.b) / (0.25 * Blade.y * keep + 1e-4));
   float coming = thinned * (1.0 - smoothstep(Field.z * 0.5, Field.z * 0.97, dist));
-  if (card == 2) coming *= 1.0 - smoothstep(Field.w * 1.25, Field.w * 1.8, dist);  // the third card near only
   if (coming <= 0.01) return o;
   // Filter the projected patch continuously as the camera turns. Its colour must never control
   // height or visibility: a shadow or a single brown texel would shrink the entire tuft.
@@ -130,10 +129,8 @@ BladeOut VSBlade(float3 root : TEXCOORD0, float4 look : TEXCOORD1) {
     rc += tex2Dlod(SceneColor, float4(px * Pix.zw, 0.0, 0.0)).rgb;
   }
   rc *= 0.2;
-  // the level wanted by the distance: the sparser tufts far off wider and a little taller, so the field still covers
-  float need = dist <= Field.w ? 0.0 : min(log2(dist / Field.w), 2.0);
   float own = hash12(id + float2(card * 3.7, card * 1.3) + 2.9);
-  float h = look.g * Blade.x * 0.8 * (0.85 + 0.3 * own) * (1.0 + 0.35 * need);
+  float h = look.g * Blade.x * 0.8 * (0.85 + 0.3 * own);
   float2 hold = float2(0.0, 0.0);
   if (Misc.y > 0.5) {
     float4 t = trampleAt(root.xz);
@@ -143,7 +140,7 @@ BladeOut VSBlade(float3 root : TEXCOORD0, float4 look : TEXCOORD1) {
   if (h < 0.05) return o;
   float turnBy = hash12(id + 7.3) * 3.14159 + card * 1.0471976;
   float2 along = float2(cos(turnBy), sin(turnBy));
-  float wide = (1.3 + 0.6 * hash12(id + 3.3)) * (1.0 + 0.6 * need);
+  float wide = (1.3 + 0.6 * hash12(id + 3.3));
   // its top edge leans: the wind in waves over the field, a flutter of its own, the steps' push, a little its own way
   float t = Misc.x;
   float2 wind = Wind.xy + float2(0.05, 0.04);
@@ -166,7 +163,7 @@ BladeOut VSBlade(float3 root : TEXCOORD0, float4 look : TEXCOORD1) {
   if (look.r > 0.5 && card == 0)
     o.head = float4(flowerColour(hash12(id + 17.9), int(Misc.z + 0.5)) * (0.75 + 0.4 * rc.g), 1.0);
   o.fade = coming * saturate((v.z - Decode.x - 1.0) / 2.5);
-  o.far = dist > Field.w * 2.0 ? 1.0 : 0.0;
+  o.far = smoothstep(Field.w, Field.w * 1.5, dist);
   o.position = clipOf(p);
   return o;
 }
@@ -199,7 +196,7 @@ float4 PSEdge(BladeOut i) : SV_Target {
   float a;
   float4 c = bladeColour(i, a);
   // past the cores' reach the minified cards are blended alone, by their blurred coverage
-  float edge = i.far > 0.5 ? c.a : saturate((c.a - 0.5) / max(fwidth(c.a), 1e-3) + 0.5);
+  float edge = lerp(saturate((c.a - 0.5) / max(fwidth(c.a), 1e-3) + 0.5), c.a, i.far);
   if (edge < 0.01) discard;
   return float4(c.rgb, edge);
 }
@@ -220,7 +217,7 @@ technique GrassWorld {
     enum Tex { kColor, kStepsTex, kCardTex, kTextures };
     const char* const kTextureNames[kTextures] = {"ColorTexture", "StepsTexture", "CardTexture"};
     constexpr unsigned kUploadsPerFrame = 6;
-    constexpr float kCoreReach = 2.0f * kTuftFull;
+    constexpr float kCoreReach = 1.5f * kTuftFull;
 
     // The cards' picture: two variants side by side, each ~38 thin blades drawn at twice the size and averaged down
     // (the one level RenderLayer textures have): G the blade's shade, dark at its root and light to its tip; R a
