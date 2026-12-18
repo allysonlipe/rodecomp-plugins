@@ -10,7 +10,7 @@
 ?Load@ResourceMgr@@QAEPAVCRes@@PBD@Z 9d25fa04300034c9
 ?UpdateWater@GroundGeometry@@UAEXXZ 622407639190e64c
 ?WaterLevel@GroundGeometry@@QBEMHH@Z 857ad9398501a031
-# source 7331ad1dd2907c82
+# source 4bd113703a0e4adf
 @ ?<lambda_invoker_cdecl>@_Closure_wrapper__10@@CAXAAVCGameMode@@H@Z aba1d4bc576d526a
 @ ?<lambda_invoker_cdecl>@_Closure_wrapper__11@@CAHAAVCGameMode@@@Z 6736705ec1f96dcb
 @ ?<lambda_invoker_cdecl>@_Closure_wrapper__12@@CAXAAVCGameMode@@H@Z 55f09bee7b5a5796
@@ -336,10 +336,10 @@
 @ ??__Finstance@?1??conv_error_category@jsoncons@@YAABVerror_category@std@@XZ@YAXXZ a1e928dac7d269cb
 @ ?DrawWaterQuad@enhanced@@YA_NABURenderLayerDraw@@ABUWaterFrame@1@PBUWaterVertex@1@@Z ceed3ace8d6c9d95
 @ ?InstallWakes@enhanced@@YA_NPBURoHostApi@@@Z 94043e5316e88a71
-@ ?InstallWater@enhanced@@YA_NPBURoHostApi@@@Z 74d8f174e12fbb8e
+@ ?InstallWater@enhanced@@YA_NPBURoHostApi@@@Z 63c423996128ae06
 @ ?OnWaterSubmit@enhanced@@YAXAAVCRenderer@@PAURenderCommand@@H@Z e00998fc89f50658
 @ ?PrepareWaterEffect@enhanced@@YAXXZ 522b13ecfd61ccea
-@ ?PublishWakes@enhanced@@YAXAAUWakeImage@1@MMM@Z ff2b54a61af3a298
+@ ?PublishWakes@enhanced@@YAXAAUWakeImage@1@MMM@Z bc58e4afbb947082
 @ ?ReleaseWaterEffect@enhanced@@YAXPAUdevice@api@reshade@@@Z d76ea38dd376bf13
 @ ?Step@Eased@gamecontrol@@QAEMM_KM@Z 8f03ed48da1103c4
 @ ?TerrainFor@@YAPBUTerrainPatch@@PBUGroundQuad@@@Z 0ea3043b464ae190
@@ -782,7 +782,7 @@
 @ static:??__Fg_state@?A@enhanced@@YAXXZ 6a51a45eb38e1aa3
 @ static:??__Fscratch@?1??Follow@?A@enhanced@@YAXMM@Z@YAXXZ fd671e767fff5817
 @ static:??__Fsource@?1??Source@?A@enhanced@@YAABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ@YAXXZ 547747e39f11b062
-@ static:?Advance@?A@enhanced@@YAMXZ e2d9d9e81c4521ae
+@ static:?Advance@?A@enhanced@@YAMXZ d810f79c2271a5e9
 @ static:?At@?A@enhanced@@YAAAMAAV?$vector@MV?$allocator@M@std@@@std@@HH@Z e7dee450734b1e38
 @ static:?BuildShore@?A@enhanced@@YAXABVGroundGeometry@@@Z 8c0515578b2ac681
 @ static:?Byte@?A@enhanced@@YAEM@Z 84dafe03d8cf8986
@@ -805,11 +805,12 @@
 @ static:?Ground@?A@enhanced@@YAPBVGroundGeometry@@XZ 1cc068ab5c8bbabc
 @ static:?Grow@?$PointerTable@UCorners@?A@enhanced@@@enhanced@@QAEXXZ d90349410238650b
 @ static:?Grow@?$PointerTable@UFloater@?A@enhanced@@@enhanced@@QAEXXZ 52d2533253023f0d
+@ static:?HasQuads@?A@enhanced@@YA_NII@Z 1b172edf232ab0e4
 @ static:?Hash@?$PointerTable@UCorners@?A@enhanced@@@enhanced@@SAIPBX@Z b775f47f6dab5796
 @ static:?Hash@?$PointerTable@UFloater@?A@enhanced@@@enhanced@@SAIPBX@Z b775f47f6dab5796
 @ static:?IncludeWater@?A@enhanced@@YA_NAAUWorldSpatialTree@@H@Z fe0ca97d460fb032
 @ static:?InitializeSpatialDetour@WorldHook@?A@enhanced@@QAEXXZ e9fd8a9de34e1ab3
-@ static:?IsQuad@?A@enhanced@@YA_NPBXPAX@Z 3b1c4822a6cb6f5b
+@ static:?IsQuad@?A@enhanced@@YA_NPBXPAX@Z 5b2dfbe248b4bbe6
 @ static:?Judge@?A@enhanced@@YAXABVC3dActor@@ABVGroundGeometry@@AAUFloater@12@@Z 4a8e8c3eabbf3cb4
 @ static:?MarkWater@?A@enhanced@@YAXABURenderLayerFrame@@W4RenderLayerStage@@PAX@Z c63f3d9c4ce508ba
 @ static:?Motion@?A@enhanced@@YA_NAAUFloater@12@ABUFrameClock@12@AAUmatrix@@@Z 5152ccd573e0cdf3
