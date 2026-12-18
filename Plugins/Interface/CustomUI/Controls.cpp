@@ -170,6 +170,19 @@ namespace cui {
     body += selected ? " selected'" : "'";
     body += Event("click", Add(std::move(select))) + ">" + EncodeRml(text) + "</div>";
   }
+  void Controls::BeginActions() { body += "<div class='cc-actions'>"; }
+  void Controls::Gap() { body += "<div class='cc-actions-gap'/>"; }
+  void Controls::Primary(const std::string& text, Action action, bool enabled, const std::string& icon) {
+    body += "<div class='cc-primary'>";
+    Button(text, std::move(action), enabled, icon);
+    body += "</div>";
+  }
+  void Controls::Danger(const std::string& text, Action action, bool enabled, const std::string& icon) {
+    body += "<div class='cc-danger'>";
+    Button(text, std::move(action), enabled, icon);
+    body += "</div>";
+  }
+  void Controls::EndActions() { body += "</div>"; }
   void Controls::BeginRow() { body += "<div class='cc-row'>"; }
   void Controls::EndRow() { body += "</div>"; }
   void Controls::BeginList() { body += "<div class='cc-list'>"; }
@@ -372,6 +385,29 @@ body.cui-framed { background-color: transparent; border-width: 0; }
 /* Text beside an icon or buttons takes the remaining width and wraps there instead of pushing them to a new line. */
 .cc-row .cc-label { flex: 1 1 0dp; min-width: 0; margin: 0 6dp 4dp 6dp; }
 .cc-disabled { opacity: 0.48; pointer-events: none; }
+/* A footer: secondary actions first, the expected one last on the right, filled with the accent. */
+.cc-actions { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-end;
+  margin-top: 10dp; padding-top: 8dp; border-top: 1dp #BORDER; }
+.cc-actions-gap { flex: 1 1 0dp; }
+.cc-actions .cc-button { flex: 0 0 auto; margin: 0 0 0 6dp; }
+.cc-actions .cc-check { flex: 0 0 auto; margin: 0 6dp 0 0; }
+.cc-actions .cc-label { flex: 1 1 0dp; min-width: 0; margin: 0 6dp 0 0; }
+.cc-primary .cc-button { background-color: #ACCENT; color: #ffffff; font-weight: bold; padding-left: 18dp; padding-right: 18dp; }
+.cc-primary .cc-button:hover { background-color: #ACCENTdd; }
+.cc-danger .cc-button { background-color: #c0392b; color: #ffffff; font-weight: bold; }
+.cc-danger .cc-button:hover { background-color: #d9534f; }
+/* A main action that can't run yet looks plainly unavailable, not just faded blue. */
+.cc-primary .cc-button.cc-disabled, .cc-danger .cc-button.cc-disabled { background-color: #TRACK; color: #MUTED; font-weight: normal; }
+/* Crafting windows: the item being worked on, the zeny you carry, and a risk warning. */
+.craft-target { display: flex; flex-direction: row; align-items: center; min-height: 44dp; padding: 6dp 8dp;
+  border-radius: 6dp; background-color: #TRACK; border: 1dp #BORDER; }
+.craft-target .cui-slot { flex: 0 0 auto; margin: 0 10dp 0 0; }
+.craft-target-name { flex: 1 1 0dp; min-width: 0; font-weight: bold; }
+.craft-target-empty { flex: 1 1 0dp; min-width: 0; text-align: center; color: #MUTED; }
+.craft-zeny { display: block; margin: 4dp 2dp 8dp; text-align: right; color: #MUTED; }
+.craft-zeny b { color: #f2c94c; }
+.craft-warn { display: block; margin: 6dp 0; padding: 6dp 8dp; border-radius: 5dp; background-color: #c0392b33;
+  border-left: 3dp #c0392b; }
 .cc-icon { width: 24dp; height: 24dp; vertical-align: middle; pointer-events: none; }
 .cc-image { display: block; max-width: 100%; margin: 4dp auto; }
 .cc-list { max-height: 42vh; overflow-y: auto; margin: 4dp 0; }
@@ -379,7 +415,11 @@ body.cui-framed { background-color: transparent; border-width: 0; }
 .cc-body .cc-button, .cui-tab { cursor: pointer; }
 .cc-option:hover { background-color: #ACCENT44; }
 .cc-option.selected, .cc-option:active { background-color: #ACCENT77; }
-.cc-body .cc-field { display: block; width: 100%; box-sizing: border-box; height: 32dp; padding: 5dp; margin-bottom: 6dp; }
+/* A text field reads as one: a sunken box with a border, the accent when it has the focus. */
+.cc-body .cc-field { display: block; width: 100%; box-sizing: border-box; height: 32dp; padding: 6dp 8dp; margin-bottom: 6dp;
+  background-color: #TRACK; border: 1dp #BORDER; border-radius: 5dp; color: #TEXT; cursor: text; }
+.cc-body .cc-field:hover { border-color: #MUTED; }
+.cc-body .cc-field:focus { border-color: #ACCENT; }
 .cc-track { height: 6dp; margin-bottom: 7dp; background-color: #ACCENT33; }
 .cc-native { display: block; max-width: 100%; margin: 2dp auto 6dp; }
 .cc-fill { height: 100%; background-color: #ACCENT; }
