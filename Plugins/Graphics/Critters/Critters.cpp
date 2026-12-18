@@ -32,6 +32,7 @@
 #include <algorithm>
 #include <cmath>
 #include <ctime>
+#include <iterator>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -41,44 +42,41 @@ namespace critters {
     constexpr int kTorchEffect = 47;  // EF_TORCH: the map's torches
     constexpr float kStride = 4.5f;   // world units a step
 
+    // A foot: the actor it belongs to (its walker's key - an actor's address while it lives) and where it stands.
+    struct Foot {
+      const void* who;
+      vector3d at;
+    };
+
     // The characters' feet followed from frame to frame: one gone a stride since its last step leaves another.
     class Steps {
     public:
-      void Update(const std::vector<vector3d>& feet, std::vector<Point>& out) {
-        std::vector<bool> taken(walkers_.size(), false);
-        std::vector<Walker> next;
-        for (const vector3d& f : feet) {
-          int best = -1;
-          float bestD2 = 8.0f * 8.0f;
-          for (size_t i = 0; i < walkers_.size(); ++i) {
-            if (taken[i]) continue;
-            const float dx = walkers_[i].x - f.x, dz = walkers_[i].z - f.z, d2 = dx * dx + dz * dz;
-            if (d2 < bestD2) bestD2 = d2, best = static_cast<int>(i);
-          }
-          if (best < 0) {
-            next.push_back({f.x, f.z});
-            continue;
-          }
-          taken[best] = true;
-          Walker w = walkers_[best];
-          const float d = std::hypot(f.x - w.x, f.z - w.z);
-          if (d > kStride * 6.0f) {  // a warp: no step across
-            w = {f.x, f.z};
-          } else if (d >= kStride) {
-            out.push_back(Point{f.x, f.y, f.z});
-            w = {f.x, f.z};
-          }
-          next.push_back(w);
+      void Update(const std::vector<Foot>& feet, double now, std::vector<Point>& out) {
+        for (const Foot& foot : feet) {
+          const vector3d& f = foot.at;
+          // Its walker by the actor it is, no search (100 monsters in one spot cost 100 lookups, not 100 x 100).
+          // An address taken again by a new actor finds the old one's walker far off: a warp, no step.
+          auto [it, fresh] = walkers_.try_emplace(foot.who, Walker{f.x, f.z, now});
+          Walker& w = it->second;
+          w.seen = now;
+          if (fresh) continue;
+          const float dx = f.x - w.x, dz = f.z - w.z, d2 = dx * dx + dz * dz;
+          if (d2 < kStride * kStride) continue;  // most frames: not a stride yet
+          if (d2 <= kStride * kStride * 36.0f) out.push_back(Point{f.x, f.y, f.z});  // farther: a warp, no step
+          w.x = f.x;
+          w.z = f.z;
         }
-        walkers_.swap(next);
+        for (auto it = walkers_.begin(); it != walkers_.end();)
+          it = now - it->second.seen > 1.0 ? walkers_.erase(it) : std::next(it);
       }
       void Clear() { walkers_.clear(); }
 
     private:
       struct Walker {
-        float x, z;  // where its last step was
+        float x, z;   // where its last step was
+        double seen;  // when it was last seen
       };
-      std::vector<Walker> walkers_;
+      std::unordered_map<const void*, Walker> walkers_;
     };
 
     // A ground texture's look, over the whole picture (the colour key's magenta skipped): its mean colour's hue
@@ -107,7 +105,7 @@ namespace critters {
       bool waterKnown = false;
       float waterLevel = 0.0f;
       Steps steps;
-      std::vector<vector3d> feet;
+      std::vector<Foot> feet;
       Frame frame;
       double last = -1.0;
       float drift = 0.0f;
@@ -355,8 +353,8 @@ namespace critters {
         g_building.feet.clear();
         for (CGameActor* actor : world->actors)
           if (actor && actor->render.visible && actor->render.shadowVisible && g_building.feet.size() < 256)
-            g_building.feet.push_back(actor->placement.position);
-        g_building.steps.Update(g_building.feet, f.steps);
+            g_building.feet.push_back({actor, actor->placement.position});
+        g_building.steps.Update(g_building.feet, now, f.steps);
       }
       if (g_settings.on.embers) ReadFlames();
       f.fires.clear();
