@@ -37,6 +37,8 @@ namespace recorder {
 
   struct Status {
     State state = State::Idle;
+    Area area;  // source rectangle at the first frame, even when the window later changes size
+    bool full = true;
     std::wstring path;   // the file being written, or the last one
     std::wstring error;  // why the last recording failed
     unsigned long long bytes = 0;

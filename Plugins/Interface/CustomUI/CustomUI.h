@@ -182,6 +182,7 @@ namespace cui {
     unsigned replaced, shown;  // documents, and those open now
   };
   Usage CurrentUsage();
+  const char* WindowsJson();
 
   // Engine.cpp: called from the hooks (Plugin.cpp), on the game's thread.
   // True when `id` is replaced and its game window is to be hidden from the game's drawing and hit testing.

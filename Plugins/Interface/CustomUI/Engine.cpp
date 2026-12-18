@@ -28,6 +28,7 @@
 #include <cmath>
 #include <cstdio>
 #include <fstream>
+#include <jsoncons/json.hpp>
 #include <map>
 #include <sstream>
 
@@ -801,6 +802,31 @@ cui::Usage cui::CurrentUsage() {
     usage.shown += d.shown;
   }
   return usage;
+}
+
+const char* cui::WindowsJson() {
+  using Json = jsoncons::ojson;
+  static std::string reply;
+  reply = "[";
+  for (const Document& d : g_documents) {
+    Json row(jsoncons::json_object_arg, {{"key", d.window->Key()}, {"id", d.window->Id()},
+      {"replaced", d.document != nullptr}, {"shown", d.shown}, {"placed", d.placed},
+      {"follows_game", d.window->FollowsGame()}});
+    if (d.shown) {
+      const auto size = Extent(d.document);
+      row["x"] = d.document->GetAbsoluteLeft();
+      row["y"] = d.document->GetAbsoluteTop();
+      row["width"] = size.x;
+      row["height"] = size.y;
+    } else if (d.placed) {
+      row["x"] = d.x;
+      row["y"] = d.y;
+    }
+    if (reply.size() > 1) reply += ',';
+    row.dump(reply);
+  }
+  reply += ']';
+  return reply.c_str();
 }
 
 void cui::FinishDrop() {

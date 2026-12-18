@@ -24,7 +24,8 @@
 #include "RoPlugin.h"
 
 #include "CustomUI.h"
-#include "../../System/GameControl/GameControlApi.h"
+#include "../../System/GameControl/ExtensionApi.h"
+#include <jsoncons/json.hpp>
 
 #include "Client/Application/ApplicationWindow.h"
 #include "Client/Input/Mouse.h"
@@ -192,6 +193,26 @@ namespace {
     return found == std::end(kThemes) ? 0 : static_cast<int>(found - std::begin(kThemes));
   }
 
+  const char* InterfaceStatus(CGameMode&) {
+    static std::string reply;
+    const auto usage = cui::CurrentUsage();
+    const auto& settings = cui::g_settings;
+    reply.clear();
+    jsoncons::ojson(jsoncons::json_object_arg, {{"enabled", cui::Enabled()}, {"started", usage.started},
+      {"failed", usage.failed}, {"replaced", usage.replaced}, {"shown", usage.shown},
+      {"theme", settings.theme}, {"scale", settings.scale}, {"opacity", settings.opacity}}).dump(reply);
+    return reply.c_str();
+  }
+
+  const gamecontrol::Operation kDatasets[] = {
+    {"windows", "CustomUI windows with current game IDs, visibility, shown bounds in pixels and saved or dragged positions.",
+     {}, [](CGameMode&, const char*, const char*, bool* success) {
+       *success = true;
+       return cui::WindowsJson();
+     }, "key,id,replaced,shown,placed,follows_game,x,y,width,height"},
+  };
+  const gamecontrol::ExtensionV2 kExtension = {nullptr, 0, kDatasets, unsigned(std::size(kDatasets)), InterfaceStatus};
+
   using gamecontrol::ControlKind;
   const gamecontrol::PanelControl kControls[] = {
     {L"Custom interface", ControlKind::Toggle, nullptr, 0, 1, [](CGameMode&) { return int(cui::Enabled()); },
@@ -238,6 +259,7 @@ namespace {
 }
 
 RO_PLUGIN_EXPORT const gamecontrol::ExtensionPanel* GameControl_GetPanelV1() { return g_installed ? &kPanel : nullptr; }
+RO_PLUGIN_EXPORT const gamecontrol::ExtensionV2* GameControl_GetExtensionV2() { return g_installed ? &kExtension : nullptr; }
 
 // The switch is for this session only: whether CustomUI runs is the plugin's own enabled state.
 RO_PLUGIN_EXPORT const char* GameControl_PanelSettingsV1(bool written) {

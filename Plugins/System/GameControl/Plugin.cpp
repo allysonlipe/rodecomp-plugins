@@ -439,7 +439,20 @@ namespace {
     ReleaseSRWLockExclusive(&g_lock);
 
     bool met = false;
-    if (until == "ready") {
+    if (until == "property") {
+      if (!args.contains("extension") || !args.contains("path") || args.at("path").as_string().empty() ||
+          args.contains("equals") == args.contains("value") || (args.contains("equals") && args.contains("operator")))
+        throw std::invalid_argument("property needs extension, path and either equals or value with an optional operator");
+      if (GameReady(game)) {
+        Json value = RunGeneric(Tool::Get, args, *game);
+        met = Matches(value, args.get_value_or<std::string>("operator", "=="), args.at(args.contains("equals") ? "equals" : "value"));
+        std::string last = args.at("path").as_string() + " = " + value.to_string().substr(0, 256);
+        AcquireSRWLockExclusive(&g_lock);
+        request.seen = std::move(last);
+        ReleaseSRWLockExclusive(&g_lock);
+        state.insert_or_assign("value", std::move(value));
+      }
+    } else if (until == "ready") {
       met = true;
     } else if (until == "login" || until == "char_select" || until == "game") {
       met = mode == until;
@@ -508,7 +521,7 @@ namespace {
       state.insert_or_assign("actors", have);
       met = have >= want;
     } else {
-      throw std::invalid_argument("until must be ready, login, char_select, game, map, still, settled, stable, frames, window or actors.");
+      throw std::invalid_argument("until must be ready, login, char_select, game, map, still, settled, stable, frames, window, actors or property.");
     }
     if (!met) return std::nullopt;
     state.insert_or_assign("waited_ms", RealTickCount64() - request.startedAt);
@@ -1086,8 +1099,7 @@ namespace {
     }
     if (request.tool == Tool::CloseDialogs) return CloseDialogs(request);
     if (g_windowMgr.Top()) throw std::runtime_error("Resolve the open dialog first with game_dialog and game_dialog_answer.");
-    if (request.tool == Tool::Extension) return RunExtension(*game, request.arguments);
-    if (request.tool == Tool::Panels || request.tool == Tool::PanelSet) return RunPanels(request.tool, request.arguments, *game);
+    if (request.tool >= Tool::Extensions && request.tool <= Tool::Query) return RunGeneric(request.tool, request.arguments, *game);
     if (request.tool == Tool::Chat) Chat(*game, request.text);
     else if (request.tool == Tool::Respawn) Respawn(*game);
     else return RunAction(request.tool, request.arguments, *game);

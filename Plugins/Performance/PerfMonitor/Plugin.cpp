@@ -97,7 +97,7 @@ namespace {
 
   constexpr const char* kName = "PerfMonitor";
   // What the MCP server reports; the host only knows a plugin's version once its RoPlugin_Init has returned.
-  constexpr const char* kVersion = "1.8.0";
+  constexpr const char* kVersion = "1.9.0";
 
   // A detour that times `Member`, any member function of the exe, as zone Z and changes nothing else.
   template <auto Member, Zone Z>
