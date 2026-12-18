@@ -258,8 +258,9 @@ float4 PSGrass(float4 pos : SV_Position) : SV_Target {
     float3 colour = g.rc * lerp(0.65, 1.25, up / max(height, 1e-3));
     if (head) colour = flowerColour(hash12(g.id + 17.9), int(Misc.z + 0.5)) * (0.75 + 0.4 * g.rc.g);
     if (Blade.w > 0.0 && up > height * 0.85) {  // a dew drop on the tip, now and then catching the sun
+      // slowly, over 10 to 25 seconds, and never whiter than half way (see GrassWorld's dewGlint)
       float seed = hash12(g.id + 43.1);
-      float glint = pow(saturate(sin(t * (0.9 + seed * 1.7) + seed * 40.0)), 24.0) * step(0.8, seed);
+      float glint = 0.5 * pow(saturate(sin(t * (0.25 + seed * 0.35) + seed * 40.0)), 6.0) * step(0.8, seed);
       colour = lerp(colour, float3(1.0, 1.0, 0.97), glint * Blade.w);
     }
     return float4(colour, 1.0);

@@ -1,8 +1,10 @@
 // The map's grass, from its own ground: a ground cell's top is drawn with one of the map's textures, read once per
-// texture name from the client's bitmap into a 16 x 16 grid of which parts of it have green (the screen passes' test
-// on the picture: green over red by 4%, over blue by 15%). A blade stands at each half unit's spot the screen passes
-// would grow one at (the same hashes), on a green part of its cell's texture, above the water; the rest (whether it
-// shows, its colour, height, flower) the vertex shader decides from the picture and the same hashes.
+// texture name from the client's bitmap into a 64 x 64 grid of which parts of it are green (the screen passes' test on
+// the picture: green over red by 4%, over blue by 15%), a part being green when at least half its texels are. A blade
+// stands at each half unit's spot the screen passes would grow one at (the same hashes), on a green part of its cell's
+// texture, above the water; the rest (whether it shows, its colour, height, flower) the vertex shader decides from the
+// picture and the same hashes. The texture decides where a tuft may stand because the picture can't: at a root hidden
+// under a tree's canopy the picture shows the leaves' green, and a tuft on the paving beside the tree would grow.
 // World: a tuft of crossed cards every kTuftStep units instead, its height from the field's clumps (value noise).
 #include "Grass.h"
 
@@ -23,7 +25,7 @@
 namespace grass {
   float Hash12(float x, float y);
   namespace {
-    constexpr int kMaskSide = 16;
+    constexpr int kMaskSide = 64;
 
     // Each texture's green parts by its name; empty: none or unreadable.
     std::unordered_map<std::string, std::vector<std::uint8_t>> g_masks;
@@ -45,18 +47,20 @@ namespace grass {
         if (auto* bitmap = static_cast<CBitmapRes*>(resources.Load(Resolve(texture->m_name)))) {
           const BitmapImage& image = bitmap->image;
           if (image.pixels && image.width > 0 && image.height > 0) {
-            int votes[kMaskSide * kMaskSide] = {};
+            std::vector<int> green(kMaskSide * kMaskSide), seen(kMaskSide * kMaskSide);
             for (int y = 0; y < image.height; ++y)
               for (int x = 0; x < image.width; ++x) {
                 const std::uint32_t c = image.pixels[static_cast<size_t>(y) * image.width + x];
                 if ((c & 0x00F8F8F8u) == 0x00F800F8u) continue;  // the colour key's magenta hole
                 const int at = (y * kMaskSide / image.height) * kMaskSide + x * kMaskSide / image.width;
-                votes[at] += Green(c);
+                green[at] += Green(c);
+                ++seen[at];
               }
             mask.resize(kMaskSide * kMaskSide);
             bool any = false;
-            // Any green texel: the picture decides per pixel (lightmaps and colours tint it), as the screen passes do.
-            for (int i = 0; i < kMaskSide * kMaskSide; ++i) any |= (mask[i] = votes[i] > 0) != 0;
+            // Mostly green: a few mossy texels between paving stones are not grass ground. Where it is, the picture
+            // still decides per pixel (lightmaps and colours tint it), as the screen passes do.
+            for (int i = 0; i < kMaskSide * kMaskSide; ++i) any |= (mask[i] = seen[i] > 0 && green[i] * 2 >= seen[i]) != 0;
             if (!any) mask.clear();
           }
           if (!bitmap->references) resources.Remove(bitmap);

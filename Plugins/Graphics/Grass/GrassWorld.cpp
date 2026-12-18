@@ -46,6 +46,13 @@ sampler Card { Texture = CardTexture; AddressU = CLAMP; AddressV = CLAMP; MinFil
 
 float4 Fetch(sampler s, float2 p, float2 inv) { return tex2Dlod(s, float4((p + 0.5) * inv, 0.0, 0.0)); }
 
+// A dew drop catching the sun: one blade in five, slowly brightening and fading again over 10 to 25 seconds, and never
+// whiter than half way. Only near tufts glint (see VSBlade): further off a tip is thinner than a pixel and its glint,
+// swaying across pixels, would flash from one frame to the next.
+float dewGlint(float seed, float t) {
+  return 0.5 * pow(saturate(sin(t * (0.25 + seed * 0.35) + seed * 40.0)), 6.0) * step(0.8, seed);
+}
+
 float hash12(float2 p) {
   float3 q = frac(float3(p.xyx) * 0.1031);
   q += dot(q, q.yzx + 33.33);
@@ -170,9 +177,8 @@ BladeOut VSBlade(float3 root : TEXCOORD0, float4 look : TEXCOORD1) {
   float hue = hash12(floor(root.xz * 0.15) + 21.1);  // the field's patches of hue
   o.colour = rc * (0.95 + 0.10 * own) * (0.9 + 0.2 * hue) * (0.94 + 0.10 * upOf);
   if (upOf > 0.5 && Blade.w > 0.0) {  // dew on the tips, now and then catching the sun
-    float seed = hash12(id + float2(card, 43.1));
-    float glint = pow(saturate(sin(t * (0.9 + seed * 1.7) + seed * 40.0)), 24.0) * step(0.8, seed);
-    o.colour = lerp(o.colour, float3(1.0, 1.0, 0.97), glint * Blade.w);
+    float nearOnly = 1.0 - smoothstep(Field.w * 0.5, Field.w, dist);
+    o.colour = lerp(o.colour, float3(1.0, 1.0, 0.97), dewGlint(hash12(id + float2(card, 43.1)), t) * Blade.w * nearOnly);
   }
   if (look.r > 0.5 && card == 0)
     o.head = float4(flowerColour(hash12(id + 17.9), int(Misc.z + 0.5)) * (0.75 + 0.4 * rc.g), 1.0);
