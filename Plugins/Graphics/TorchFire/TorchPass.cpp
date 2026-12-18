@@ -44,12 +44,13 @@ sampler MotionBook { Texture = MotionTexture; AddressU = CLAMP; AddressV = CLAMP
 static const float3 kLuma = float3(0.2126, 0.7152, 0.0722);
 float DepthAt(float2 px) { return tex2Dlod(Depth, float4(px * k[1].xy, 0.0, 0.0)).r; }
 float ViewZ(float d) { return k[1].z / max(1.0 - d / k[1].w, 0.000001); }
-// The point of the view a target pixel (its centre) shows.
-float3 ViewAt(float2 px) {
-  float z = ViewZ(DepthAt(px));
+// The point of the view a target pixel (its centre) shows, its depth `d` already read.
+float3 ViewAtDepth(float2 px, float d) {
+  float z = ViewZ(d);
   float2 g = px / k[2].x - 0.5;
   return float3((g - k[0].zw) / k[0].xy * z, z);
 }
+float3 ViewAt(float2 px) { return ViewAtDepth(px, DepthAt(px)); }
 float4 Clip(float2 px) { return float4(px.x * k[1].x * 2.0 - 1.0, 1.0 - px.y * k[1].y * 2.0, 0.0, 1.0); }
 
 float hash12(float2 p) {
@@ -88,8 +89,9 @@ LightOut VSLight(float2 px : TEXCOORD0, float4 light : TEXCOORD1, float4 colour 
 // the outlines that face it.
 float LightAmount(LightOut i, float2 px, out float3 p) {
   p = float3(0.0, 0.0, 0.0);
-  if (DepthAt(px) >= 0.99999) return 0.0;
-  p = ViewAt(px);
+  float depth = DepthAt(px);
+  if (depth >= 0.99999) return 0.0;
+  p = ViewAtDepth(px, depth);
   float3 v = i.light.xyz - p;
   float d2 = dot(v, v), reach2 = i.light.w * i.light.w;
   if (d2 >= reach2) return 0.0;
@@ -483,8 +485,12 @@ technique Fire {
     }
     if (s.lights.empty() && s.flames.empty()) return;
 
+    // At night (GraphicsCore's pool): the light shines out of the night grade as the windows' does, and the flames are
+    // drawn after the grade (DrawLateFlames), as a fire looks in the dark. The pool's pass reads no picture and the
+    // late flames copy their own, so the picture is copied only without the pool.
+    RenderLayerTarget* const pool = enhanced::GraphicsCore_TorchPool(frame);
     const resource_view depth = RenderLayer_ReadDepth(frame);
-    if (depth == 0 || !RenderLayer_CopyTarget(frame, s.copy)) return;
+    if (depth == 0 || (!pool && !RenderLayer_CopyTarget(frame, s.copy))) return;
     const float constants[12] = {proj.f0, proj.f1, proj.cx, proj.cy, 1.0f / w, 1.0f / h, t.depthOffset, t.depthScale,
                                  k, time, t.settings.glow / 100.0f, kRim};
     for (Program* p : {&s.light, &s.fire}) {
@@ -492,9 +498,6 @@ technique Fire {
       p->views[p->depth] = depth;
       p->views[p->scene] = s.copyView;
     }
-    // At night (GraphicsCore's pool): the light shines out of the night grade as the windows' does, and the flames are
-    // drawn after the grade (DrawLateFlames), as a fire looks in the dark.
-    RenderLayerTarget* const pool = enhanced::GraphicsCore_TorchPool(frame);
     s.lateIndex = pool && !s.flames.empty() ? frame.publishedIndex : ~0u;
     if (s.pooled != (pool != nullptr)) {
       s.pooled = pool != nullptr;
