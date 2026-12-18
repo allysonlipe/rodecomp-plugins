@@ -30,7 +30,9 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-FORMAT = 2
+# Bump whenever a relsig's value changes for the same object: <out>/exe/relsig.cache is keyed by FORMAT and each
+# object's size and mtime, so without a bump a build keeps the values an older relsig.py computed.
+FORMAT = 3
 IMAGE_SCN_LNK_COMDAT = 0x1000
 IMAGE_SCN_CNT_CODE = 0x20
 CLASS_EXTERNAL = 2
