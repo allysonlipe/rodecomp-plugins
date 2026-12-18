@@ -94,6 +94,11 @@ namespace critters {
       bool placeKnown = false;
       std::string map;
       std::vector<Point> torches;
+      // TorchFire's flames (TorchFire_Flames, looked up when TorchFire is loaded): set on their braziers, so the embers
+      // rise from where its flames burn; flameSerial its list's, as last read.
+      unsigned (*flames)(float*, unsigned, unsigned*) = nullptr;
+      bool flamesLookedFor = false;
+      unsigned flameSerial = ~0u;
       const GroundGeometry* waterGround = nullptr;
       const GroundGeometry* meadowGround = nullptr;
       const GroundCell* meadowCells = nullptr;  // a new map may reuse the ground object: its cells are new
@@ -238,11 +243,37 @@ namespace critters {
       return localtime_s(&t, &now) == 0 ? t.tm_mon + 1 : 1;
     }
 
-    // The map's torches from its file (its effects of kind 47), once a map. Embers rise from a flame's tip: the effect
-    // stands at the torch's foot, its flame about 4 units over it.
+    // Embers start this far over a flame's base, in its body (its tip is some 12 units up).
+    constexpr float kEmberRise = 6.0f;
+
+    // TorchFire's flames, when it is loaded and its list changed since the last read: true when read (none yet is a
+    // list too: the map's holders are not found yet).
+    bool ReadFlames() {
+      if (!g_building.flamesLookedFor) {
+        g_building.flamesLookedFor = true;
+        if (const HMODULE torches = GetModuleHandleA("TorchFire.dll"))
+          g_building.flames = reinterpret_cast<unsigned (*)(float*, unsigned, unsigned*)>(GetProcAddress(torches, "TorchFire_Flames"));
+        g_host->Log(g_building.flames ? "%s: embers rise from TorchFire's flames" : "%s: embers rise from the map's torches", kName);
+      }
+      if (!g_building.flames) return false;
+      unsigned serial = 0;
+      const unsigned count = g_building.flames(nullptr, 0, &serial);
+      if (serial == g_building.flameSerial) return true;
+      std::vector<float> places(size_t(count) * 3);
+      const unsigned read = std::min(count, g_building.flames(places.data(), count, &serial));
+      g_building.flameSerial = serial;
+      g_building.torches.clear();
+      for (unsigned i = 0; i < read; ++i)
+        g_building.torches.push_back(Point{places[3 * i], places[3 * i + 1] - kEmberRise, places[3 * i + 2]});
+      return true;
+    }
+
+    // The map's torches from its file (its effects of kind 47), once a map, without TorchFire. Embers rise from a flame:
+    // the effect stands at the flame's base, as the game draws it.
     void ReadTorches(CGameMode& mode) {
       g_building.torches.clear();
-      if (!g_settings.on.embers) return;
+      g_building.flameSerial = ~0u;
+      if (!g_settings.on.embers || ReadFlames()) return;
       const char* rsw = reinterpret_cast<const char*>(mode.SendMsg(MM_QUERYRSWNAME, 0, 0, 0, 0));
       if (!rsw || !*rsw) return;
       ResourceMgr& resources = ResourceMgr::Instance();
@@ -251,7 +282,7 @@ namespace critters {
       if (!resource) return;
       for (const WorldEffectRecord* record : resource->effects)
         if (record && record->id == kTorchEffect)
-          g_building.torches.push_back(Point{record->position.x, record->position.y - 4.0f, record->position.z});
+          g_building.torches.push_back(Point{record->position.x, record->position.y - kEmberRise, record->position.z});
     }
 
     // The highest the map's water comes, when some ground lies under it (up is -y).
@@ -327,6 +358,7 @@ namespace critters {
             g_building.feet.push_back(actor->placement.position);
         g_building.steps.Update(g_building.feet, f.steps);
       }
+      if (g_settings.on.embers) ReadFlames();
       f.fires.clear();
       for (const Point& t : g_building.torches)
         if (f.fires.size() < 32 && std::hypot(t.x - me.x, t.z - me.z) < 90.0f) f.fires.push_back(t);
