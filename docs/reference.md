@@ -172,7 +172,10 @@ max = 1.0
   Paths are relative to the repository root: `sources` (compiled with the plugin's flags), `includes` (`/I` for the
   plugin's own sources and the vendored ones, in this order, before the toolchain's headers), `defines` (`/D` for
   both) and `std` (`"c++17"` when the vendored sources do not build as the exe's C++20). Vendored code is pinned by
-  its submodule commit, so it is left out of `relsig.lock`; it cannot use exe functions or globals.
+  its submodule commit, so it is left out of `relsig.lock`; it cannot use exe functions or globals. The sources
+  compile in parallel into one static library, linked whole, and cached in `%LOCALAPPDATA%\rodecomp-plugins\vendor`
+  (or `RO_VENDOR_CACHE`): any later build, in another `--out` directory or checkout, reuses it while the toolchain,
+  flags, sources and the headers they include are unchanged. Delete that folder to force a rebuild.
 - `rust = "<dir>"` (optional) links a Rust static library into the DLL: the build runs `cargo build --release
   --locked --target i686-pc-windows-msvc` on the plugin's `<dir>/Cargo.toml` (target directory `build/cargo`) and
   links the crate's `.lib`. The crate commits its `Cargo.lock`, uses `panic = "abort"` and exports `extern "C"`
