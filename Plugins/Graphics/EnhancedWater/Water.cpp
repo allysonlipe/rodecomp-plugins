@@ -11,6 +11,7 @@
 #include "Water.h"
 #include "../../System/GameControl/GameControlApi.h"
 
+#include "PointerTable.h"
 #include "WaterEffect.h"
 #include "../SmoothTerrain/SmoothTerrainApi.h"
 
@@ -163,8 +164,9 @@ namespace enhanced {
         }
       }
     }
-    // The map's key is the original command's address, even when the draw uses a packet copy.
-    using QuadMap = std::unordered_map<const RenderCommand*, Corners>;
+    // The map's key is the original command's address, even when the draw uses a packet copy. Filled for every water
+    // cell each frame and asked about every command the renderer draws: a flat table, its storage kept across frames.
+    using QuadMap = PointerTable<Corners>;
 
     struct BuildingFrame {
       QuadMap quads;
@@ -428,7 +430,7 @@ namespace enhanced {
 
     bool IsQuad(const void* command, void*) {
       const auto& quads = g_published[RenderLayer_DrawingIndex() & 1].quads;
-      return !quads.empty() && quads.count(static_cast<const RenderCommand*>(RenderLayer_OriginalCommand(command)));
+      return !quads.empty() && quads.Find(RenderLayer_OriginalCommand(command)) != nullptr;
     }
 
     bool DrawQuad(const RenderLayerDraw& draw, void*) {
@@ -440,7 +442,7 @@ namespace enhanced {
         return false;
       }
       const auto* original = static_cast<const RenderCommand*>(RenderLayer_OriginalCommand(command));
-      const auto& corners = published.quads.find(original)->second;
+      const Corners& corners = *published.quads.Find(original);
       WaterVertex quad[4];
       for (int i = 0; i < 4; ++i) {
         const auto& v = command->vertices[i];

@@ -1,5 +1,6 @@
 #include "Wake.h"
 
+#include "PointerTable.h"
 #include "Water.h"
 
 #include "GraphicsCoreApi.h"
@@ -14,6 +15,7 @@
 #include "Contents/Models/ModelActor.h"
 #include "Contents/World/World.h"
 #include "Resource/ResourceMgr.h"
+#include "Render/Renderer.h"
 #include "Resource/World/WorldResource.h"
 #include "Utility/Math/AffineMatrix.h"
 
@@ -314,8 +316,14 @@ namespace enhanced {
       float heave;        // last drawn rise, world units up
       unsigned tick;      // when it was last drawn; 0 before its first draw
       bool judged;
+      // The motion worked out for the frame `frame` (when `moved`): a model drawn again in that frame (another pass)
+      // gets the same one, without the waves sampled again.
+      unsigned frame;
+      bool hasFrame, moved;
+      matrix motion;
     };
-    std::unordered_map<const C3dActor*, Floater> g_floaters;
+    // Every model drawn asks for its own: a flat table, looked up once per draw.
+    PointerTable<Floater> g_floaters;
 
     // A model floats when its hull dips into the water, its middle doesn't reach the bed and most of it lies over
     // water (a boat, even one pulled up to the beach), unlike piers, posts and rocks, which stand on the bed, or
@@ -372,6 +380,24 @@ namespace enhanced {
     double g_secondsPerCount;
     float Seconds(LARGE_INTEGER now) { return static_cast<float>(std::fmod(now.QuadPart * g_secondsPerCount, 3600.0)); }
 
+    // The waves' time for the frame being drawn, read once per frame (every floating model of a frame rides the same
+    // waves), and the tick its bobs are timed by.
+    struct FrameClock {
+      unsigned frame;
+      bool set;
+      float seconds;
+      unsigned tick;
+    } g_frameClock;
+
+    const FrameClock& ClockFor(unsigned frame) {
+      if (!g_frameClock.set || g_frameClock.frame != frame) {
+        LARGE_INTEGER now;
+        QueryPerformanceCounter(&now);
+        g_frameClock = {frame, true, Seconds(now), static_cast<unsigned>(GetTickCount64())};
+      }
+      return g_frameClock;
+    }
+
     // A sea plant bends with the water moving over it: the passing waves push it to and fro along their slope, with
     // a slower sway of its own. A shear about its foot: the foot stays planted, the top moves furthest.
     void Sway(const Floater& f, float t, float strength, matrix& motion) {
@@ -391,22 +417,9 @@ namespace enhanced {
       m[9] = f.base * dx / f.tall;  m[10] = 0.0f;  m[11] = f.base * dz / f.tall;
     }
 
-    // The motion to add to `view` (a model's parent matrix) for a floating model or a sea plant: B such that drawing
-    // with B * view rises and tilts a boat about its waterline centre, or bends a plant. False to draw it as it is.
-    bool Float(const C3dActor& model, matrix& motion) {
-      if ((g_floating <= 0.0f && g_swaying <= 0.0f) || g_water <= 0.0f) return false;
-      const GroundGeometry* ground = Ground();
-      if (!ground) return false;
-      Floater& f = g_floaters[&model];
-      if (!f.judged || std::memcmp(&f.position, &model.position, sizeof(vector3d)) != 0) {
-        Judge(model, *ground, f);
-        f.judged = true;
-        f.tick = 0;
-      }
-      if (!f.floats && f.stiffness <= 0.0f) return false;
-      LARGE_INTEGER now;
-      QueryPerformanceCounter(&now);
-      const float t = Seconds(now);
+    // The motion of a floating model or a sea plant, worked out from the frame's clock (Float caches it per frame).
+    bool Motion(Floater& f, const FrameClock& clock, matrix& motion) {
+      const float t = clock.seconds;
       if (f.stiffness > 0.0f) {
         if (g_swaying <= 0.0f) return false;
         Sway(f, t, g_water * g_swaying, motion);
@@ -423,7 +436,7 @@ namespace enhanced {
       const float heave = (middle * 2.0f + east + west + south + north) / 6.0f * 0.7f * strength;
       const float tiltX = std::clamp(std::atan((east - west) / (2.0f * std::max(hx, 1.0f))) * strength, -0.1f, 0.1f);
       const float tiltZ = std::clamp(std::atan((south - north) / (2.0f * std::max(hz, 1.0f))) * strength, -0.1f, 0.1f);
-      const unsigned tick = static_cast<unsigned>(GetTickCount64());
+      const unsigned tick = clock.tick;
       if (f.tick != 0 && tick != f.tick) {
         const float dt = (tick - f.tick) * 0.001f;
         if (dt < 0.5f) g_bobs.push_back({cx, cz, std::clamp(std::min(hx, hz) / kWakeCell * 0.6f, 1.0f, 4.0f), (heave - f.heave) / dt});
@@ -443,6 +456,30 @@ namespace enhanced {
         m[9 + column] = pivot[column] - (pivot[0] * m[column] + pivot[1] * m[3 + column] + pivot[2] * m[6 + column]);
       m[10] -= heave;
       return true;
+    }
+
+    // The motion to add to `view` (a model's parent matrix) for a floating model or a sea plant: B such that drawing
+    // with B * view rises and tilts a boat about its waterline centre, or bends a plant. False to draw it as it is.
+    bool Float(const C3dActor& model, matrix& motion) {
+      if ((g_floating <= 0.0f && g_swaying <= 0.0f) || g_water <= 0.0f) return false;
+      const GroundGeometry* ground = Ground();
+      if (!ground) return false;
+      Floater& f = g_floaters[&model];
+      if (!f.judged || std::memcmp(&f.position, &model.position, sizeof(vector3d)) != 0) {
+        Judge(model, *ground, f);
+        f.judged = true;
+        f.tick = 0;
+        f.hasFrame = false;
+      }
+      if (!f.floats && f.stiffness <= 0.0f) return false;
+      const unsigned frame = g_renderer ? g_renderer->frame : 0;
+      if (!f.hasFrame || f.frame != frame) {
+        f.moved = Motion(f, ClockFor(frame), f.motion);
+        f.frame = frame;
+        f.hasFrame = true;
+      }
+      if (f.moved) motion = f.motion;
+      return f.moved;
     }
 
     void (C3dActorV1::*g_drawV1)(const float*, bool);

@@ -11,7 +11,7 @@
 ?DrawLightmappedPrimitive@CRendererDX9@@UAEXPAULightmappedPrimitive@@@Z 536c682d78f7142f
 ?DrawPrimitive@CRendererDX9@@UAEXPAURenderCommand@@@Z 58dcbd93ff03efc4
 ?DrawQueues@CRendererDX9@@QAEXXZ a07c3cbc3e77614b
-# source 0688c2cca71fe037
+# source 66b7ec27d90114e7
 @ ??$?0$$V@?$_Compressed_pair@U?$default_delete@Vcodegen@reshadefx@@@std@@PAVcodegen@reshadefx@@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z 6c36e2d8d3aa11d5
 @ ??$?0$$V@?$_Compressed_pair@V?$allocator@D@std@@V?$_String_val@U?$_Simple_types@D@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z 27115b73df51de7c
 @ ??$?0$$V@?$_Compressed_pair@V?$allocator@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@std@@@std@@V?$_Vector_val@U?$_Simple_types@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@std@@@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z f6455ede031ef759
@@ -1750,7 +1750,7 @@
 @ _ceilf 3f7ca043c092eda6
 @ _wmemcpy 5bcc5c06d718b520
 @ _wmemset 1d9180b527567bab
-@ static:?<lambda_invoker_cdecl>@_Closure_wrapper_5319b581_1@@CA_NII@Z 266532ebc509e141
+@ static:?<lambda_invoker_cdecl>@_Closure_wrapper_a9ca253c_1@@CA_NII@Z 266532ebc509e141
 @ static:??$?0$$V@?$_Compressed_pair@V?$allocator@UUpload@?A@renderlayer@@@std@@V?$_Vector_val@U?$_Simple_types@UUpload@?A@renderlayer@@@std@@@2@$00@std@@QAE@U_Zero_then_variadic_args_t@1@@Z f6455ede031ef759
 @ static:??$?0AAPAU?$_List_node@U?$pair@$$CBUKey@?A@@UEntry@2@@std@@PAX@std@@_N$0A@@?$pair@PAU?$_List_node@U?$pair@$$CBUKey@?A@@UEntry@2@@std@@PAX@std@@_N@std@@QAE@AAPAU?$_List_node@U?$pair@$$CBUKey@?A@@UEntry@2@@std@@PAX@1@$$QA_N@Z 2421e4d885bb61de
 @ static:??$?0AAPAUDevice@?A@renderlayer@@@?$_Compressed_pair@U?$default_delete@UDevice@?A@renderlayer@@@std@@PAUDevice@?A@renderlayer@@$00@std@@QAE@U_Zero_then_variadic_args_t@1@AAPAUDevice@?A@renderlayer@@@Z affa44c6a98090e0
@@ -2080,7 +2080,7 @@
 @ static:??A?$unordered_map@UKey@?A@@UEntry@2@UKeyHash@2@U?$equal_to@UKey@?A@@@std@@V?$allocator@U?$pair@$$CBUKey@?A@@UEntry@2@@std@@@6@@std@@QAEAAUEntry@?A@@ABUKey@3@@Z 808dade4804d3aba
 @ static:??A?$vector@USlot@?A@renderlayer@@V?$allocator@USlot@?A@renderlayer@@@std@@@std@@QAEAAUSlot@?A@renderlayer@@I@Z 79dfe4848131cc4d
 @ static:??B?$unique_ptr@UDevice@?A@renderlayer@@U?$default_delete@UDevice@?A@renderlayer@@@std@@@std@@QBE_NXZ 17824ffe55df1eb7
-@ static:??B_Closure_wrapper_5319b581_1@@QBEP6A_NII@ZXZ 582cc364b50a9cb7
+@ static:??B_Closure_wrapper_a9ca253c_1@@QBEP6A_NII@ZXZ 582cc364b50a9cb7
 @ static:??C?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUKey@?A@@UEntry@2@@std@@@std@@@std@@@std@@QBEPAU?$pair@$$CBUKey@?A@@UEntry@2@@1@XZ f68ec794ce07e65c
 @ static:??C?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@U?$pair@PAUID3D12GraphicsCommandList@@V?$unique_ptr@UList@?A@renderlayer@@U?$default_delete@UList@?A@renderlayer@@@std@@@std@@@std@@@std@@@std@@@std@@QBEPAU?$pair@PAUID3D12GraphicsCommandList@@V?$unique_ptr@UList@?A@renderlayer@@U?$default_delete@UList@?A@renderlayer@@@std@@@std@@@1@XZ afd9af5832996bc9
 @ static:??C?$unique_ptr@UDevice@?A@renderlayer@@U?$default_delete@UDevice@?A@renderlayer@@@std@@@std@@QBEPAUDevice@?A@renderlayer@@XZ afd9af5832996bc9
@@ -2131,6 +2131,7 @@
 @ static:??__Fg_worldDemand@?A@@YAXXZ 7d6670142fd2b6c7
 @ static:?Add@Hasher@?A@@QAEXPBD@Z b930ce9b0af3cbd9
 @ static:?Add@Hasher@?A@@QAEXPBXI@Z b049abdde8b8c149
+@ static:?Allocate@?A@renderlayer@@YAPAUUpload@12@_K0AA_K@Z 4a21694a301e2fed
 @ static:?Answer@?A@@YAJABUEntry@1@PAPAUID3D10Blob@@1@Z 7d6f6367b7ee1c71
 @ static:?Append@?A@@YAXABUKey@1@ABUEntry@1@@Z 46e69a3d3425b912
 @ static:?Attach@?A@renderlayer@@YA_NABURendererDX12WorldContext@@@Z d6594ea1fdb6c28e
@@ -2157,7 +2158,7 @@
 @ static:?CreateRendererDetour@HolderHook@?A@@QAEPAVCRenderer@@XZ 2389d5057cd3bf52
 @ static:?Destroy@?A@renderlayer@@YAXAAUUpload@12@@Z 5a607682abf37546
 @ static:?DisassembleDetour@?A@@YGJPBXKIPBDPAPAUID3D10Blob@@@Z df8f65c86f163e26
-@ static:?Draw@?A@renderlayer@@YA_NABURenderLayerFrame@@PBXII@Z d3f1fc84bb74c961
+@ static:?Draw@?A@renderlayer@@YA_NABURenderLayerFrame@@PBXII@Z db66bab219688db7
 @ static:?DrawAlphaQueuesDetour@RendererHook@?A@renderlayer@@QAEXXZ aba7d0ae9d03cdf3
 @ static:?DrawAuxiliaryDetour@RendererHook@?A@renderlayer@@QAEXPAULightmappedCommand@@@Z 7f204fe0d4ad6cc2
 @ static:?DrawAuxiliaryQueueDetour@RendererHook@?A@renderlayer@@QAEXXZ 9c0a23b355f393e7
@@ -2195,9 +2196,10 @@
 @ static:?RunStage@?A@renderlayer@@YAXAAVCRendererDX9@@W4RenderLayerStage@@@Z 0173bd6ea4d5c809
 @ static:?Serve@?A@@YAJABUKey@1@PBXKPBD2IIPAPAUID3D10Blob@@3@Z 4a4bcab8631096ad
 @ static:?Stage@?A@renderlayer@@YAXABURendererDX12WorldContext@@IPAX@Z 9fd20c7a372b0f6d
+@ static:?Stage@?A@renderlayer@@YA_N_K0AAUresource@api@reshade@@AAPAEAA_K@Z 57d49ed923a538f8
 @ static:?Topology@Device@?A@renderlayer@@QBE?AW4_D3DPRIMITIVETYPE@@XZ d697a70eaacaa881
-@ static:?UpdateTexture@?A@renderlayer@@YA_NABURenderLayerFrame@@Uresource@api@reshade@@PBXII@Z ec5146436e3c8a47
-@ static:?Upload@?A@renderlayer@@YA_NABURenderLayerFrame@@AAURenderLayerBuffer@@PBXI@Z 900ea04e9e6f11a2
+@ static:?UpdateTexture@?A@renderlayer@@YA_NABURenderLayerFrame@@Uresource@api@reshade@@PBXII@Z 7821fdeda4e4a3f3
+@ static:?Upload@?A@renderlayer@@YA_NABURenderLayerFrame@@AAURenderLayerBuffer@@PBXI@Z 50d1a81d64781e2c
 @ static:?Worker@?A@@YGKPAX@Z eb051951893edfa1
 @ static:?WorldDepth@?A@renderlayer@@YA?AUresource_view@api@reshade@@ABURenderLayerFrame@@AAW4format@45@@Z 2ec2f085c7156995
 @ static:?WorldStage@?A@renderlayer@@YAXABURendererDX12WorldContext@@PAX@Z b056b966814ba88f
