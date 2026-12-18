@@ -288,7 +288,7 @@ void Extension(HDC dc) {
   const auto& p=*panels[page];
   const int restore=RestoreControl(p);
   int right=contentR;
-  if (owners[page].settings) right=HeadButton(dc,right,L"Save",0xE74E,Action::Save,0,Look::Primary);
+  if (owners[page].settings) right=HeadButton(dc,right,L"Save settings",0xE74E,Action::Save,0,Look::Secondary);
   if (restore>=0) right=HeadButton(dc,right,L"Restore",0xE777,Action::Control,restore,Look::Ghost);
   Heading(dc,p.title,p.description,right);
   if (!ready || values.size()!=p.count) {
@@ -321,6 +321,15 @@ void Extension(HDC dc) {
         Label(dc,{r.left+8,r.top,r.right-8,r.bottom},c.choices[j],on?white:ink,regular,DT_CENTER);
       }
       y+=34+34*(c.maximum/perRow+1)+8;
+    } else if (c.kind==ControlKind::Toggle && c.choices) {
+      // Paired verb labels opt into a transport button instead of an on/off switch.
+      const int w=std::max(TextWidth(dc,c.choices[0],bold),TextWidth(dc,c.choices[1],bold))+68;
+      const RECT r={contentL,y+10,contentL+w,y+48};
+      const bool hot=Push(r,Action::Control,i,!current);
+      Round(dc,r,hot?RGB(214,49,65):RGB(182,32,49),9);
+      Round(dc,{contentL+17,y+22,contentL+31,y+36},white,current?3:14);
+      Label(dc,{contentL+42,r.top,r.right-10,r.bottom},c.choices[current!=0],white,bold);
+      y+=58;
     } else if (c.kind==ControlKind::Action) {
       ButtonAt(dc,{contentL,y+8,contentL+TextWidth(dc,c.label,regular)+52,y+36},c.label,Action::Control,i,0,0xE768);
       y+=44;
@@ -572,6 +581,7 @@ extern "C" GAMECONTROL_API bool GameControl_RegisterPanel(const ExtensionPanel* 
   for(unsigned i=0;i<p->count;++i) {
     const auto& c=p->controls[i];
     if(!c.label || !c.apply || (c.kind!=ControlKind::Action && !c.read) || c.minimum>c.maximum) return false;
+    if(c.kind==ControlKind::Toggle && c.choices && (!c.choices[0] || !c.choices[1])) return false;
     if(c.kind==ControlKind::Range && c.minimum==c.maximum) return false;
     if(c.kind==ControlKind::Time && (c.minimum!=0 || c.maximum!=1439)) return false;
     if(c.kind==ControlKind::Choice) {
